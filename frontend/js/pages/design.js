@@ -465,6 +465,8 @@ run(async () => {
   $("#finishes-editor-link").href = `editor.html${query}`;
   $("#nav-design").href = `design.html${query}`;
   $("#nav-consultant").href = `consultant.html${query}`;
+  $("#nav-products").href = `products.html${query}`;
+  $("#nav-favorites").href = `favorites.html${query}`;
 
   initTabs();
   initBrief();
