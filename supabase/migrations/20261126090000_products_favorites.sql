@@ -57,10 +57,11 @@ create table public.project_favorites (
 );
 create index project_favorites_project_idx on public.project_favorites (project_id);
 
--- Defense in depth for two rules the backend already enforces: a quantity must be a whole
--- number for a unit-priced product and at most two decimal places for an area-priced one, and
--- changing quantity on an approved favorite returns it to "pending". This holds even if a row
--- is written by something other than the intended API route.
+-- Defense in depth: the backend (backend/app/routes/favorites.py's _validate_quantity) checks
+-- first that a quantity is a whole number for a unit-priced product and has at most two decimal
+-- places for an area-priced one, and resets approval to "pending" whenever it changes a quantity
+-- on an approved favorite. This trigger enforces the same two rules again at the database layer,
+-- so they still hold even if a row is written by something other than that route.
 create function public.enforce_favorite_quantity_and_approval() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare

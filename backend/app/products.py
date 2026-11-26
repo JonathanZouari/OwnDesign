@@ -33,6 +33,3 @@ PRODUCT_TYPES = [
     {"id": "laminate_parquet", "label": "Laminate parquet", "category": "parquet"},
     {"id": "wood_parquet", "label": "Wood parquet", "category": "parquet"},
 ]
-
-CATEGORY_IDS = frozenset(category["id"] for category in CATEGORIES)
-PRODUCT_TYPE_IDS = frozenset(product_type["id"] for product_type in PRODUCT_TYPES)

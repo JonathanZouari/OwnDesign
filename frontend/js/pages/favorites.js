@@ -58,6 +58,7 @@ async function setApproval(item, approve, button) {
 }
 
 function saveQuantity(item, input, status, button) {
+  if (button.disabled) return; // a save for this row is already in flight (e.g. a repeated Enter key)
   const { value, error } = L.validateQuantity(input.value, item.product.price_unit);
   if (error) {
     status.textContent = error;

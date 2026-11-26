@@ -152,6 +152,12 @@ def test_approve_with_stale_quantity_conflicts(api, world):
     assert api.post(approve_url, json={"expected_quantity": "99"}, headers=world.client_a.headers).status_code == 409
 
 
+def test_approve_nonexistent_favorite_is_404_not_409(api, world):
+    missing = "00000000-0000-0000-0000-000000000000"
+    approve_url = url(world.project["id"], f"/{missing}/approve")
+    assert api.post(approve_url, json={"expected_quantity": "1"}, headers=world.client_a.headers).status_code == 404
+
+
 # ---- quantity validation -----------------------------------------------------------------------------
 
 
