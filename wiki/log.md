@@ -191,3 +191,33 @@ and the comparison and the 3D walkthrough can be open at once. No security findi
 reads through RLS. Its wiki recorded "the app is for customers, not internal designers" as the user's decision;
 not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
 Nothing of it is on `dev`.
+
+## [2026-11-26] infra | Vision models fetched, pinned and verified
+`backend/scripts/fetch_models.py` downloads YOLOv8n (ONNX, attached to the `models-v1` prerelease of
+`sharonahovav/OwnDesign`, SHA-256 `497c1849…f4b906`) and the MobileSAM encoder and two decoders
+(`Heliosoph/sam-onnx` at a pinned revision, Apache-2.0). Each file is verified before it is used. The MobileSAM
+encoder takes raw 0–255 float32 HWC, padded bottom-right, verified on a sample photo. 7 unit tests pass; the real
+download passed the hash check. Commit `ef69c36`. Pages: [architecture](architecture.md) (to update in the docs
+step), [testing](testing.md).
+
+## [2026-11-26] security | Review of the model fetch
+Scope: `ef69c36`. No finding at confidence 8 or higher. Pinned hashes, `.part` files, and a 64 MB cap. Commit
+`ef69c36`.
+
+## [2026-11-26] build | Vision module: YOLOv8 detection and MobileSAM cutouts
+`backend/app/vision.py`: letterbox, NMS, YOLO decoding (furniture classes, score ≥ 0.4, at most 20), MobileSAM
+box or point cutouts as RGBA PNG, a semaphore with two slots and a 10 s wait. 26 module tests pass, including the
+real-model tests. Commit `54e3856`.
+
+## [2026-11-26] security | Review of the vision module
+Scope: `ef69c36` and `54e3856`. No finding at confidence 8 or higher. Three notes for the route step: check the
+file signature, check the asset's access before download, and serve cutouts only through signed URLs.
+
+## [2026-11-26] build | Loader accepts only PNG, JPEG and WebP
+Fixed in `load_image` after the review note. 28 vision tests pass. Commit `2933eb4`.
+
+## [2026-11-26] build | Cutout migration written, not applied
+`supabase/migrations/20261127090000_asset_cutouts.sql`: kind `cutout`, `source_asset_id`, `detections`, a separate
+quota (photos 30, cutouts 60), and `cutout_requests` with `reserve_cutout` (daily cap per user). Commit `0967a65`.
+Not applied to the dev Supabase project: it needs database review and the user's approval, and no local Postgres
+is available to test it. The SQL is untested.
