@@ -15,6 +15,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
 MAX_INPUT_PIXELS = 40_000_000  # refused from the header, before any pixel is decoded
+ACCEPTED_FORMATS = {"JPEG", "PNG", "WEBP"}  # the same three types the upload route accepts
 MAX_SIDE = 1024
 YOLO_SIZE = 640
 YOLO_CONF = 0.4
@@ -59,6 +60,8 @@ def load_image(data: bytes) -> Image.Image:
         raise InvalidImage("empty file")
     try:
         image = Image.open(io.BytesIO(data))
+        if image.format not in ACCEPTED_FORMATS:
+            raise InvalidImage("only JPEG, PNG and WebP images are accepted")
         if image.width * image.height > MAX_INPUT_PIXELS:
             raise InvalidImage("image is too large")
         image.load()

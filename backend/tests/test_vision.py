@@ -62,6 +62,23 @@ def test_load_image_rejects_decompression_bomb_header_without_decoding(monkeypat
         load_image(_png(100, 100))
 
 
+def test_load_image_refuses_formats_other_than_png_jpeg_webp():
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), (1, 2, 3)).save(buf, format="GIF")
+    with pytest.raises(InvalidImage):
+        load_image(buf.getvalue())
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), (1, 2, 3)).save(buf, format="BMP")
+    with pytest.raises(InvalidImage):
+        load_image(buf.getvalue())
+
+
+def test_load_image_accepts_webp():
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), (1, 2, 3)).save(buf, format="WEBP")
+    assert load_image(buf.getvalue()).size == (8, 8)
+
+
 def test_load_image_accepts_one_pixel_image():
     assert load_image(_png(1, 1)).size == (1, 1)
 
