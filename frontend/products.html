@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Product catalog · Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="group">
+      <a class="brand" href="projects.html">ATELIER</a>
+      <span class="chip studio" id="studio-brand" hidden></span>
+      <div class="crumb">
+        <span class="icon" aria-hidden="true">folder_open</span>
+        <strong id="crumb-name"></strong><span aria-hidden="true">•</span><span>Products</span>
+      </div>
+    </div>
+    <nav aria-label="Account">
+      <button id="sign-out" type="button">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="page products" id="products" hidden>
+    <nav class="project-nav" aria-label="Project">
+      <a id="nav-projects" href="projects.html"><span class="icon" aria-hidden="true">arrow_back</span>All projects</a>
+      <a id="nav-editor" href="editor.html"><span class="icon" aria-hidden="true">architecture</span>2D canvas</a>
+      <a id="nav-design" href="design.html"><span class="icon" aria-hidden="true">palette</span>Brief &amp; materials</a>
+      <a id="nav-consultant" href="consultant.html"><span class="icon" aria-hidden="true">forum</span>Design consultant</a>
+      <a id="nav-products" href="products.html" aria-current="page"><span class="icon" aria-hidden="true">inventory_2</span>Products</a>
+      <a id="nav-favorites" href="favorites.html"><span class="icon" aria-hidden="true">favorite</span>Favorites <span class="mono" id="nav-favorites-count"></span></a>
+    </nav>
+
+    <header class="design-head">
+      <span class="label accent">Product catalog</span>
+      <h1 id="project-name"></h1>
+      <p class="muted">Browse furniture, lighting and finishes. Add anything you like to this project's shared favorites list.</p>
+    </header>
+
+    <div class="disclaimer" role="note">
+      <span class="icon" aria-hidden="true">info</span>
+      <div>
+        <h2>Demo data</h2>
+        <p>These products and prices are for demonstration only and are not a real offer. Images are a generic placeholder until real photos are added.</p>
+      </div>
+    </div>
+
+    <div class="card product-filters">
+      <div class="form-grid">
+        <label for="search">Search
+          <input id="search" type="search" placeholder="Name, color, material…" autocomplete="off">
+        </label>
+        <label for="filter-category">Category
+          <select id="filter-category">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label for="filter-type">Product type
+          <select id="filter-type">
+            <option value="">All types</option>
+          </select>
+        </label>
+        <div class="row">
+          <label for="price-min">Min price (₪)
+            <input id="price-min" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </label>
+          <label for="price-max">Max price (₪)
+            <input id="price-max" type="number" inputmode="decimal" min="0" step="1" placeholder="Any">
+          </label>
+        </div>
+      </div>
+      <div class="row between product-filters-foot">
+        <p class="status" id="filter-status" role="status" aria-live="polite"></p>
+        <button type="button" id="clear-filters" class="ghost">Clear filters</button>
+      </div>
+    </div>
+
+    <p class="muted small" id="result-count"></p>
+    <div class="card inset" id="no-results" hidden>
+      <h2>No products match</h2>
+      <p class="muted">Try a different search, or clear the filters to see the whole catalog.</p>
+      <button type="button" id="no-results-clear" class="primary">Clear filters</button>
+    </div>
+    <ul class="product-grid" id="product-grid"></ul>
+  </main>
+
+  <!-- Product details -->
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="product-detail" id="detail-body"></div>
+    <div class="dialog-actions">
+      <button type="button" id="detail-compare" class="ghost">Add to comparison</button>
+      <button type="button" id="detail-favorite" class="primary">Add to favorites</button>
+      <button type="button" id="detail-close">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Comparison -->
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <h2 id="compare-title">Compare products</h2>
+    <p class="muted small" id="compare-hint"></p>
+    <div class="table-wrap">
+      <table id="compare-table"></table>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="compare-clear" class="ghost">Clear comparison</button>
+      <button type="button" id="compare-close">Close</button>
+    </div>
+  </dialog>
+
+  <div id="compare-tray" class="compare-tray" hidden role="region" aria-label="Products selected for comparison">
+    <span id="compare-tray-count" class="mono"></span>
+    <button type="button" id="compare-tray-open" class="primary">Compare</button>
+    <button type="button" id="compare-tray-clear" class="ghost">Clear</button>
+  </div>
+
+  <script src="vendor/supabase-js-2.119.1.umd.js"></script>
+  <script type="module" src="js/pages/products.js"></script>
+</body>
+</html>
