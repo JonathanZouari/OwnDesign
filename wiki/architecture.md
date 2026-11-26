@@ -75,3 +75,37 @@ Design assistance (`backend/app/routes/design.py`, `consultant.py`, catalog in `
   the endpoint answers 503.
 - **Frontend:** `design.html` (brief, materials, moodboard tabs), `consultant.html`; pure logic in
   `frontend/js/design-logic.js`.
+
+## Product catalog and favorites
+
+Phase 3 (`supabase/migrations/20261126090000*`, `20261126090500*`): a shared, read-only
+`products` table (85 synthetic rows across 6 categories and 17 product types, seeded by
+migration; one generic placeholder image for all rows today, replaceable per row without a
+schema change) and `project_favorites` (one row per product kept by a project, unique on
+`(project_id, product_id)`). `backend/app/products.py` holds the category/type lookup used only
+to drive the frontend's dependent filter; it is not a validation layer, since category and
+product type are never write inputs.
+
+A database trigger (`favorites_enforce_rules`) is a defense-in-depth layer on top of the
+backend's own validation: it rejects a quantity that is not a whole number for a unit-priced
+product or that has more than two decimal places for an area-priced (`sqm`) one, and it resets
+`approval_status` to `pending` on any quantity change, even one made directly against the table.
+`authenticated` has no insert/update/delete grant on either table (same access model as every
+other table), so this holds regardless of how a write reaches the row.
+
+API (`backend/app/routes/products.py`, `backend/app/routes/favorites.py`):
+`GET /v1/products` returns the whole catalog in one call (small enough that search, filtering,
+the price range and same-type comparison are all client-side); under
+`/v1/projects/{id}/favorites`: `GET` (items with the embedded product and each item's `cost`,
+plus `totals.all_favorites`/`totals.approved`, computed in Python with `Decimal` and rounded to
+2 decimal places), `POST` (add, default quantity 1, 409 on a duplicate product), `PUT
+/{favorite_id}` (change quantity), `POST /{favorite_id}/approve` and `.../unapprove` (client
+only, checked against `project["client_user_id"]`; an optimistic `expected_quantity` check
+returns 409 if the quantity changed since the caller last saw it), `DELETE /{favorite_id}`.
+Every write goes through `_writable_project` (reused from `design.py`); every read through
+`_project_or_404` (from `projects.py`).
+
+- **Frontend:** `products.html` (search, category/type/price filters, product detail and
+  comparison dialogs) and `favorites.html` (quantities, approval, totals); pure logic in
+  `frontend/js/products-logic.js`. Costs and totals are never recomputed client-side: both pages
+  always display the server's own `cost`/`totals` values.

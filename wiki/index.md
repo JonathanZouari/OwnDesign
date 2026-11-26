@@ -13,10 +13,11 @@ Project memory for Atelier. Rules for maintaining it are in [`../CLAUDE.md`](../
 - [architecture.md](architecture.md): how frontend, backend and Supabase fit together; access model; plan geometry.
 - [security.md](security.md): tenant isolation, review findings and what was fixed.
 - [testing.md](testing.md): the test suites, how to run them, what they cover and what they do not.
+- [deployment.md](deployment.md): the Railway services, the planned environment layout and the manual setup steps.
 
 ## Design
 
-- [design.md](design.md): the Stitch design system, the eight screens and their state, rules for turning a screen into a page.
+- [design.md](design.md): the Stitch design system, the app's screens and their state, rules for turning a screen into a page.
 
 ## History
 

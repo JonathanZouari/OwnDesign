@@ -31,6 +31,12 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 
 `index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
 
+`products.html` (catalog, search/filters, product detail and comparison dialogs) and
+`favorites.html` (quantities, approval, totals) also have no Stitch screen: this session's
+Stitch connector could not see the "AI Interior Design Platform" project (`decisions.md`), so
+both pages were built directly against the tokens and component classes below instead of from a
+pulled mockup.
+
 ## Rules for turning a Stitch screen into a page
 
 - Stitch HTML uses the Tailwind CDN and inline scripts. The app uses neither: plain CSS, ES modules,

@@ -32,11 +32,25 @@ designer work on the same floor plan. AI assistance comes in later phases.
 - The client and the studio's designers see the same brief, finishes and moodboard; the conversation is
   private to the user who held it.
 
+## Built: Product catalog and favorites
+
+Source: a separate catalog-feature PRD (outside this repository, see `decisions.md`), not the
+main `Interior_Design_AI_PRD_EN.md` phases.
+
+- A shared, synthetic product catalog (`products.html`): 85 demo products across 6 categories
+  and 17 types, free-text search, category/type/price filters, product detail and a same-type
+  comparison of 2-4 products. Clearly marked as demo data.
+- A shared, per-project favorites list (`favorites.html`): add/remove, change quantity, and the
+  client's approval; a quantity change on an approved favorite returns it to pending. Two totals:
+  all favorites, and approved only, both computed on the server.
+- Deployment files for Railway exist (`wiki/deployment.md`); the Railway project and environments
+  themselves are not created yet.
+
 ## Not built yet
 
 Renderings, budget, dossier,
-messaging and tasks, studio branding, invitation emails, per-project team permissions, deployment,
-rate limiting, subscriptions and credits.
+messaging and tasks, studio branding, invitation emails, per-project team permissions, Railway
+environments, rate limiting, subscriptions and credits.
 
 ## Next
 

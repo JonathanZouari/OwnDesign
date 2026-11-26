@@ -17,8 +17,11 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_geometry.py` | unit, edge | geometry validation: bounds, duplicates, openings outside walls |
 | `backend/tests/test_api.py` | integration, edge | auth, studios, invites, projects, versions, isolation, quotas, 413 on chunked upload, studio activity (members only) |
 | `backend/tests/test_e2e.py` | end to end, edge | client journey (portal, wizard, editor, sign-up, save, reload); designer journey (studio dashboard metrics, invite, project cards, search, activity, edit a client's project); portal entry points (personal invite, blank canvas, invalid links, markup and long names) |
+| `backend/tests/test_favorites_math.py` | unit | favorite cost/rounding logic (`backend/app/routes/favorites.py`'s `_line_cost`/`_totals`/`_money`), no database needed; reproduces the PRD's worked cost example exactly |
+| `backend/tests/test_products.py` | integration, edge | catalog listing and taxonomy; add/duplicate/concurrent-add; approval (client-only, 403 for others, optimistic-quantity 409); quantity validation per price unit, including via a direct write to prove the database trigger; parquet sqm cost; remove/re-add; project and stranger isolation, including direct Data-API access; suspended studio |
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
+| `frontend/tests/products-logic.test.js` | unit, edge | search/filter/price-range, same-type comparison rules, quantity validation per price unit, price/dimension formatting |
 
 ## Required after every change
 
@@ -33,6 +36,15 @@ End to end, regression (both full suites) and edge cases for the change (`CLAUDE
 reload; designer sees the client's data; client-side rejections, markup stays text; stranger and signed-out
 visitor; consultant page limits) passes together with `test_e2e.py` (9 browser tests in all). No chat message
 reaches OpenAI in the suite; the real call was checked by hand once.
+
+2026-11-26 (product catalog and favorites): this checkout had no `backend/.env`, so only the
+tests that need no database ran here: `backend/tests/test_geometry.py` (22 passed, unchanged) and
+the new `backend/tests/test_favorites_math.py` (6 passed — reproduces the PRD's worked example
+exactly: 6200.00 all-favorites, 5400.00 approved). `frontend`: 44 passed (the pre-existing 24 plus
+the new 20 in `products-logic.test.js`). `backend/tests/test_products.py` (integration, needs
+Supabase) and the planned browser E2E journeys for this feature are written but **not run** in
+this session — see `wiki/open-items.md`. Run `cd backend && uv run pytest` with a configured
+`.env` before relying on this feature in production.
 
 ## Local setup notes
 

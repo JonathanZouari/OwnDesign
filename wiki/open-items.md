@@ -29,8 +29,15 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
+- Railway environments are not created yet: deployment files exist (`wiki/deployment.md`), but the project, environments, services and branch connections need the user's go-ahead, plus a decision on which Supabase project(s) and which GitHub remote to use.
 - Sign-out does not invalidate an already issued token before it expires.
+
+## Product catalog and favorites gaps
+
+- **Only one generic product image** for all 85 products, by design for this version; swapping a product's `image_url` needs no schema change (`wiki/architecture.md`).
+- **No admin interface for the catalog**: adding, editing or retiring a product means a new migration.
+- **This session could not run the integration or E2E tests** for the feature (`backend/tests/test_products.py`, and the E2E journeys still to write) because `backend/.env` is not present in this checkout; only `backend/tests/test_geometry.py` and the new `backend/tests/test_favorites_math.py` (pure cost/rounding logic) actually ran here. The integration suite is written and should be run wherever a configured `backend/.env` exists before this feature is relied on. See `wiki/testing.md`.
+- **No browser E2E coverage yet** for the catalog/favorites user journeys (search, filter, compare, add, approve, quantity-change-resets-approval, isolation) — the acceptance scenarios were checked by code review and the integration tests' logic, not by a running browser.
 
 ## Smaller
 

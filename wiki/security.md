@@ -47,6 +47,20 @@ checks, signed URLs, no IDOR through asset or room ids. Not fixed: see the Phase
 duplicate chat message after a failed answer, unvalidated `?project=`); a security review of the frontend
 commits is still to do.
 
+## Review of the product catalog and favorites (Phase 3)
+
+Security-reviewer agents on the local commits (backend/schema, then frontend), run under the
+`security-review` skill. No finding in either pass. Checked and clean: tenant isolation of
+`project_favorites` through the same RLS subquery pattern as every other project-scoped table;
+only `project["client_user_id"]` may approve or unapprove, checked before the service-role
+write; `authenticated` has no write grant on `products` or `project_favorites`, confirmed through
+the API and directly against the Supabase Data API; the `favorites_enforce_rules` trigger
+(quantity validation, approval reset on quantity change) holds even for a direct write, not only
+through the backend route; the add-favorite unique-violation race (`23505`) leaves exactly one
+row under concurrent requests; no raw HTML/`innerHTML` in the new frontend pages, consistent with
+`frontend/js/ui.js`'s text-only DOM builder; the `?project=` query parameter is validated the
+same way as on the existing design/consultant pages before use in an API path.
+
 ## Every stage
 
 Run the `security-review` skill on the branch's local commits before pushing (`CLAUDE.md`, step 7), and add

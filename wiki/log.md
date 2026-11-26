@@ -101,3 +101,41 @@ Several findings fixed (suspended studios, upload race, consultant cap and conte
 ## [2026-11-23] test | Phase 2 verified
 Backend 94 passed, frontend 31 passed. Pages: [testing](testing.md).
 
+## [2026-11-26] build | Product catalog and favorites (data, backend, frontend)
+Built the shared product catalog and per-project favorites feature from a separate PRD
+(`decisions.md`). Data: `supabase/migrations/20261126090000_products_favorites.sql` and
+`20261126090500_products_seed.sql` (85 synthetic products, RLS, `favorites_enforce_rules`
+trigger). Backend: `backend/app/products.py`, `backend/app/routes/products.py`,
+`backend/app/routes/favorites.py`, `Favorite*` schemas, registered in `main.py`. Frontend:
+`frontend/js/products-logic.js`, `frontend/products.html`/`js/pages/products.js`,
+`frontend/favorites.html`/`js/pages/favorites.js`, nav links added to `design.html`,
+`consultant.html` and `editor.html`. Commits `4712879`..`476639a`. Pages:
+[architecture](architecture.md), [decisions](decisions.md), [design](design.md).
+
+## [2026-11-26] security | Product catalog and favorites reviewed
+Two `security-review` passes (backend/schema, then frontend) on the local commits. No finding in
+either. Checks: tenant isolation, client-only approval, no write grant for `authenticated`,
+trigger holds for a direct write, unique-violation race, no raw HTML in the new pages. Pages:
+[security](security.md).
+
+## [2026-11-26] test | Product catalog and favorites: what ran here
+No `backend/.env` in this checkout, so only `backend/tests/test_geometry.py` (22, unchanged) and
+the new `backend/tests/test_favorites_math.py` (6, no database needed) ran; `frontend`: 44 passed
+(24 pre-existing + 20 new). `backend/tests/test_products.py` (integration) and the feature's
+browser E2E journeys are written but not run in this session. Pages: [testing](testing.md),
+[open-items](open-items.md).
+
+## [2026-11-26] infra | Railway deployment files added, environments not created
+`backend/railway.json`, `frontend/railway.json`, `frontend/scripts/write-config.sh`,
+`frontend/.env.example`; `README.md` documents the two services. The Railway project,
+environments, services and branch connections themselves need the user's go-ahead and a
+decision on the Supabase project(s) and GitHub remote to use. Pages: [deployment](deployment.md),
+[open-items](open-items.md).
+
+## [2026-11-26] decision | Stitch MCP skipped for the two new screens
+This session's Stitch connector cannot see the "AI Interior Design Platform" project (not in its
+owned or shared project list; direct access by id refused). The user chose to build the catalog
+and favorites pages directly against the existing design system rather than create a
+disconnected new Stitch project or share project access. Pages: [decisions](decisions.md),
+[design](design.md).
+
