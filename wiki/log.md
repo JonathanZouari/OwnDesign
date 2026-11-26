@@ -132,6 +132,17 @@ environments, services and branch connections themselves need the user's go-ahea
 decision on the Supabase project(s) and GitHub remote to use. Pages: [deployment](deployment.md),
 [open-items](open-items.md).
 
+## [2026-11-26] build | Product catalog and favorites: code review and fixes
+Medium-effort code review (4 parallel finder angles + verification) on the full `dev` diff for
+this feature. 8 findings reported, 7 fixed: Enter key could fire a duplicate quantity save
+(`frontend/js/pages/favorites.js`); `approve`/`unapprove` could report 404 instead of 409 on a
+race between reading and writing the expected quantity; the quantity whole-number/two-decimal
+rule was enforced only by the database trigger despite a comment claiming the backend already
+did, now validated in `backend/app/routes/favorites.py` first; a duplicate `UNIQUE_VIOLATION`
+constant, dead `CATEGORY_IDS`/`PRODUCT_TYPE_IDS`, and a few small efficiency nits. One finding
+(new CSS duplicating `.card`/image-placeholder styling) recorded in `open-items.md` instead of
+fixed. Commit `a0f01f7`. Pages: [architecture](architecture.md), [open-items](open-items.md).
+
 ## [2026-11-26] decision | Stitch MCP skipped for the two new screens
 This session's Stitch connector cannot see the "AI Interior Design Platform" project (not in its
 owned or shared project list; direct access by id refused). The user chose to build the catalog

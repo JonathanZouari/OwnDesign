@@ -52,3 +52,4 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
+- `.product-card`, `.detail-image` and `.compare-thumb` in `app.css` duplicate styling already defined by `.card` and the `.asset img`/`.preview` image-placeholder pattern, instead of composing those classes. Found by code review; left as a cosmetic cleanup, not fixed.
