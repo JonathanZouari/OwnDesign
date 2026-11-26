@@ -195,3 +195,21 @@ class MoodboardBody(Strict):
         if len(keys) != len(set(keys)):
             raise ValueError("an item can appear once on the board")
         return self
+
+
+class CutoutBody(Strict):
+    """Exactly one prompt: a box (x1, y1, x2, y2) or a point (x, y), all values in 0..1 of the photo's size."""
+
+    box: Annotated[list[float], Field(min_length=4, max_length=4)] | None = None
+    point: Annotated[list[float], Field(min_length=2, max_length=2)] | None = None
+
+    @model_validator(mode="after")
+    def _one_prompt(self):
+        if (self.box is None) == (self.point is None):
+            raise ValueError("give exactly one of box or point")
+        values = self.box if self.box is not None else self.point
+        if any(not math.isfinite(v) or v < 0 or v > 1 for v in values):
+            raise ValueError("coordinates must be between 0 and 1")
+        if self.box is not None and (self.box[2] <= self.box[0] or self.box[3] <= self.box[1]):
+            raise ValueError("the box must have a positive area")
+        return self
