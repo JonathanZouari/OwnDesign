@@ -221,3 +221,11 @@ Fixed in `load_image` after the review note. 28 vision tests pass. Commit `2933e
 quota (photos 30, cutouts 60), and `cutout_requests` with `reserve_cutout` (daily cap per user). Commit `0967a65`.
 Not applied to the dev Supabase project: it needs database review and the user's approval, and no local Postgres
 is available to test it. The SQL is untested.
+
+## [2026-11-27] infra | Cutout migration applied to owndesign-dev; unused project deleted
+Applied `20261127090000_asset_cutouts.sql` to the linked dev project `owndesign-dev` with the user's approval.
+The CLI lists that project as "production" in its environment label; the repo's dev Supabase project is the same
+project. `migration list --remote` now shows the migration as applied. The SQL has not yet had the database
+review the plan requires, and no test has run against it yet. The same project's account also held `yumm-ai-demo`,
+which the user asked to delete (the name they gave for "catering ai" was not in the account); deleted with the
+user's approval. Nothing else was changed in the account.
