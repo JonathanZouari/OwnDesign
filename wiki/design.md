@@ -32,10 +32,15 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 `index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
 
 `products.html` (catalog, search/filters, product detail and comparison dialogs) and
-`favorites.html` (quantities, approval, totals) also have no Stitch screen: this session's
+`favorites.html` (quantities, approval, totals) have no *pulled* Stitch screen: this session's
 Stitch connector could not see the "AI Interior Design Platform" project (`decisions.md`), so
 both pages were built directly against the tokens and component classes below instead of from a
-pulled mockup.
+mockup in that project. At the user's request, a separate Stitch project ("ATELIER Product
+Catalog", reached through this session's own connector) was later used to generate visual
+reference mockups of the same two screens from a text prompt describing this design system;
+Stitch's own first attempt reproduced "Architectural Atelier" almost exactly. The catalog
+mockup is saved as `design/stitch/products.html` (plus `products.png`) purely as a visual
+reference — it is not wired to any data and is not the page that ships.
 
 ## Rules for turning a Stitch screen into a page
 

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed":"#ffdbcf","surface-container-high":"#e9e8e4","surface-container-lowest":"#ffffff","error":"#ba1a1a","surface-container":"#efeeea","primary-container":"#9f3c16","inverse-surface":"#30312e","inverse-primary":"#ffb59c","tertiary-fixed-dim":"#ffb59c","surface-container-low":"#f5f3f0","surface":"#fbf9f5","secondary-container":"#c6e8cc","background":"#fbf9f5","on-background":"#1b1c1a","outline":"#8a726a","on-error-container":"#93000a","on-secondary-fixed-variant":"#304d39","on-primary-container":"#ffc9b7","on-surface-variant":"#57423b","surface-tint":"#a23e18","secondary-fixed":"#c9ebcf","tertiary":"#7e2600","on-primary-fixed-variant":"#822701","surface-bright":"#fbf9f5","on-tertiary-container":"#ffc9b7","on-primary-fixed":"#390c00","on-tertiary":"#ffffff","error-container":"#ffdad6","primary":"#7f2500","on-secondary":"#ffffff","surface-container-highest":"#e4e2df","primary-fixed":"#ffdbd0","on-tertiary-fixed":"#390c00","on-secondary-container":"#4b6953","on-error":"#ffffff","on-primary":"#ffffff","tertiary-container":"#9f3c16","secondary-fixed-dim":"#adcfb4","on-tertiary-fixed-variant":"#822801","secondary":"#47654f","surface-variant":"#e4e2df","on-secondary-fixed":"#032110","inverse-on-surface":"#f2f1ed","primary-fixed-dim":"#ffb59c","on-surface":"#1b1c1a","outline-variant":"#dec0b7","surface-dim":"#dbdad6"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","margin-tablet":"2.5rem","space-xs":"0.25rem","margin":"1.25rem","gutter-desktop":"2rem","margin-desktop":"3.5rem","space-xl":"2.5rem","gutter":"1.5rem","space-sm":"0.5rem","space-md":"1rem","space-2xl":"4rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"label-sm":["Inter"],"headline-sm":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"display":["Plus Jakarta Sans"],"body-sm":["Inter"]},fontSize:{"headline-lg":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"600"}],"display-mobile":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-lg":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"600"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"600"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"body-md":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"headline-lg-mobile":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"500"}],"display":["3.5rem",{"lineHeight":"4.25rem","letterSpacing":"-0.03em","fontWeight":"600"}],"body-sm":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(27,28,26,0.04)]"><div class="h-28 max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex flex-col justify-between"><div class="h-16 flex items-center justify-between"><div class="flex items-center gap-space-lg"><span class="font-headline-sm text-headline-sm tracking-wider uppercase text-on-surface">ATELIER</span><div class="h-4 w-px bg-outline-variant/60 hidden sm:block"></div><nav class="hidden sm:flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="all-projects" href="#">Villa Bellavista</a><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-medium">Products</span></nav></div><div class="flex items-center gap-space-md"><button class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">search</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">share</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-12 flex items-center justify-between overflow-x-auto"><nav class="flex items-center gap-space-lg h-full" data-active-classes="text-primary border-b-2 border-primary-container font-medium"><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="all-projects" href="#">All projects</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="2d-canvas" href="#">2D canvas</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="brief-and-materials" href="#">Brief &amp; materials</a><a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="design-consultant" href="#">Design consultant</a><a aria-current="page" class="h-full flex items-center transition-colors whitespace-nowrap text-primary border-b-2 border-primary-container font-medium" data-path="products" href="#">Products</a></nav><div class="flex items-center pl-space-lg"><a class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors whitespace-nowrap" data-path="favorites" href="#"><span class="material-symbols-outlined text-[14px] text-tertiary">favorite</span><span>Favorites (3)</span></a></div></div></div></header><main class="w-full pt-28 bg-surface min-h-[calc(100vh-140px)]"><div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Context Header Area -->
+<section class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Specification &amp; FF&amp;E</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Revision v4.2</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Villa Bellavista Penthouse</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          Browse bespoke furniture, architectural lighting, and curated natural finishes. Add approved items directly into the shared client review portfolio.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Spec Matrix (.csv)</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Propose Custom Finish</span>
+</button>
+</div>
+</div>
+<!-- Notice Advisory Bar -->
+<div class="mt-space-sm flex items-center justify-between gap-space-md px-space-md py-space-sm bg-surface-container-low rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-primary">info</span>
+<span class="font-body-sm text-body-sm">
+<strong class="font-semibold text-on-surface">Design Stage Demonstration:</strong> All catalog specifications, supplier lead times, and unit allowances are indicative for spatial visualization only.
+        </span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>Currency: ILS (₪)</span>
+<span class="text-outline">·</span>
+<span>Honed/Custom Tier</span>
+</div>
+</div>
+</section>
+<!-- Filter & Parameter Controls -->
+<section class="mb-space-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-space-sm items-center">
+<!-- Search Field -->
+<div class="lg:col-span-4 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="Search finishes, nomenclature, atelier..." type="text"/>
+</div>
+<!-- Category Dropdown -->
+<div class="lg:col-span-2 relative">
+<select class="w-full h-10 px-3 pr-8 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all cursor-pointer">
+<option>All Divisions</option>
+<option>Furniture &amp; Millwork</option>
+<option>Architectural Lighting</option>
+<option>Textiles &amp; Drapery</option>
+<option>Ceramics &amp; Vessels</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+<!-- Product Typology Dropdown -->
+<div class="lg:col-span-2 relative">
+<select class="w-full h-10 px-3 pr-8 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all cursor-pointer">
+<option>All Typologies</option>
+<option>Lounge Seating</option>
+<option>Low &amp; Dining Tables</option>
+<option>Perimeter Lighting</option>
+<option>Floor Coverings</option>
+<option>Object Sculptures</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+<!-- Budget Range Inputs -->
+<div class="lg:col-span-3 flex items-center gap-space-xs">
+<div class="relative w-full">
+<span class="absolute left-2.5 top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-outline">₪</span>
+<input class="w-full h-10 pl-6 pr-2 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all" placeholder="Min" type="number"/>
+</div>
+<span class="text-outline font-label-md text-label-md">—</span>
+<div class="relative w-full">
+<span class="absolute left-2.5 top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-outline">₪</span>
+<input class="w-full h-10 pl-6 pr-2 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all" placeholder="Max" type="number"/>
+</div>
+</div>
+<!-- Reset Trigger -->
+<div class="lg:col-span-1 flex justify-end">
+<button class="h-10 px-space-sm inline-flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">
+            Clear all
+          </button>
+</div>
+</div>
+<!-- Quick Filter Pills -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Quick Select:</span>
+<button class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1">
+<span>In Stock Europe</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm">
+          LEED Certified Finish
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm">
+          Custom Joinery
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm">
+          Natural Stone / Travertine
+        </button>
+</div>
+</div>
+</section>
+<!-- Query Status & Sorting Meta -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Showing 42</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">of 85 specified elements</span>
+<span class="inline-block mx-1 w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">8 Ready for Sample Request</span>
+</div>
+<div class="flex items-center gap-space-sm self-end sm:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<div class="relative">
+<select class="h-8 pl-2 pr-7 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Curated Editorial</option>
+<option>Unit Allowance: Low to High</option>
+<option>Unit Allowance: High to Low</option>
+<option>Lead Time (Fastest)</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+</section>
+<!-- Product Grid: 8 Bespoke Architecture & Design Artifacts -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md pb-space-2xl" style="margin-bottom: 4rem;">
+<!-- Card 1 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Living Saloon</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- Elegant Line Graphic Representation -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<path d="M15 70 Q 15 50 30 50 L 90 50 Q 105 50 105 70 L 105 82 Q 105 88 98 88 L 22 88 Q 15 88 15 82 Z"></path>
+<path d="M22 88 L 18 100"></path>
+<path d="M98 88 L 102 100"></path>
+<path d="M30 50 L 30 40 Q 30 32 38 32 L 82 32 Q 90 32 90 40 L 90 50"></path>
+<path d="M60 50 L 60 88" stroke-dasharray="2 3"></path>
+<path d="M25 65 Q 40 60 60 65 Q 80 60 95 65"></path>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Furniture · Sofa
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Lead: 8 Wks</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Lina Curule Velvet Sofa
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Deep rust mohair velvet with brushed blackened steel plinth. Specified for northern light exposure.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪4,850.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Living Saloon</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Travertine Table -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<polygon points="20,60 60,45 100,60 60,75"></polygon>
+<polygon points="20,68 60,53 100,68 60,83" stroke-dasharray="1 2"></polygon>
+<path d="M20 60 L 20 68"></path>
+<path d="M60 75 L 60 83"></path>
+<path d="M100 60 L 100 68"></path>
+<rect height="22" width="12" x="42" y="80"></rect>
+<rect height="22" width="12" x="66" y="80"></rect>
+<circle cx="60" cy="60" fill="currentColor" r="1.5"></circle>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Furniture · Table
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">In Stock</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Travertine Low Coffee Table
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Open-pore Roman travertine monolith with organic beveled edge profile and satin sealant.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪2,400.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-high text-primary font-medium transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">done</span>
+<span>Selected</span>
+</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Reading Nook</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Floor Lamp -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<ellipse cx="60" cy="102" rx="20" ry="5"></ellipse>
+<line x1="60" x2="60" y1="102" y2="30"></line>
+<path d="M60 30 Q 60 16 75 16 L 82 16"></path>
+<path d="M72 16 L 92 36 L 68 36 Z"></path>
+<line x1="80" x2="80" y1="36" y2="44"></line>
+<circle cx="80" cy="46" fill="currentColor" r="3"></circle>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Lighting · Floor Lamp
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">2700K Warm</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Ochre Slender Floor Lamp
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Spun raw brass with baked terracotta patina cone and foot dimmer pedal.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪1,150.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-high text-primary font-medium transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">done</span>
+<span>Selected</span>
+</button>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Master Suite</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Curtains -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<line stroke-width="2.5" x1="20" x2="100" y1="20" y2="20"></line>
+<path d="M30 20 Q 35 60 28 100"></path>
+<path d="M40 20 Q 45 60 38 100"></path>
+<path d="M50 20 Q 55 60 48 100"></path>
+<path d="M70 20 Q 65 60 72 100"></path>
+<path d="M80 20 Q 75 60 82 100"></path>
+<path d="M90 20 Q 85 60 92 100"></path>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Textiles · Curtain Panel
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">380 GSM</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Terra Washed Linen Curtains
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Belgian stonewashed linen in natural unbleached chalk tone with ripple-fold track heading.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪680.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Vestibule</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Ribbed Vase -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<ellipse cx="60" cy="24" rx="14" ry="4"></ellipse>
+<path d="M46 24 C 44 45, 30 65, 35 96 C 36 102, 84 102, 85 96 C 90 65, 76 45, 74 24"></path>
+<line x1="50" x2="42" y1="30" y2="94"></line>
+<line x1="60" x2="60" y1="28" y2="98"></line>
+<line x1="70" x2="78" y1="30" y2="94"></line>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Decor · Vase
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Artisan Made</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Brutalist Ceramic Ribbed Vase
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Hand-thrown chamotte stoneware with textural ribbed body and matte iron reduction wash.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪320.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Private Study</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Armchair -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<path d="M35 45 Q 35 30 60 30 Q 85 30 85 45 L 85 75 Q 85 85 60 85 Q 35 85 35 75 Z"></path>
+<path d="M22 55 Q 22 50 35 52 L 35 75 Q 22 75 22 68 Z"></path>
+<path d="M98 55 Q 98 50 85 52 L 85 75 Q 98 75 98 68 Z"></path>
+<line x1="38" x2="32" y1="85" y2="102"></line>
+<line x1="82" x2="88" y1="85" y2="102"></line>
+<line x1="45" x2="42" y1="85" y2="98"></line>
+<line x1="75" x2="78" y1="85" y2="98"></line>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Furniture · Seating
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Wool Bouclé</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Nordic Bouclé Armchair
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Sculptural rounded cocoon silhouette in ivory heavyweight bouclé with smoked oak stiletto legs.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪2,100.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+<!-- Card 7 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Living Saloon</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Rug -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<rect height="72" rx="2" width="76" x="22" y="24"></rect>
+<line stroke-dasharray="2 2" x1="28" x2="28" y1="24" y2="96"></line>
+<line stroke-dasharray="2 2" x1="92" x2="92" y1="24" y2="96"></line>
+<path d="M38 36 Q 60 46 82 36"></path>
+<path d="M38 52 Q 60 62 82 52"></path>
+<path d="M38 68 Q 60 78 82 68"></path>
+<path d="M38 84 Q 60 94 82 84"></path>
+<line x1="16" x2="22" y1="28" y2="28"></line>
+<line x1="16" x2="22" y1="48" y2="48"></line>
+<line x1="16" x2="22" y1="68" y2="68"></line>
+<line x1="16" x2="22" y1="88" y2="88"></line>
+<line x1="98" x2="104" y1="28" y2="28"></line>
+<line x1="98" x2="104" y1="48" y2="48"></line>
+<line x1="98" x2="104" y1="68" y2="68"></line>
+<line x1="98" x2="104" y1="88" y2="88"></line>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Textiles · Rug
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">New Zealand Wool</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Hand-Knotted Moss Wool Rug
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Tibetan cross-weave in variable high-low pile. Tonal sage, celadon, and muted eucalyptus palette.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪3,600.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+<!-- Card 8 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="aspect-square bg-surface-container-low relative flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface tracking-wider uppercase">Media Lounge</span>
+</div>
+<button class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+<!-- SVG Graphic for Modular Sectional -->
+<svg class="w-32 h-32 text-on-surface-variant/75 group-hover:scale-105 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 120 120">
+<rect height="42" rx="4" width="42" x="15" y="45"></rect>
+<rect height="42" rx="4" width="48" x="57" y="45"></rect>
+<path d="M15 45 L 15 35 Q 15 30 20 30 L 57 30 L 57 45"></path>
+<path d="M57 30 L 98 30 Q 105 30 105 35 L 105 75 Q 105 87 95 87 L 95 87"></path>
+<line stroke-dasharray="2 2" x1="57" x2="57" y1="45" y2="87"></line>
+<circle cx="36" cy="66" fill="currentColor" r="2"></circle>
+<circle cx="80" cy="66" fill="currentColor" r="2"></circle>
+</svg>
+</div>
+<div class="p-space-md flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Furniture · Sofa
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Modular 3-Piece</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 cursor-pointer">
+            Sorrento Modular Sectional
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Low-slung Italian modular lounge system upholstered in heavyweight taupe micro-chenille.
+          </p>
+<div class="mt-2 font-mono text-body-md font-semibold text-on-surface">
+            ₪7,950.00 <span class="text-outline font-normal text-label-sm">/ unit</span>
+</div>
+</div>
+</div>
+<div class="px-space-md pb-space-md pt-space-xs grid grid-cols-2 gap-space-xs">
+<button class="w-full py-2 px-space-xs rounded bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+<span>Favorite</span>
+</button>
+<button class="w-full py-2 px-space-xs rounded bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">compare_arrows</span>
+<span>Compare</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Editorial Section Divider & Supplier Directory Callout -->
+<section class="mb-space-xl p-space-lg rounded-xl bg-surface-container-low flex flex-col lg:flex-row items-center justify-between gap-space-lg shadow-sm">
+<div class="flex items-start gap-space-md max-w-2xl">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">draw</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Need a Bespoke Fabric or Custom Millwork Dimension?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Our in-house fabrication atelier can adjust timber species, stone veining selection, and frame dimensions directly with the client specification schedule.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full lg:w-auto">
+<button class="flex-1 lg:flex-none px-space-md py-2.5 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors shadow-sm">
+        Request Custom Swatch Box
+      </button>
+<button class="flex-1 lg:flex-none px-space-md py-2.5 rounded bg-secondary text-on-secondary hover:bg-on-secondary-fixed-variant font-label-md text-label-md transition-colors shadow-sm">
+        Contact Millwork Specifier
+      </button>
+</div>
+</section>
+<!-- Floating Active Comparison Tray -->
+<aside class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] sm:w-auto max-w-lg transition-all transform duration-300">
+<div class="bg-inverse-surface text-inverse-on-surface px-space-md py-2.5 rounded-full shadow-2xl flex items-center justify-between gap-space-md">
+<!-- Thumbnail & Counter Segment -->
+<div class="flex items-center gap-space-sm">
+<div class="flex -space-x-2 overflow-hidden items-center">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-inverse-surface bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">table_bar</span>
+</div>
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-inverse-surface bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">light</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-inverse-on-surface leading-tight">2 Products Selected</span>
+<span class="font-label-sm text-label-sm text-outline-variant leading-none">Side-by-side dimensions</span>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-md rounded-full bg-primary text-on-primary hover:bg-tertiary-container transition-colors font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm">
+<span>Compare Specs</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-highest/20 text-inverse-on-surface flex items-center justify-center transition-colors" title="Clear comparison queue">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+<script>
+  // Micro-interactions for interactive presentation
+  document.addEventListener('DOMContentLoaded', () => {
+    // Toggle active favorite state dynamically
+    const favButtons = [...document.querySelectorAll('button')].filter((btn) => btn.querySelector('.material-symbols-outlined')?.textContent.trim() === 'favorite');
+    favButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const text = btn.querySelector('span:last-child');
+        if (text && text.textContent.trim() === 'Favorite') {
+          text.textContent = 'Favorited';
+          btn.classList.remove('bg-primary');
+          btn.classList.add('bg-secondary');
+          if (icon) icon.textContent = 'check';
+        } else if (text && text.textContent.trim() === 'Favorited') {
+          text.textContent = 'Favorite';
+          btn.classList.remove('bg-secondary');
+          btn.classList.add('bg-primary');
+          if (icon) icon.textContent = 'favorite';
+        }
+      });
+    });
+  });
+</script></div></main><footer class="w-full bg-surface-container-low"><div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md"><span class="font-semibold tracking-wider text-on-surface uppercase">Atelier Studio System</span><span>© 2025 Atelier Architecture &amp; Interiors.</span></div><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-notice" href="#">Specification Specs</a><a class="hover:text-on-surface transition-colors" data-path="material-suppliers" href="#">Supplier Directory</a><a class="hover:text-on-surface transition-colors" data-path="system-help" href="#">CAD Guidelines</a></div></div></footer></body></html>
