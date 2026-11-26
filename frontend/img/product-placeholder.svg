@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Generic product image placeholder">
+  <rect width="400" height="300" fill="#f1ebe0"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#e6dfd3" stroke-width="1"/>
+  <g fill="none" stroke="#b4a998" stroke-width="2">
+    <rect x="130" y="95" width="140" height="110" rx="6"/>
+    <circle cx="200" cy="150" r="28"/>
+    <path d="M152 205 L182 150 L218 178 L248 125 L278 205" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="200" y="240" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6f665c">Demo product image</text>
+</svg>
