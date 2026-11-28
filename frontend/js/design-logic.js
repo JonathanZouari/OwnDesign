@@ -157,3 +157,58 @@ export function messageState(text, max = MAX_MESSAGE) {
   const length = String(text ?? "").length;
   return { length, canSend: String(text ?? "").trim().length > 0 && length <= max, counter: `${length} / ${max}` };
 }
+
+// ---- cutouts ----------------------------------------------------------------------------------------------------
+
+const finiteIn01 = (value) => Number.isFinite(value) && value >= 0 && value <= 1;
+
+// A detected box ([x1, y1, x2, y2], each 0..1 of the photo) as pixels of the displayed photo.
+export function boxToPixels(box, width, height) {
+  if (!Array.isArray(box) || box.length !== 4 || !(width > 0) || !(height > 0)) return null;
+  const [x1, y1, x2, y2] = box;
+  if (![x1, y1, x2, y2].every(finiteIn01) || x2 <= x1 || y2 <= y1) return null;
+  return { x: x1 * width, y: y1 * height, w: (x2 - x1) * width, h: (y2 - y1) * height };
+}
+
+// A tap at (offsetX, offsetY) on the displayed photo as [x, y] of the photo, 0..1, clamped to its edges.
+export function tapToPoint(offsetX, offsetY, width, height) {
+  if (!(width > 0) || !(height > 0)) return null;
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  return [clamp(offsetX / width), clamp(offsetY / height)];
+}
+
+// The detection under a point: the smallest box that contains it, so a lamp inside a room wins over the room.
+export function pieceAt(detections, x, y) {
+  let best = null;
+  let bestArea = Infinity;
+  for (const item of detections) {
+    const [x1, y1, x2, y2] = item.box;
+    if (x < x1 || x > x2 || y < y1 || y > y2) continue;
+    const area = (x2 - x1) * (y2 - y1);
+    if (area < bestArea) {
+      best = item;
+      bestArea = area;
+    }
+  }
+  return best;
+}
+
+// The request body for POST .../cutout, or null when the prompt is not valid (the server refuses the same).
+export function cutBody({ box, point } = {}) {
+  if ((box === undefined) === (point === undefined)) return null;
+  if (box !== undefined) {
+    if (boxToPixels(box, 1, 1) === null) return null;
+    return { box: [...box] };
+  }
+  if (!Array.isArray(point) || point.length !== 2 || !point.every(finiteIn01)) return null;
+  return { point: [...point] };
+}
+
+const CUT_ERRORS = {
+  409: "This project has reached its limit of cutouts. Remove one to make room.",
+  422: "Nothing to cut out here. Try another piece, or tap a different spot.",
+  429: "Daily cutout limit reached. Please come back tomorrow.",
+  503: "Cutting out is not available right now. Try again shortly.",
+};
+
+export const cutErrorMessage = (status) => CUT_ERRORS[status] ?? "Something went wrong. Please try again.";
