@@ -65,6 +65,9 @@ jobs:
           exit "$missing"
       - run: uv sync --locked
       - run: uv run --locked playwright install --with-deps chromium
+      # The vision tests and the cutout journeys need the model files. Each download is checked against its pinned SHA-256.
+      - name: Fetch the vision models
+        run: uv run --locked python -m scripts.fetch_models
       - name: Write frontend/js/config.js
         working-directory: frontend/js
         env:
