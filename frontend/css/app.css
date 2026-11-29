@@ -605,3 +605,15 @@ dialog.cutout-dialog[open] { animation: cutout-in 150ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   dialog.cutout-dialog[open] { animation: none; }
 }
+
+/* Confirm view: the comparison on top, the two actions in a row below it. */
+#cutout-confirm { grid-template-columns: minmax(0, 1fr); }
+.cutout-compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#cutout-confirm .cutout-actions { justify-content: flex-end; }
+@media (max-width: 719px) {
+  .cutout-compare { grid-template-columns: minmax(0, 1fr); }
+  #cutout-confirm .cutout-actions { justify-content: stretch; }
+}
+
+/* A closed dialog must stay hidden: the rule above sets display, which would otherwise override the UA rule. */
+dialog.cutout-dialog:not([open]) { display: none; }
