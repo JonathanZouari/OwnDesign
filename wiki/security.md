@@ -18,6 +18,16 @@ Sources: `supabase/migrations/`, `backend/app/main.py`, `backend/tests/test_api.
 - Invite tokens are random; the public invite lookup never returns the email.
 - supabase-js is served from `frontend/vendor/`; every page has `script-src 'self'`.
 - The DOM builder writes text nodes only, so plan and project names cannot inject markup.
+- Cutouts: the storage path always comes from the database row, never from the request. Reads go through
+  the caller's RLS; writes use the service key only after that check. The daily cap is reserved before the
+  model runs. Photos must be JPEG, PNG or WebP by their bytes, enforced in the upload route and again in the loader.
+- Model files come from pinned URLs and must match a pinned SHA-256 before use. They are never committed.
+- Test accounts carry a per-session tag, so a run deletes only its own accounts (and any older than six
+  hours, left by a crashed run) ([testing.md](testing.md)).
+
+Reviews of `moodboard-cutouts` (no finding at confidence 8 or higher, unless noted): the model fetch; the vision
+module (one fix: the loader now accepts only the three formats); the detect and cutout endpoints; the dialog,
+its browser journeys and the CI fetch step; the test teardown.
 - Secrets only in git-ignored files. History was scanned before the repository was published.
 
 ## Review of Phase 1

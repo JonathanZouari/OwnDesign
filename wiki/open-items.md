@@ -20,6 +20,17 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - **Studio dashboard** does not link project cards to the brief, finishes or moodboard; designers reach them through the editor.
 - The editor has no link to the Phase 2 pages at 767 px and below.
 
+## Furniture cutouts
+
+- No browser test of the daily-limit (429) and quota (409) messages in the dialog; the backend tests cover the status codes only.
+- The app has no dark mode yet, so the dialog's dark-mode behaviour is untested.
+- The detector finds COCO furniture only. Lamps, rugs, wardrobes and curtains need an open-vocabulary model (YOLOE or YOLO-World).
+- The migration was reviewed by its author, not by the `database-reviewer` subagent that CLAUDE.md names.
+- The dialog's phone layout is set by CSS breakpoints and not yet browser-tested at 320 px.
+- Model files come from a release on the fork `sharonahovav/OwnDesign`. If the repository moves, the URLs in `fetch_models.py` need updating.
+- The `ux-ui-designer` agent named in CLAUDE.md is not installed in this environment. The dialog's spec came from a general-purpose subagent.
+- Until the mobile-web session updates its checkout, its test runs still delete every test account.
+
 ## Studio branding
 
 `branding.html` is a browser-only preview. Still needed: storage and a table for the logo and colours,

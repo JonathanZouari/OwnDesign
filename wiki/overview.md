@@ -43,6 +43,15 @@ designer work on the same floor plan. AI assistance comes in later phases.
 - Keyboard (any layout), drag to look, and on-screen buttons. Walls and windows block, doorways let through.
 - Heights are assumed, because the plan stores none ([architecture.md](architecture.md)).
 
+## Built: furniture cutouts (branch `moodboard-cutouts`, not yet merged)
+
+- Each uploaded photo is analysed for furniture (YOLOv8, on CPU). The client sees outlines and a list of
+  pieces, or taps a spot the detector missed.
+- A chosen piece is cut out with MobileSAM as a transparent PNG and saved as a new image, shown on a
+  checkerboard next to the original. "Keep cutout" keeps it; "Try another" and "Close" delete it.
+- Limits: 60 cutouts per project (separate from the 30 photos) and 100 cutout runs per user per day.
+- The model files are not in git; `backend/scripts/fetch_models.py` downloads them and checks each one's SHA-256.
+
 ## Not built yet
 
 Renderings, budget, dossier,

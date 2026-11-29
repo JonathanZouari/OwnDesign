@@ -229,3 +229,45 @@ project. `migration list --remote` now shows the migration as applied. The SQL h
 review the plan requires, and no test has run against it yet. The same project's account also held `yumm-ai-demo`,
 which the user asked to delete (the name they gave for "catering ai" was not in the account); deleted with the
 user's approval. Nothing else was changed in the account.
+
+## [2026-11-26] build | Detection on upload, detect and cutout endpoints
+`backend/app/routes/design.py`: upload stores detections (a failure stores the photo without them); `POST /assets/{id}/detect`
+and `POST /assets/{id}/cutout` (exactly one box or point, validated by `CutoutBody`). The daily cap answers 429, the cutout
+quota 409, busy or missing models 503, nothing to cut 422. Photo counting now ignores cutouts (found by a test). 36 integration
+tests in `backend/tests/test_cutouts.py`; the full backend suite passed 171 of 171 at that point. Commit `2de81c5`. Pages:
+[architecture](architecture.md), [testing](testing.md).
+
+## [2026-11-26] security | Review of the detection and cutout endpoints
+Scope: `2de81c5`. No finding at confidence 8 or higher: access through RLS before service writes, storage paths from the
+database row, suspended studios refused, `cutout_requests` closed to signed-in users. Pages: [security](security.md).
+
+## [2026-11-28] build | Cut-out dialog on the moodboard
+`f501793`: "Cut out" on each photo (not on cutouts); a modal dialog with outlines, a piece list, tap-to-cut with a keyboard marker,
+a confirm view with the original beside the cutout on a checkerboard. Spec written by a general-purpose subagent (the
+`ux-ui-designer` agent named in CLAUDE.md is not installed here). Logic tests: 20 of 20 in `design-logic.test.js`.
+Deviation from the spec: the backend saves a cutout as soon as it is cut, so "Try another" and "Close" delete it. Pages:
+[open-items](open-items.md), [architecture](architecture.md).
+
+## [2026-11-28] test | Two browser journeys for cutting out a piece
+`a9ca667` in `backend/tests/test_e2e_design.py`: keep a cutout with the mouse (it survives a reload and has no Cut out button);
+cut with the keyboard, then Escape, which deletes the unkept cutout and returns focus. Both pass locally.
+
+## [2026-11-28] infra | CI fetches the vision models before the backend tests
+`51620b8`: the backend job runs `scripts.fetch_models`, which checks each file's SHA-256. Not yet run on GitHub.
+Pages: [testing](testing.md).
+
+## [2026-11-29] test | Test accounts scoped to their session
+`backend/tests/conftest.py`: each session tags its accounts; teardown deletes only those, plus accounts older than six hours.
+Checked against the live service: another run's account survived a full run (the check account was then deleted). Full backend
+suite: 173 passed. Pages: [testing](testing.md), [security](security.md).
+
+## [2026-11-29] security | Review of the dialog, journeys, CI step and teardown
+Scope: `f501793`, `a9ca667`, `51620b8` and the teardown change. No finding at confidence 8 or higher: text-only DOM writes and
+`safeImageUrl` for every image source; the CI step runs only on push, with no secrets passed to it and pinned, hashed downloads;
+the teardown matches only tagged or stale test-domain accounts. Pages: [security](security.md).
+
+## [2026-11-29] docs | Wiki updated for the cutout work
+Pages updated: [architecture](architecture.md) (tables, routes), [overview](overview.md) (furniture cutouts, unmerged),
+[decisions](decisions.md) (YOLOv8 licence, cutout quota, deleted-on-discard), [security](security.md), [testing](testing.md)
+(suites, last result, teardown), [open-items](open-items.md) (cutout gaps, mobile-web checkout still on the old teardown).
+Not pushed; no pull request open.
