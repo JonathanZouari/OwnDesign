@@ -32,6 +32,11 @@ Phase 2 (`supabase/migrations/20261123*`): `project_briefs` (one JSON document p
 `ai_conversations` (unique per project and user), `ai_messages`, `storage_deletions` (queue of files to remove).
 Their SELECT policies go through `projects`, except conversations: only their own user reads them.
 
+Cutouts (`supabase/migrations/20261127090000_asset_cutouts.sql`, applied to the dev project 2026-11-27): `inspiration_assets`
+gains kind `cutout`, `source_asset_id` (set null when the photo is deleted) and `detections` (an array of at most 20).
+The quota trigger counts photos (30) and cutouts (60) separately. `cutout_requests` has RLS on and no grants to
+`anon` or `authenticated`; `reserve_cutout(user, cap)` deletes entries older than a day, then refuses past the cap.
+
 ## Plan geometry
 
 One JSON document per version, validated in `backend/app/schemas.py` and edited by pure functions in
@@ -65,7 +70,7 @@ Quotas: 20 projects per client per studio, 500 versions per project.
 
 Design assistance (`backend/app/routes/design.py`, `consultant.py`, catalog in `backend/app/catalog.py`):
 `GET /v1/catalog`; under `/v1/projects/{id}`: `brief`, `finishes`, `assets`, `moodboard`
-(GET and PUT, assets POST and DELETE), `consultant/messages` (GET, POST). Every write goes through
+(GET and PUT, assets POST and DELETE, `assets/{id}/detect` POST, `assets/{id}/cutout` POST), `consultant/messages` (GET, POST). Every write goes through
 `_writable_project`, which refuses a suspended studio.
 
 - **Images:** private bucket `project-assets`, no storage policies. The backend checks the file's bytes

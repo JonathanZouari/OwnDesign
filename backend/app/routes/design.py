@@ -1,15 +1,28 @@
+import logging
 import uuid
 from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from postgrest.exceptions import APIError
 
 from app.auth import CurrentUser, current_user
 from app.catalog import MATERIALS, STYLES, SURFACES
 from app.db import audit, service
 from app.responses import ok
 from app.routes.projects import _project_or_404
-from app.schemas import Brief, FinishesBody, MoodboardBody
+from app.schemas import Brief, CutoutBody, FinishesBody, MoodboardBody
+from app.vision import (
+    InvalidImage,
+    InvalidPrompt,
+    NothingToCut,
+    Vision,
+    VisionBusy,
+    VisionUnavailable,
+    get_vision,
+)
+
+log = logging.getLogger(__name__)
 
 catalog_router = APIRouter(prefix="/v1/catalog")
 router = APIRouter(prefix="/v1/projects/{project_id}")
@@ -81,7 +94,8 @@ BUCKET = "project-assets"
 MAX_ASSET_BYTES = 5 * 1024 * 1024
 MAX_ASSETS_PER_PROJECT = 30
 SIGNED_URL_SECONDS = 600
-ASSET_COLUMNS = "id, kind, mime, size_bytes, caption, created_at"
+CUTOUT_DAILY_CAP = 100  # cutout runs per user per day, across all projects (enforced by reserve_cutout)
+ASSET_COLUMNS = "id, kind, mime, size_bytes, caption, created_at, source_asset_id, detections"
 
 
 def _sniff(data: bytes) -> tuple[str, str] | None:
@@ -118,6 +132,15 @@ def list_assets(project_id: UUID, user: CurrentUser = Depends(current_user)):
     return ok([{**{k: v for k, v in row.items() if k != "storage_path"}, "url": urls.get(row["storage_path"], "")} for row in rows])
 
 
+def _detections_or_none(vision: Vision, data: bytes) -> list | None:
+    """Detection never blocks an upload: a failure is logged by type only and the photo is stored without detections."""
+    try:
+        return vision.detect(data)
+    except Exception as error:
+        log.warning("furniture detection skipped: %s", type(error).__name__)
+        return None
+
+
 @router.post("/assets", status_code=201)
 def add_asset(
     project_id: UUID,
@@ -125,6 +148,7 @@ def add_asset(
     kind: Literal["inspiration", "existing_item"] = Form(...),
     caption: str = Form("", max_length=200),
     user: CurrentUser = Depends(current_user),
+    vision: Vision = Depends(get_vision),
 ):
     project = _writable_project(user, project_id)
     data = file.file.read(MAX_ASSET_BYTES + 1)
@@ -135,17 +159,21 @@ def add_asset(
     sniffed = _sniff(data)
     if sniffed is None:
         raise HTTPException(415, "Only JPEG, PNG and WebP images are accepted")
-    existing = user.db.table("inspiration_assets").select("id").eq("project_id", project["id"]).execute().data
+    # Photos only: cutouts have their own limit (60, enforced by the database trigger).
+    existing = user.db.table("inspiration_assets").select("id").eq("project_id", project["id"]).neq("kind", "cutout").execute().data
     if len(existing) >= MAX_ASSETS_PER_PROJECT:
         raise HTTPException(409, "This project has reached its limit of images")
     mime, extension = sniffed
+    detections = _detections_or_none(vision, data)
     path = f"{project['id']}/{uuid.uuid4()}.{extension}"
     service().storage.from_(BUCKET).upload(path, data, {"content-type": mime})
+    # Omit the key when there is no result: a JSON null would be stored as the jsonb value 'null', not SQL NULL.
+    extra = {"detections": detections} if detections is not None else {}
     try:
         row = (
             service()
             .table("inspiration_assets")
-            .insert({"project_id": project["id"], "kind": kind, "storage_path": path, "mime": mime, "size_bytes": len(data), "caption": caption.strip(), "uploaded_by": user.id})
+            .insert({"project_id": project["id"], "kind": kind, "storage_path": path, "mime": mime, "size_bytes": len(data), "caption": caption.strip(), "uploaded_by": user.id, **extra})
             .execute()
             .data[0]
         )
@@ -168,6 +196,95 @@ def delete_asset(project_id: UUID, asset_id: UUID, user: CurrentUser = Depends(c
     _drain_storage_deletions()
     audit("asset.removed", user.id, studio_id=project["studio_id"], project_id=project["id"], asset_id=str(asset_id))
     return ok({"id": str(asset_id)})
+
+
+# ---- furniture detection and cutouts ------------------------------------------------------------------------------
+
+
+def _own_asset(user: CurrentUser, project: dict, asset_id: UUID, columns: str) -> dict:
+    """The asset, read through the caller's RLS. Another project's or a stranger's asset is simply not found."""
+    rows = user.db.table("inspiration_assets").select(columns).eq("project_id", project["id"]).eq("id", str(asset_id)).execute().data
+    if not rows:
+        raise HTTPException(404, "Image not found")
+    return rows[0]
+
+
+def _download(path: str) -> bytes:
+    # The path always comes from the database row, never from the request.
+    return service().storage.from_(BUCKET).download(path)
+
+
+@router.post("/assets/{asset_id}/detect")
+def detect_asset(project_id: UUID, asset_id: UUID, user: CurrentUser = Depends(current_user), vision: Vision = Depends(get_vision)):
+    project = _writable_project(user, project_id)
+    asset = _own_asset(user, project, asset_id, "id, kind, storage_path, detections")
+    if asset["kind"] == "cutout":
+        raise HTTPException(422, "Only photos can be analysed")
+    if asset["detections"] is not None:  # already analysed: no model run
+        return ok(asset["detections"])
+    try:
+        found = vision.detect(_download(asset["storage_path"]))
+    except (VisionBusy, VisionUnavailable):
+        raise HTTPException(503, "Furniture detection is not available right now. Try again shortly.") from None
+    except InvalidImage:
+        raise HTTPException(422, "The photo cannot be read") from None
+    service().table("inspiration_assets").update({"detections": found}).eq("id", asset["id"]).execute()
+    return ok(found)
+
+
+@router.post("/assets/{asset_id}/cutout", status_code=201)
+def create_cutout(
+    project_id: UUID,
+    asset_id: UUID,
+    body: CutoutBody,
+    user: CurrentUser = Depends(current_user),
+    vision: Vision = Depends(get_vision),
+):
+    project = _writable_project(user, project_id)
+    source = _own_asset(user, project, asset_id, "id, kind, storage_path")
+    if source["kind"] == "cutout":
+        raise HTTPException(422, "A cutout cannot be cut again")
+    # The daily cap is reserved before the CPU work, so failed runs count too (see the migration).
+    try:
+        service().rpc("reserve_cutout", {"p_user": user.id, "p_cap": CUTOUT_DAILY_CAP}).execute()
+    except APIError as error:
+        if error.code == "P0001":
+            raise HTTPException(429, "Daily cutout limit reached. Please come back tomorrow.") from None
+        raise
+    try:
+        png = vision.cutout(
+            _download(source["storage_path"]),
+            box=tuple(body.box) if body.box is not None else None,
+            point=tuple(body.point) if body.point is not None else None,
+        )
+    except NothingToCut:
+        raise HTTPException(422, "Nothing to cut out here") from None
+    except InvalidImage:
+        raise HTTPException(422, "The photo cannot be read") from None
+    except InvalidPrompt:
+        raise HTTPException(422, "Invalid cutout selection") from None
+    except (VisionBusy, VisionUnavailable):
+        raise HTTPException(503, "Cutouts are not available right now. Try again shortly.") from None
+    path = f"{project['id']}/{uuid.uuid4()}.png"
+    service().storage.from_(BUCKET).upload(path, png, {"content-type": "image/png"})
+    try:
+        row = (
+            service()
+            .table("inspiration_assets")
+            .insert({
+                "project_id": project["id"], "kind": "cutout", "storage_path": path, "mime": "image/png",
+                "size_bytes": len(png), "caption": "Cutout", "uploaded_by": user.id, "source_asset_id": str(source["id"]),
+            })
+            .execute()
+            .data[0]
+        )
+    except Exception as error:
+        service().storage.from_(BUCKET).remove([path])
+        if getattr(error, "code", None) == "P0001":  # the cutout quota trigger
+            raise HTTPException(409, "This project has reached its limit of cutouts") from None
+        raise
+    audit("asset.cutout", user.id, studio_id=project["studio_id"], project_id=project["id"], asset_id=row["id"])
+    return ok({key: row[key] for key in ASSET_COLUMNS.split(", ")})
 
 
 # ---- moodboard ---------------------------------------------------------------------------------------------------

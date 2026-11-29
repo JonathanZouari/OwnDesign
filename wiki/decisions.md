@@ -10,6 +10,9 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Cloud Supabase**, in a new organisation created for this product.
 - **UI follows the Stitch project** "AI Interior Design Platform" ([design.md](design.md)).
 - **GitHub repository is public.** The user chose to publish with the existing commit author address.
+- **YOLOv8 (AGPL-3.0) for furniture detection,** accepted because the repository is public. If the repository
+  ever goes private, this needs a new decision or an Enterprise licence ([architecture.md](architecture.md)).
+- **Cutouts: 60 per project, separate from the 30 photos.** Cutting out never blocks a photo upload.
 - **Stitch screens for later phases stay as references** in `design/stitch/`; the two that match Phase 1 (client portal, studio dashboard) are built with real data only.
 - **Working rules** in `CLAUDE.md`: plan first, Fable 5.2, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
 - **Tests run in GitHub Actions**, the Supabase-backed ones included. The three Supabase values are kept as secrets of the GitHub environment `ci`; this is the one approved exception to "secrets only in git-ignored files".

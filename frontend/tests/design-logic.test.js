@@ -187,3 +187,52 @@ test("messageState counts characters and allows 1 to 2000 non-blank characters",
   assert.equal(L.messageState("x".repeat(2001)).canSend, false);
   assert.equal(L.messageState("x".repeat(2001)).counter, "2001 / 2000");
 });
+
+// ---- cutouts ---------------------------------------------------------------------------------------------------
+
+test("boxToPixels scales a normalised box to the displayed photo", () => {
+  assert.deepEqual(L.boxToPixels([0.1, 0.2, 0.6, 0.9], 200, 100), { x: 20, y: 20, w: 100, h: 70 });
+  assert.deepEqual(L.boxToPixels([0, 0, 1, 1], 300, 150), { x: 0, y: 0, w: 300, h: 150 });
+});
+
+test("boxToPixels refuses malformed boxes", () => {
+  assert.equal(L.boxToPixels([0.5, 0.5, 0.5, 0.9], 100, 100), null); // zero width
+  assert.equal(L.boxToPixels([0.8, 0.1, 0.1, 0.9], 100, 100), null); // inverted
+  assert.equal(L.boxToPixels([0.1, 0.1], 100, 100), null); // too short
+  assert.equal(L.boxToPixels([Number.NaN, 0, 1, 1], 100, 100), null);
+  assert.equal(L.boxToPixels([0, 0, 1, 1], 0, 100), null); // no displayed size
+});
+
+test("tapToPoint maps a tap to 0..1 and clamps taps just outside the photo", () => {
+  assert.deepEqual(L.tapToPoint(50, 25, 200, 100), [0.25, 0.25]);
+  assert.deepEqual(L.tapToPoint(-5, 120, 200, 100), [0, 1]);
+  assert.equal(L.tapToPoint(10, 10, 0, 100), null);
+});
+
+test("pieceAt picks the smallest detection under the point, or none", () => {
+  const found = [
+    { label: "sofa", box: [0, 0, 1, 1] },
+    { label: "lamp", box: [0.4, 0.4, 0.6, 0.6] },
+  ];
+  assert.equal(L.pieceAt(found, 0.5, 0.5).label, "lamp");
+  assert.equal(L.pieceAt(found, 0.99, 0.99).label, "sofa");
+  assert.equal(L.pieceAt([], 0.5, 0.5), null);
+  assert.equal(L.pieceAt([{ label: "sofa", box: [0, 0, 0.2, 0.2] }], 0.9, 0.9), null);
+});
+
+test("cutBody builds the request body and refuses invalid prompts", () => {
+  assert.deepEqual(L.cutBody({ box: [0.1, 0.1, 0.8, 0.9] }), { box: [0.1, 0.1, 0.8, 0.9] });
+  assert.deepEqual(L.cutBody({ point: [0.5, 0.5] }), { point: [0.5, 0.5] });
+  assert.equal(L.cutBody({}), null);
+  assert.equal(L.cutBody({ box: [0.5, 0.5, 0.5, 0.9] }), null);
+  assert.equal(L.cutBody({ box: [0.1, 0.1, 0.8, 0.9], point: [0.5, 0.5] }), null);
+  assert.equal(L.cutBody({ point: [1.2, 0.5] }), null);
+});
+
+test("cutErrorMessage explains each failure in plain words", () => {
+  assert.match(L.cutErrorMessage(422), /Nothing to cut out/);
+  assert.match(L.cutErrorMessage(429), /Daily cutout limit/);
+  assert.match(L.cutErrorMessage(409), /limit of cutouts/);
+  assert.match(L.cutErrorMessage(503), /not available right now/);
+  assert.match(L.cutErrorMessage(500), /went wrong/);
+});

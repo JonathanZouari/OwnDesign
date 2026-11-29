@@ -20,6 +20,11 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 | `frontend/tests/plan3d.test.js` | unit, edge | 3D wall boxes, doors, windows, overlapping walls, collision, sharp corners, oversized plans |
+| `backend/tests/test_cutouts.py` | integration, edge | detection on upload and its failures, cutouts by box and point, invalid prompts, cutouts of cutouts, access by strangers and suspended studios, daily cap, separate quotas, parallel cutouts at the quota edge, source deletion, data API denies `cutout_requests` (fake vision models) |
+| `backend/tests/test_vision.py` | unit, edge, real models | letterbox, NMS, YOLO decoding, image refusal (bombs, truncation, other formats, EXIF), mask to PNG; real detection and cutout when the models are present |
+| `backend/tests/test_fetch_models.py` | unit, edge | pinned hashes, skipped download, corrupt file replaced, hash mismatch and empty download refused, partial file removed |
+| `backend/tests/test_e2e_design.py` (2 cutout journeys) | end to end | cut with the mouse and keep it, reload; cut with the keyboard then Escape deletes the cutout and returns focus |
+| `frontend/tests/design-logic.test.js` (cutout cases) | unit, edge | box and tap mapping, piece under a point, request body refusals, failure copy |
 
 ## Required after every change
 
@@ -40,11 +45,13 @@ Source: `.github/workflows/ci.yml`. Report only: a red check does not block a me
 - `backend` takes its three Supabase values from the GitHub environment `ci`, which only `dev` and `main`
   may use ([security.md](security.md)). Its first step fails when one is missing, so a missing secret
   cannot turn into a green run of skipped tests.
-- `backend` runs are never parallel (concurrency group `supabase-dev`): the suite deletes every test
-  account at the end. GitHub keeps one waiting run; a newer push replaces an older waiting one, which then
-  shows as cancelled.
-- A local `uv run pytest` during a CI run breaks whichever finishes last, for the same reason. Wait for the
-  run on `dev` before running the suite locally.
+- `backend` runs are never parallel (concurrency group `supabase-dev`). GitHub keeps one waiting run; a
+  newer push replaces an older waiting one, which then shows as cancelled.
+- Each session deletes only its own test accounts: every address carries the session's tag
+  (`RUN_TAG` in `backend/tests/conftest.py`), and accounts older than six hours are treated as left over
+  from a crashed run. Two runs can share the project, but a run that never created an account cannot
+  delete one. Runs from before this change still sweep every test account, so a local run can break one
+  started by an older checkout.
 - Pull requests from forks may wait for "Approve and run" by the owner before any job starts.
 
 Checked on 2026-11-26: a pull request with a failing test showed a red check (`frontend` failed,
@@ -53,6 +60,10 @@ the environment ("not allowed to deploy to ci"), with no step run; with the secr
 failed in its first step. Not yet seen: a green `backend` run. It waits for the CI secret key.
 
 ## Last result
+
+2026-11-29, on `moodboard-cutouts` (not pushed): backend 173 passed in one full run with the per-session teardown
+(`conftest.py`), frontend 63 passed, locally. The two cutout browser journeys pass locally. CI now fetches the
+model files before its tests; that step has not yet run on GitHub.
 
 2026-11-26, after merging pull requests #9, #8 and #14: backend 100 passed (9 browser tests; the guest journey
 now also walks in 3D), frontend 57 passed, locally. On GitHub: `frontend` green, `backend` not yet run to the
@@ -80,7 +91,8 @@ many projects. Code outside `backend/` and `frontend/` is not run by CI.
 
 ## Gotchas
 
-- Every run of the backend suite deletes all `*@owndesign-test.example.com` accounts and their studios.
-  Do not run it while someone is checking pages by hand with such accounts.
+- A run of the backend suite deletes its own `*@owndesign-test.example.com` accounts and their studios,
+  plus any older than six hours. Accounts created by hand with that domain are removed only when they are
+  that old, so do not check pages by hand with them for longer than that.
 - Playwright matches accessible names by substring. A second link containing "Start designing" or a
   second heading containing the studio name breaks the journeys.

@@ -220,6 +220,41 @@
         </div>
       </div>
     </section>
+    <dialog class="cutout-dialog" id="cutout-dialog" aria-labelledby="cutout-title" aria-describedby="cutout-subtitle">
+      <div class="cutout-head">
+        <div>
+          <h2 id="cutout-title" tabindex="-1">Cut out a piece</h2>
+          <p class="muted small" id="cutout-subtitle"></p>
+        </div>
+        <button type="button" class="ghost cutout-close" id="cutout-close"><span class="icon" aria-hidden="true">close</span>Close</button>
+      </div>
+      <div class="cutout-body" id="cutout-body" aria-busy="false">
+        <div class="cutout-view" id="cutout-select">
+          <div class="cutout-stage" id="cutout-stage"></div>
+          <div class="cutout-side">
+            <p class="label" id="cutout-pieces-label">Pieces found</p>
+            <ul class="cutout-pieces" id="cutout-pieces" aria-labelledby="cutout-pieces-label"></ul>
+            <p class="muted small" id="cutout-none" hidden>No furniture found in this photo.</p>
+            <button type="button" class="cutout-tapmode" id="cutout-tapmode" aria-pressed="false" disabled><span class="icon" aria-hidden="true">touch_app</span>Tap to cut</button>
+            <button type="button" id="cutout-marker-cut" hidden>Cut at marker</button>
+            <p class="status" id="cutout-status" role="status" aria-live="polite"></p>
+            <div class="dialog-actions cutout-actions">
+              <button type="button" class="primary" id="cutout-cut" disabled>Cut out selected</button>
+            </div>
+          </div>
+        </div>
+        <div class="cutout-view" id="cutout-confirm" hidden>
+          <div class="cutout-compare">
+            <figure><div id="cutout-original"></div><figcaption class="label">Original</figcaption></figure>
+            <figure><div class="checker" id="cutout-result"></div><figcaption class="label">Cutout</figcaption></figure>
+          </div>
+          <div class="dialog-actions cutout-actions">
+            <button type="button" id="cutout-try">Try another</button>
+            <button type="button" class="primary" id="cutout-keep">Keep cutout</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <script src="vendor/supabase-js-2.119.1.umd.js"></script>

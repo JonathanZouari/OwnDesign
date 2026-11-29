@@ -7,3 +7,9 @@ supabase/.temp/
 supabase/.branches/
 frontend/js/config.js
 test-results/
+
+# Vision models: downloaded by backend/scripts/fetch_models.py, never committed
+backend/models/*
+*.onnx
+*.part
+!backend/models/README.md

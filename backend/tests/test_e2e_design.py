@@ -7,6 +7,7 @@ sees nothing. No chat message is ever sent to the model: the POST is blocked in 
 Starts the backend and the static frontend itself unless they are already running.
 """
 
+import re
 import sys
 import time
 from types import SimpleNamespace
@@ -421,3 +422,86 @@ def test_consultant_page_starts_empty_and_limits_the_message(servers, page, worl
     assert page.locator("#plan-link").get_attribute("href") == f"editor.html?project={world.pid}"
     page.set_viewport_size({"width": 390, "height": 800})
     assert not overflows(page)
+
+
+# ---- cut out a piece from a photo ---------------------------------------------------------------------------------
+
+
+def square_photo() -> bytes:
+    """A 300 x 300 photo: a dark square on white. The square is not furniture, so detection finds nothing and
+    the piece is cut out at the marker (the centre of the square)."""
+    import io
+
+    from PIL import Image
+
+    canvas = Image.new("RGB", (300, 300), (255, 255, 255))
+    canvas.paste((30, 30, 30), (90, 90, 210, 210))
+    buf = io.BytesIO()
+    canvas.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def upload_square(page, caption: str):
+    open_tab(page, "Moodboard")
+    page.locator("#upload-file").set_input_files(image("square.png", data=square_photo()))
+    page.locator("#upload-caption").fill(caption)
+    page.get_by_role("button", name="Upload image").click()
+    page.get_by_text("Image uploaded.").wait_for()
+
+
+def wait_for_detection(dialog):
+    # Real detection may or may not find something in a synthetic square; both answers are valid here.
+    dialog.locator("#cutout-status").filter(has_text=re.compile("Found|No furniture")).wait_for()
+
+
+def tap_mode_on(dialog):
+    toggle = dialog.get_by_role("button", name="Tap to cut")
+    if toggle.get_attribute("aria-pressed") != "true":
+        toggle.click()
+
+
+def test_client_cuts_a_piece_from_a_photo_and_keeps_it(servers, page, api, world):
+    open_design(page, world.client, world.pid)
+    upload_square(page, "Dark square")
+    page.get_by_role("button", name="Cut out pieces from image Dark square").click()
+    dialog = page.locator("#cutout-dialog")
+    wait_for_detection(dialog)
+    tap_mode_on(dialog)
+    dialog.get_by_role("button", name="Cut at marker").click()
+    dialog.get_by_role("heading", name="Keep this cutout?").wait_for()
+    dialog.get_by_role("button", name="Keep cutout").click()
+    page.wait_for_function("() => !document.querySelector('#cutout-dialog').open")
+
+    cards = page.locator("#assets li.asset")
+    assert cards.count() == 2
+    page.reload()
+    page.get_by_role("heading", name="Design Flat", level=1).wait_for()
+    open_tab(page, "Moodboard")
+    assert page.locator("#assets li.asset").count() == 2
+    # A cutout has no "Cut out" button of its own.
+    assert page.get_by_role("button", name="Cut out pieces from image Cutout").count() == 0
+    assert no_script_ran(page)
+
+
+def test_keyboard_cut_then_escape_discards_the_cutout(servers, page, api, world):
+    open_design(page, world.client, world.pid)
+    upload_square(page, "Dark square")
+    trigger = page.get_by_role("button", name="Cut out pieces from image Dark square")
+    trigger.click()
+    dialog = page.locator("#cutout-dialog")
+    wait_for_detection(dialog)
+    tap_mode_on(dialog)
+    stage = page.locator("#cutout-stage")
+    stage.focus()
+    stage.press("ArrowLeft")  # 2 % left: still on the square
+    stage.press("Enter")  # cuts at the marker
+    dialog.get_by_role("heading", name="Keep this cutout?").wait_for()
+    # The server already holds the cutout while the user decides; the list catches up when the dialog closes.
+    assert len(api.get(f"{world.base}/assets", headers=world.client.headers).json()["data"]) == 2
+
+    page.keyboard.press("Escape")
+    page.wait_for_function("() => !document.querySelector('#cutout-dialog').open")
+    assert page.locator("#assets li.asset").count() == 1  # the unkept cutout is deleted again
+    focused = page.evaluate("document.activeElement && document.activeElement.dataset.cut")
+    assert focused, "focus returns to a Cut out button"
+    assert no_script_ran(page)
