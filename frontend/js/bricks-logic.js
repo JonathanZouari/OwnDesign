@@ -121,7 +121,7 @@ export function scatterOffsets(bricks, seed) {
     const [ax, ay, az] = normalise(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
     return {
       dx: dx * distance,
-      dy: dy * distance,
+      dy: Math.max(dy * distance, PLATE - c.y), // never through the floor
       dz: dz * distance,
       ax, ay, az,
       angle: Math.PI * (0.5 + random()),
@@ -203,7 +203,7 @@ export function apartnessAt(t, rank, jitter = 0) {
  * while walking right (a three-quarter view: mostly side-on, a little towards the viewer), and the largest
  * leg and arm swing in radians.
  */
-export const WALK = Object.freeze({ speed: 4, step: 1, turn: 0.45, margin: 6.5, side: Math.PI / 2 - 0.4, leg: 0.36, arm: 0.42 });
+export const WALK = Object.freeze({ speed: 4, step: 1, turn: 0.45, margin: 8, side: Math.PI / 2 - 0.4, leg: 0.36, arm: 0.42 });
 
 const finite = (value) => {
   const number = typeof value === "number" ? value : Number(value);
