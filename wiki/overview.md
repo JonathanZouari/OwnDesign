@@ -51,6 +51,11 @@ without a studio. The studio features below are built but hidden from the UI for
 
 Production and dev environments on Railway ([deployment.md](deployment.md)).
 
+## Marble figure on the home page (2026-11-30, branch `feat/marble-figure`, not merged)
+
+A rotating 3D human figure made of marbles (`index.html`). A click sends the marbles toward the viewer and rebuilds
+the figure; it stays still under reduced motion.
+
 ## Not built yet
 
 Renderings, dossier,

@@ -303,3 +303,9 @@ On `dev`; `main` not moved. Pages: [overview](overview.md), [decisions](decision
 ## [2026-11-30] infra | Cap deployed to production
 At the user's request `main` was fast-forwarded to `4dc44e6`; the production backend deployment succeeded, `/health`
 and the frontend answered 200. The full backend suite for the cap change was still running.
+
+## [2026-11-30] build | Marble figure on the home page
+Branch `feat/marble-figure`, plan approved by the user. Written by the main session (the `ux-ui-designer` agent was
+not available). Tests first: frontend 246 passed, 1 skipped; `tests/test_e2e_landing.py` 10 passed; the rest of the
+backend suite was not rerun on this branch. Screenshots checked at 1280 and 375 px. Pages: [overview](overview.md),
+[design](design.md), [testing](testing.md).
