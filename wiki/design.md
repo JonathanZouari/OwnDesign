@@ -35,6 +35,9 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 | Client AI Consultant & Spatial Advisor | `frontend/consultant.html` | Built (real data only; no credits, sample suggestions or action buttons) |
 | 3D Render Views & Photorealistic Gallery | none | Reference for the renderings phase |
 
+The home page figure is drawn on a 2D canvas with its own perspective projection (`frontend/js/marble-logic.js`,
+`frontend/js/pages/landing.js`), without a 3D library, in colours from the design tokens.
+
 `index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
 
 ## Rules for turning a Stitch screen into a page

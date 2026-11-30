@@ -24,6 +24,8 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_e2e_budget.py` | end to end, edge | budget page: sample, edit, save, comparison, CSV export and import, invalid files, access, 375 px |
 | `backend/tests/test_catalog.py` | unit | Hebrew catalog labels, unchanged ids |
 | `frontend/tests/budget-logic.test.js` | unit, edge | line amounts, validation, CSV writing and parsing |
+| `frontend/tests/marble-logic.test.js` | unit, edge | marble figure: count limits, shape, timing, projection |
+| `backend/tests/test_e2e_landing.py` | end to end, edge | home page figure: click, keyboard, reduced motion, narrow screens, no canvas; static site only, port 5611 |
 | `frontend/tests/deploy-config.test.js` | unit, edge | the container script that writes `config.js`, and the image file list |
 | `backend/tests/test_deployment.py` | smoke, end to end | a deployed environment ([deployment.md](deployment.md)); skipped without its two variables |
 

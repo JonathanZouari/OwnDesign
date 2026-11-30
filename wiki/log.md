@@ -304,5 +304,19 @@ On `dev`; `main` not moved. Pages: [overview](overview.md), [decisions](decision
 At the user's request `main` was fast-forwarded to `4dc44e6`; the production backend deployment succeeded, `/health`
 and the frontend answered 200. The full backend suite for the cap change was still running.
 
+## [2026-11-30] build | Marble figure on the home page
+Branch `feat/marble-figure`, plan approved by the user. Written by the main session (the `ux-ui-designer` agent was
+not available). Tests first: frontend 246 passed, 1 skipped; `tests/test_e2e_landing.py` 10 passed; the rest of the
+backend suite was not rerun on this branch. Screenshots checked at 1280 and 375 px. Pages: [overview](overview.md),
+[design](design.md), [testing](testing.md).
+
+## [2026-11-30] security | Marble figure
+`security-review` on the branch, done by the main session without subagents: no high or medium finding (no user
+input, network, storage or HTML injection).
+
 ## [2026-11-30] test | Full regression after the cap change
 Backend 376 passed, 28 skipped, 0 failed (35 minutes). Page: [testing](testing.md).
+
+## [2026-11-30] build | Marble figure merged into dev
+At the user's request `feat/marble-figure` was merged into `dev`; both sides of the log kept. Pages:
+[overview](overview.md).
