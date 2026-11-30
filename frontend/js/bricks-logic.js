@@ -61,6 +61,11 @@ const LAYOUT = [
 
 // Detail names in LAYOUT that belong to a larger body part.
 const PART_OF = { eye: "head", neck: "head", belt: "torso", hand: "arm" };
+const LIMB_OF = { foot: "leg", leg: "leg", arm: "arm", hand: "arm" };
+const BODY_MIDDLE = 3; // x of the figure's spine: left of it is the left side
+
+/** Where the legs and arms swing from: y in world units, z in studs across the body's depth. */
+export const LIMB_PIVOT = Object.freeze({ leg: Object.freeze({ y: 9 * 0.4, z: 1 }), arm: Object.freeze({ y: 21 * 0.4 - 0.2, z: 1 }) });
 
 /** The figure's bricks, as a fresh array of plain objects. */
 export function figureBricks() {
@@ -68,6 +73,7 @@ export function figureBricks() {
     id: `${part}-${i}`,
     part: PART_OF[part] ?? part,
     detail: part,
+    limb: LIMB_OF[part] ? `${x + w / 2 < BODY_MIDDLE ? "left" : "right"}-${LIMB_OF[part]}` : null,
     color: PALETTE[colour],
     x, y, z, w, d, h,
   }));
@@ -111,7 +117,7 @@ export function scatterOffsets(bricks, seed) {
     const [ox, oy, oz] = normalise(c.x - middle.x, (c.y - middle.y) * 0.3, c.z - middle.z + 0.6);
     const [rx, ry, rz] = normalise(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
     const [dx, dy, dz] = normalise(ox + rx * 0.55, oy + ry * 0.45 + 0.1, oz + rz * 0.55);
-    const distance = 2.4 + random() * 2.2;
+    const distance = 1.6 + random() * 1.4; // compact: the figure walks across a small box
     const [ax, ay, az] = normalise(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
     return {
       dx: dx * distance,
@@ -134,8 +140,8 @@ export function brickRanks(bricks) {
 }
 
 /** Loop length in seconds and the start of each phase. */
-export const LOOP = 7;
-export const PHASES = Object.freeze({ hold: 0, burst: 2.0, float: 3.0, assemble: 3.9, rest: 6.15 });
+export const LOOP = 8;
+export const PHASES = Object.freeze({ hold: 0, burst: 3.0, float: 4.0, assemble: 4.9, rest: 7.15 });
 const ORDER = ["hold", "burst", "float", "assemble", "rest"];
 
 const clamp01 = (value) => (Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0);
@@ -189,4 +195,59 @@ export function apartnessAt(t, rank, jitter = 0) {
   }
   const start = PHASES.assemble + r * LAND_SPREAD + j * LAND_JITTER;
   return clamp01(1 - landing(clamp01((time - start) / LAND_TIME)));
+}
+
+/**
+ * The walk: speed in world units a second, one gait cycle (two steps) in seconds, the turn at each edge in
+ * seconds, the margin kept clear at each side of the box (half the figure plus its burst), the facing angle
+ * while walking right (a three-quarter view: mostly side-on, a little towards the viewer), and the largest
+ * leg and arm swing in radians.
+ */
+export const WALK = Object.freeze({ speed: 2.6, step: 1.1, turn: 0.45, margin: 6.5, side: Math.PI / 2 - 0.4, leg: 0.36, arm: 0.42 });
+
+const finite = (value) => {
+  const number = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(number) ? number : 0;
+};
+const wrap = (value, period) => {
+  const result = ((value % period) + period) % period;
+  return Number.isFinite(result) && result < period ? result : 0;
+};
+const smoothstep = (p) => p * p * (3 - 2 * p);
+
+/**
+ * The walking figure at time t (seconds) in a box `width` world units wide: x of its spine (0 = middle),
+ * facing (radians about the vertical; positive faces +x), leg and arm swing (radians, left side; the right
+ * side mirrors them), and bob (world units, never above 0: the body dips as the legs spread so both feet
+ * stay on the ground). It starts in the middle heading right, walks to an edge, turns towards the viewer,
+ * walks back, and so on. A box too narrow for a track walks on the spot. Any input gives finite values.
+ */
+export function walkAt(t, width) {
+  const time = finite(t);
+  const span = Math.max(finite(width) - 2 * WALK.margin, 0);
+  const gait = (wrap(time, WALK.step) / WALK.step) * Math.PI * 2;
+  const swing = Math.sin(gait);
+  const legSwing = WALK.leg * swing;
+  const pose = { legSwing, armSwing: -WALK.arm * swing, bob: -LIMB_PIVOT.leg.y * (1 - Math.cos(legSwing)) };
+  if (span < 0.5) return { x: 0, facing: WALK.side, ...pose };
+
+  const half = span / 2;
+  const leg = span / WALK.speed;
+  const p = wrap(time + leg / 2, 2 * (leg + WALK.turn));
+  let x;
+  let facing;
+  if (p < leg) {
+    x = -half + WALK.speed * p;
+    facing = WALK.side;
+  } else if (p < leg + WALK.turn) {
+    x = half;
+    facing = WALK.side * (1 - 2 * smoothstep((p - leg) / WALK.turn));
+  } else if (p < 2 * leg + WALK.turn) {
+    x = half - WALK.speed * (p - leg - WALK.turn);
+    facing = -WALK.side;
+  } else {
+    x = -half;
+    facing = -WALK.side * (1 - 2 * smoothstep(Math.min((p - 2 * leg - WALK.turn) / WALK.turn, 1)));
+  }
+  return { x: Math.min(half, Math.max(-half, x)), facing, ...pose };
 }
