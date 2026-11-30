@@ -46,11 +46,21 @@ main `Interior_Design_AI_PRD_EN.md` phases.
 - Deployment files for Railway exist (`wiki/deployment.md`); the Railway project and environments
   themselves are not created yet.
 
+## Preview only
+
+- Studio branding (`branding.html`): logo and three colours applied to a sample client entry page in the
+  browser. Nothing is saved, nothing reaches real client pages, and the page is not linked from the app.
+
+## Built: 3D walkthrough
+
+- A first-person walkthrough of the plan, opened from the editor, including unsaved drafts. View only.
+- Keyboard (any layout), drag to look, and on-screen buttons. Walls and windows block, doorways let through.
+- Heights are assumed, because the plan stores none ([architecture.md](architecture.md)).
+
 ## Not built yet
 
-Renderings, budget, dossier,
-messaging and tasks, studio branding, invitation emails, per-project team permissions, Railway
-environments, rate limiting, subscriptions and credits.
+Renderings, budget, dossier, messaging and tasks, saved and applied studio branding, invitation emails,
+per-project team permissions, Railway environments, rate limiting, subscriptions and credits.
 
 ## Next
 

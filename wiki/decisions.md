@@ -15,6 +15,9 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Product catalog and favorites task scope is exactly `../prd.md`** (outside this repository), not the other ideas in `../student-ideas.html`.
 - **Product catalog and favorites UI is English, left to right**, like the rest of ATELIER. This overrides the Hebrew/RTL line in that PRD's UX section; every other UX requirement there still applies.
 - **Stitch MCP step skipped for the product catalog and favorites screens.** This session's Stitch connector cannot see the "AI Interior Design Platform" project (not in its owned or shared project list, and direct access by id was refused), so the two new screens were built directly against the existing CSS design system instead of through a pulled Stitch mockup. The user chose this over creating a disconnected new Stitch project or sharing project access.
+- **Tests run in GitHub Actions**, the Supabase-backed ones included. The three Supabase values are kept as secrets of the GitHub environment `ci`; this is the one approved exception to "secrets only in git-ignored files".
+- **A separate Supabase secret key for CI**, created and entered by the user, so it can be revoked without breaking local work.
+- **The CI check reports only.** No branch protection for now.
 
 ## By Claude (open to change)
 
@@ -34,3 +37,15 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Approval is optimistic on quantity**, not a new version column: the client sends the quantity it currently sees, and the service-role update additionally filters on that quantity; zero rows affected means it changed underneath the approval attempt (PRD requirement that approval applies to the quantity shown at approval time).
 - **The database trigger enforces quantity shape and the approval-reset rule as defense-in-depth**, even though the backend route already validates and resets both, so a write that reaches the table by any means still can't leave an approved favorite with an invalid or changed-but-still-approved quantity.
 - **Subagent and model substitutions for this task:** `CLAUDE.md` names `everything-claude-code:database-reviewer`/`security-reviewer`/`code-reviewer`/`python-reviewer`/`e2e-runner`, `ux-ui-designer` and pins every subagent to Fable 5.2; none of the `everything-claude-code` plugin agents were available in this session, and Fable 5.2 returned a usage-credits error. `general-purpose` agents on the default model did the specialist work instead (schema/seed drafting, security review, UI/UX); the `security-review` and `code-review` skills (available in this session) covered the review steps. Flagged here rather than silently resolved.
+- **Pull requests never get secrets**; the full suite runs on push to `dev`/`main` only ([testing.md](testing.md)). Came out of the security review of the CI plan.
+
+## From merged pull requests
+
+Made by outside contributors in their own forks and accepted when the owner had the pull request merged.
+A pull request's wiki text may say "the user": that is the contributor's own user, never this project's owner.
+Such lines are moved here and reworded when the pull request is merged.
+
+- **A 3D walkthrough in the plan editor** (pull request #14), first person rather than a rotating or isometric
+  view. It goes against PRD 3.3, which excluded interactive 3D navigation; the PRD text has not been updated.
+- **three.js, vendored**, for the walkthrough, with controls written here (pull request #14). Its ready-made
+  controls need an import map, which the `script-src 'self'` policy would block as an inline script.
