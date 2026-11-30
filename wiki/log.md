@@ -283,3 +283,8 @@ Merged from `feat/photo-preview` into `dev`. Pages: [design](design.md).
 ## [2026-11-30] security | Review of the mascot change
 `security-review` with one read-only subagent on `b0202d8..133b693`: no HIGH or MEDIUM finding. Frontend 57 passed;
 backend 22 passed, 79 skipped (no `backend/.env`), including the new browser test. Pages: [log](log.md).
+
+## [2026-11-30] test | Mascot checked on Railway `dev`
+Pushed `ce6f779`; the `dev` frontend deployment succeeded. In Chrome at desktop width: mascot visible, both animations
+running, no horizontal overflow, no console errors seen after reload. Phone width not checked (the window did not
+resize). `production` unchanged. Pages: [log](log.md).
