@@ -325,3 +325,9 @@ At the user's request `feat/marble-figure` was merged into `dev`; both sides of 
 At the user's request `main` was fast-forwarded to `fd36b23`; the production frontend deployment succeeded and the
 home page, its new scripts and the backend health check answered 200. The full backend suite on `fd36b23` was still
 running. Page: [overview](overview.md).
+
+## [2026-11-30] build | Plan export to PNG, PDF and DXF
+Branch `feat/plan-export`, plan approved; cut short at the user's request. Frontend 260 passed, 1 skipped;
+`tests/test_e2e_export.py` 10 passed; the rest of the backend suite was not run on this branch. Security: manual
+read only (user text enters the SVG as text nodes, DXF holds no user text, file names are sanitised).
+Pages: [overview](overview.md), [testing](testing.md), [open-items](open-items.md).
