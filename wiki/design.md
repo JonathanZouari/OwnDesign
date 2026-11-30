@@ -42,6 +42,13 @@ Stitch's own first attempt reproduced "Architectural Atelier" almost exactly. Th
 mockup is saved as `design/stitch/products.html` (plus `products.png`) purely as a visual
 reference — it is not wired to any data and is not the page that ships.
 
+A separate, fully functional demo of the real feature lives at `design/demo/index.html`: the
+same 85 seeded products, the same `products-logic.js`, and a `store.js` that reimplements
+`favorites.py`'s rules (quantity shape, approval reset, optimistic approval check) entirely in
+`localStorage`, plus a Client/Designer role switch since there is no sign-in. It needs no backend
+and no Supabase project, so it is the way to try the feature without `backend/.env`; it is not
+the shipped page, and it never talks to the real API.
+
 ## Rules for turning a Stitch screen into a page
 
 - Stitch HTML uses the Tailwind CDN and inline scripts. The app uses neither: plain CSS, ES modules,

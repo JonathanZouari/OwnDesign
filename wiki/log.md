@@ -240,3 +240,21 @@ owned or shared project list; direct access by id refused). The user chose to bu
 and favorites pages directly against the existing design system rather than create a
 disconnected new Stitch project or share project access. Pages: [decisions](decisions.md),
 [design](design.md).
+
+## [2026-11-30] merge | Caught up with the team's dev branch
+Pulled 22 commits from `origin/dev` (CI in GitHub Actions, the plan export specification, the
+studio branding preview, the 3D walkthrough, and a reviewed-but-not-merged version-comparison
+pull request) and merged into local `dev`. Resolved conflicts in `frontend/css/app.css` and six
+wiki pages by keeping both sides' additions. Backend 28 passed / 108 skipped (no `backend/.env`
+here), frontend 70 passed. Pushed to `mine` (no write access to `origin`); not yet opened as a
+pull request. Commits `9f30ce2`..`2697147`. Pages: [decisions](decisions.md),
+[security](security.md), [testing](testing.md), [open-items](open-items.md).
+
+## [2026-11-30] docs | Standalone demo of the product catalog
+`design/demo/index.html`: the real catalog + favorites UI and rules running with no backend,
+built from the real 85-product seed data, the real `products-logic.js`, and a new `store.js`
+that reimplements `favorites.py`'s quantity/approval rules in `localStorage`. A Client/Designer
+switch stands in for sign-in. Verified by hand in the browser: search/filter, add, the PRD 11.3
+parquet example (120x20=2400.00), approve, a designer's quantity change correctly resetting the
+client's approval, and the whole-number validation message. Commit `f38a791`. Pages:
+[design](design.md).
