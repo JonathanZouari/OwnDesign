@@ -335,3 +335,8 @@ Pages: [overview](overview.md), [testing](testing.md), [open-items](open-items.m
 ## [2026-11-30] build | Plan export merged into dev
 At the user's request `feat/plan-export` was merged into `dev`. Frontend 260 passed, 1 skipped; export and figure
 browser tests 20 passed. Pages: [overview](overview.md).
+
+## [2026-11-30] infra | Plan export deployed to production
+At the user's request `main` was fast-forwarded to `79c2c85`; the production frontend deployment succeeded and
+`tests/test_deployment.py` passed 28 of 28. Backend suite on `fd36b23`: 386 passed, 28 skipped. Pages:
+[overview](overview.md), [testing](testing.md).

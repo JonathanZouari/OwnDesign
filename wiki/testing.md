@@ -37,6 +37,10 @@ End to end, regression (both full suites) and edge cases for the change (`CLAUDE
 
 ## Last result
 
+2026-11-30, `dev` after the marble figure (`fd36b23`): backend `uv run pytest` 386 passed, 28 skipped. After the
+plan export merge (`79c2c85`): frontend 260 passed, 1 skipped; export and figure browser tests 20 passed, the Hebrew
+page test passed, deployment tests 28 passed against `production`. The full backend suite was not rerun on `79c2c85`.
+
 2026-11-30, `dev` with the consultant cap of 10: backend `uv run pytest` 376 passed, 28 skipped (deployment
 tests); frontend 235 passed, 1 skipped.
 

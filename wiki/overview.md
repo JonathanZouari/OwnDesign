@@ -56,7 +56,7 @@ Production and dev environments on Railway ([deployment.md](deployment.md)).
 A rotating 3D human figure made of marbles (`index.html`). A click sends the marbles toward the viewer and rebuilds
 the figure; it stays still under reduced motion.
 
-## Plan export (2026-11-30, merged into `dev`, not yet in `main`)
+## Plan export (2026-11-30, live in `dev` and `production`)
 
 The editor exports the plan on screen as PNG (A4/A3, 300 DPI), PDF (through the browser's print dialog) or DXF
 (R12, centimetres, layers WALLS, OPENINGS, FURNITURE, NOTES). Browser only (`frontend/js/export/`), guests included.
