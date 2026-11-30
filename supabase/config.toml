@@ -10,6 +10,11 @@ additional_redirect_urls = [
   "http://127.0.0.1:5500/auth.html",
   "http://localhost:5500/auth.html?mode=reset",
   "http://127.0.0.1:5500/auth.html?mode=reset",
+  # Railway: dev and production frontends.
+  "https://frontend-dev-36972bf8.up.railway.app/auth.html",
+  "https://frontend-dev-36972bf8.up.railway.app/auth.html?mode=reset",
+  "https://frontend-production-c2a338be.up.railway.app/auth.html",
+  "https://frontend-production-c2a338be.up.railway.app/auth.html?mode=reset",
 ]
 minimum_password_length = 8
 
