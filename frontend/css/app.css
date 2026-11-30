@@ -133,6 +133,13 @@ dialog::backdrop { background: rgb(243 239 234 / 0.65); backdrop-filter: blur(4p
 .page { max-width: 1040px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .page.narrow { max-width: 440px; }
 .hero { padding: 3rem 0 2rem; }
+.mascot { float: right; width: clamp(80px, 22vw, 180px); margin-left: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { animation: bob 3s ease-in-out infinite; }
+  .mascot .eyes { animation: blink 4s infinite; transform-origin: 60px 74px; }
+}
+@keyframes bob { 50% { transform: translateY(-10px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
 .hero h1 { font-size: 40px; line-height: 48px; letter-spacing: -0.03em; max-width: 18ch; margin-bottom: 12px; }
 .hero p { max-width: 54ch; font-size: 16px; line-height: 24px; }
 .page h1 { margin-bottom: 1rem; }
