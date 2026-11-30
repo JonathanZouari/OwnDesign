@@ -1,0 +1,51 @@
+# Static frontend for Railway. TLS ends at Railway's edge; this listens on plain HTTP.
+# Dollar-brace names (PORT, API_URL, ...) are replaced from the environment when the config is loaded.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT} {
+	root * /srv
+	encode zstd gzip
+
+	# Set at once (not deferred), so these also stay on error responses.
+	header {
+		Content-Security-Policy "frame-ancestors 'none'"
+		X-Frame-Options DENY
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security max-age=31536000
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	# A removal is applied when the response is written, so it is a separate directive.
+	header -Server
+
+	# js/config.js is git-ignored and not in the image: build it from the environment.
+	# \{ and \} keep Caddy from reading the object literal as a placeholder.
+	@config path /js/config.js
+	handle @config {
+		header Content-Type text/javascript
+		header Cache-Control no-store
+		respond `export const config = \{ apiUrl: "{$API_URL}", supabaseUrl: "{$SUPABASE_URL}", supabasePublishableKey: "{$SUPABASE_PUBLISHABLE_KEY}" \};` 200
+	}
+
+	@dotfiles path */.*
+	handle @dotfiles {
+		respond 404
+	}
+
+	handle {
+		# No build step, so file names carry no version: make browsers revalidate after a deploy.
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# file_server reports a missing file as an error; without this route the error
+	# response would keep the Server header.
+	handle_errors {
+		header -Server
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+}

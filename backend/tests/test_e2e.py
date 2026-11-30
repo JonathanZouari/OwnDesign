@@ -289,3 +289,57 @@ def test_client_portal_entry_points(servers, page, api, make_user):
         page.goto(f"{SITE}/entry.html{query}")
         page.get_by_role("heading", name="This link is not valid").wait_for()
         assert page.get_by_role("link", name="Start designing").count() == 0
+
+
+def test_landing_page_marble_walker(servers, page):
+    errors = []
+    page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    walker = page.locator("#marble-walker")
+
+    def in_phase(*phases):
+        return page.locator(", ".join(f"#marble-walker[data-phase={phase}]" for phase in phases))
+
+    # The figure is decoration: hidden from assistive technology, out of the tab order and of the pointer's way.
+    page.goto(f"{SITE}/index.html")
+    in_phase("walking", "scattering", "apart", "gathering").wait_for()  # an attribute wait: the page's CSP forbids eval
+    assert walker.evaluate("node => node.tagName") == "CANVAS"
+    assert walker.get_attribute("aria-hidden") == "true"
+    assert walker.evaluate("node => [node.tabIndex, getComputedStyle(node).pointerEvents]") == [-1, "none"]
+    box = walker.bounding_box()
+    assert box["width"] > 0 and box["height"] > 0
+    assert walker.evaluate("node => node.width > 0 && node.height > 0")
+    assert 0 < int(walker.get_attribute("data-marbles")) <= 320
+
+    # It falls apart and comes back together: one whole cycle takes under ten seconds.
+    # Generous: the animation clock advances at most 0.05 s a frame, so a slow machine stretches the cycle.
+    in_phase("scattering", "apart").wait_for(timeout=45_000)
+    in_phase("walking").wait_for(timeout=45_000)
+
+    # The headline and the call to action stay on the first screen, on a desktop and on a phone.
+    for width, height in ((1280, 720), (375, 812)):
+        page.set_viewport_size({"width": width, "height": height})
+        page.wait_for_timeout(200)
+        assert page.get_by_role("heading", name="Plan your home before you meet your designer.").is_visible()
+        cta = page.get_by_role("link", name="Create a studio")
+        assert cta.is_visible()
+        bottom = cta.bounding_box()
+        assert bottom["y"] + bottom["height"] <= height
+        assert not overflows(page)
+        assert int(walker.get_attribute("data-marbles")) > 0
+    assert page.get_by_role("link", name="Sign in to my projects").is_visible()
+
+    # With reduced motion there is one still figure; the loop starts again when the setting is lifted.
+    page.emulate_media(reduced_motion="reduce")
+    in_phase("static").wait_for()
+    page.wait_for_timeout(500)
+    assert walker.get_attribute("data-phase") == "static"
+    page.emulate_media(reduced_motion="no-preference")
+    in_phase("walking", "scattering", "apart", "gathering").wait_for()
+
+    # A visitor who already asked for reduced motion never sees it move.
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    in_phase("static").wait_for()
+    assert int(walker.get_attribute("data-marbles")) > 0
+    assert errors == []

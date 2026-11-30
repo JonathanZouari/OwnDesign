@@ -57,10 +57,17 @@ main `Interior_Design_AI_PRD_EN.md` phases.
 - Keyboard (any layout), drag to look, and on-screen buttons. Walls and windows block, doorways let through.
 - Heights are assumed, because the plan stores none ([architecture.md](architecture.md)).
 
+## Built: landing page figure
+
+- A decorative canvas in the hero of `index.html`: a figure walking in place, drawn from marbles, that falls
+  apart and gathers again every ten seconds or so. Static under reduced motion ([open-items.md](open-items.md)).
+
 ## Not built yet
 
 Renderings, budget, dossier, messaging and tasks, saved and applied studio branding, invitation emails,
-per-project team permissions, Railway environments, rate limiting, subscriptions and credits.
+per-project team permissions (the app is deployed — twice, in two separate Railway projects, see
+[deployment.md](deployment.md); one gives `production` its own Supabase project, the other still
+shares `dev`'s), rate limiting, subscriptions and credits.
 
 ## Next
 

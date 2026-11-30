@@ -132,7 +132,10 @@ dialog::backdrop { background: rgb(243 239 234 / 0.65); backdrop-filter: blur(4p
 /* Simple pages (landing, auth, dashboards) */
 .page { max-width: 1040px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .page.narrow { max-width: 440px; }
-.hero { padding: 3rem 0 2rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(420px, 40%)); gap: 1.5rem; align-items: end; padding: 3rem 0 2rem; }
+.hero p:last-child { margin-bottom: 0; }
+/* The walking marble figure (js/pages/home.js). Decorative; its box is reserved here so nothing shifts when it starts. */
+.walker { display: block; width: 100%; height: 360px; pointer-events: none; }
 .hero h1 { font-size: 40px; line-height: 48px; letter-spacing: -0.03em; max-width: 18ch; margin-bottom: 12px; }
 .hero p { max-width: 54ch; font-size: 16px; line-height: 24px; }
 .page h1 { margin-bottom: 1rem; }
@@ -275,7 +278,9 @@ body.app .appbar { grid-column: 1 / -1; }
   body.app { grid-template-rows: 56px minmax(0, 1fr) 32px; }
   .tabs, .wide { display: none !important; }
   #save { padding: 0 10px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0 1.25rem; }
   .hero h1 { font-size: 28px; line-height: 36px; }
+  .walker { height: 150px; }
   .editor { flex-direction: column; }
   .stage { order: 1; }
   .rail { order: 2; width: 100%; flex-direction: row; padding: 6px 8px; }

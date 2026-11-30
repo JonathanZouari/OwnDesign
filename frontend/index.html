@@ -17,8 +17,11 @@
   </header>
   <main class="page">
     <section class="hero">
-      <h1>Plan your home before you meet your designer.</h1>
-      <p class="muted">Draw your floor plan, try layouts and furniture, and hand your interior designer a clear starting point instead of a blank page.</p>
+      <div class="hero-copy">
+        <h1>Plan your home before you meet your designer.</h1>
+        <p class="muted">Draw your floor plan, try layouts and furniture, and hand your interior designer a clear starting point instead of a blank page.</p>
+      </div>
+      <canvas id="marble-walker" class="walker" aria-hidden="true"></canvas>
     </section>
     <div class="row">
       <section class="card grow">
@@ -34,5 +37,6 @@
     </div>
     <p class="muted small">Plans made here are conceptual. They are not architectural, structural or construction documents.</p>
   </main>
+  <script type="module" src="js/pages/home.js"></script>
 </body>
 </html>

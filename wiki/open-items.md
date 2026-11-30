@@ -9,6 +9,7 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - **Product name.** "ATELIER" comes from Stitch; the PRD says undecided.
 - **PRD text** still says "no paid API", which the OpenAI decision overrides.
 - **PRD 3.3** still excludes interactive 3D navigation, which the walkthrough decision overrides.
+- **Which Railway deployment is canonical.** `ATELIER` (this session) and `atelier` (another contributor) both deploy this app independently, in different regions, with different frontend servers, and only one carries `OPENAI_API_KEY`. Nothing points users or CI at one over the other yet — see [deployment.md](deployment.md).
 
 ## Phase 2 gaps
 
@@ -19,6 +20,8 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - **Delete-then-insert saves** of finishes and the moodboard are not atomic.
 - **Studio dashboard** does not link project cards to the brief, finishes or moodboard; designers reach them through the editor.
 - The editor has no link to the Phase 2 pages at 767 px and below.
+
+- **Hardening (frontend review).** `safeImageUrl` accepts any http(s) host; restrict it to https and the storage origin, with a matching `img-src`.
 
 ## Studio branding
 
@@ -49,11 +52,24 @@ line is rewritten on every colour-picker move; a chosen logo has no pixel-size l
 Studio branding, project dossier and export, 3D renderings: designs are in
 `design/stitch/` ([design.md](design.md)). Each is built as a real feature in its own phase.
 
+## Landing page figure
+
+`frontend/js/marble-walker.js`, `frontend/js/pages/home.js`.
+
+- The near arm is hard to tell from the torso (two close terracottas); marbles do not collide, so they overlap
+  on the floor; on a phone the figure is small (marbles of about 3 px).
+- A change of device pixel ratio (browser zoom, another monitor) leaves the canvas blurry until a resize.
+- The browser journey checks 1280 x 720 and 375 x 812 only; a 375 x 667 phone and the 760 to 1050 px range
+  were not looked at. The highlight on a marble uses white and black overlays, not tokens.
+
 ## Before production
 
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
-- `connect-src` in the content security policy, per environment.
+- `connect-src` in the content security policy, per environment. On the `atelier` deployment the
+  static host now sends headers (`frontend/Caddyfile`), so it can go there with the API and
+  Supabase origins from the service variables; the `ATELIER` deployment's `server.js` sends no
+  headers of its own, so this still needs doing via the pages' own CSP meta tag there.
 - Sign-out does not invalidate an already issued token before it expires.
 - **Railway: the two Supabase projects' auth redirect settings still point at `localhost:5500`** (`supabase/config.toml`'s dev defaults), not the real Railway frontend domains — `wiki/deployment.md`.
 - **`production` does not run this feature yet**: it tracks `main`, and `main` has not had `dev` merged into it (the user has not asked for that merge) — `wiki/deployment.md`.
@@ -64,6 +80,20 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - **No admin interface for the catalog**: adding, editing or retiring a product means a new migration.
 - **This session could not run the integration or E2E tests** for the feature (`backend/tests/test_products.py`, and the E2E journeys still to write) because `backend/.env` is not present in this checkout; only `backend/tests/test_geometry.py` and the new `backend/tests/test_favorites_math.py` (pure cost/rounding logic) actually ran here. The integration suite is written and should be run wherever a configured `backend/.env` exists before this feature is relied on. See `wiki/testing.md`.
 - **No browser E2E coverage yet** for the catalog/favorites user journeys (search, filter, compare, add, approve, quantity-change-resets-approval, isolation) — the acceptance scenarios were checked by code review and the integration tests' logic, not by a running browser.
+
+## Deployment
+
+See [deployment](deployment.md).
+
+- **A separate Supabase project for production.** Both Railway environments use the dev project, which
+  CI and local runs also write to. No real users before this is done; it comes with email confirmation, SMTP
+  and the deployed URLs (exact, no wildcards) in `supabase/config.toml`, which today lists localhost only.
+- **"Wait for CI" is off**, so a push to `dev` or `main` deploys untested code. Turn it on once the CI
+  `backend` job is green, and protect `main`.
+- **Service settings are not versioned.** Move them to `.railway/railway.ts` (Railway's infrastructure as code).
+- `/docs`, `/redoc` and `/openapi.json` are public on the deployed backend.
+- Rate limiting, when it comes, must take the client address from Railway's proxy header.
+- The backend starts and reports healthy with placeholder or wrong Supabase values; nothing checks them at boot.
 
 ## CI
 

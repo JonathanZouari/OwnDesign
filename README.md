@@ -63,23 +63,15 @@ supabase config push      # applies the auth settings declared in supabase/confi
 `supabase/config.toml` currently holds **development** values: email confirmation is off and the
 site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and its own URLs.
 
-## Deploying to Railway
+## Deployment
 
-Each of `backend/` and `frontend/` is its own Railway service (`backend/railway.json`,
-`frontend/railway.json`; set each service's root directory accordingly).
-
-- **backend**: `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Environment variables:
-  the same ones as `backend/.env.example`, with `ALLOWED_ORIGINS` set to this environment's
-  frontend URL.
-- **frontend**: `node server.js` generates the git-ignored `js/config.js` from
-  environment variables, then serves this directory (no dependencies, since Railway's build for
-  this service has no Python) — see
-  `frontend/.env.example` for the variables it reads: `API_URL`, `SUPABASE_URL`,
-  `SUPABASE_PUBLISHABLE_KEY`).
-
-Both services' health checks (`/health`, `/index.html`) only pass once their environment
-variables are set correctly for that environment (see `wiki/deployment.md` for the project's
-environment layout and the manual setup steps).
+Two separate Railway deployments exist, built independently by different people — this
+session's `ATELIER` project (region `iad`, Node `server.js` frontend, `backend/railway.json` /
+`frontend/railway.json`) and another contributor's `atelier` project (region EU West, Caddy +
+Dockerfile frontend, config set directly on the Railway service instances). Both follow the same
+layout: environment `dev` deploys branch `dev`, `production` deploys `main`, each with a
+`backend` and a `frontend` service. Full details, rules and the open question of which one is
+canonical: [`wiki/deployment.md`](wiki/deployment.md).
 
 ## Not in Phase 1
 
