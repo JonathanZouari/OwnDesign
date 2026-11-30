@@ -295,3 +295,7 @@ open-items and README.
 The user created a key; it was copied from `backend/.env` to both Railway backends without printing it. One real
 consultant message per environment answered; the throw-away users were deleted. Pages: [deployment](deployment.md),
 [open-items](open-items.md).
+
+## [2026-11-30] build | Consultant daily cap lowered to 10
+User decision: 10 messages per user per day (`DAILY_MESSAGE_CAP`). Test first; `tests/test_consultant.py` 17 passed.
+On `dev`; `main` not moved. Pages: [overview](overview.md), [decisions](decisions.md).

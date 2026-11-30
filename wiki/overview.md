@@ -32,7 +32,7 @@ without a studio. The studio features below are built but hidden from the UI for
   through short-lived signed URLs, and a moodboard of images, styles and materials with notes and order.
 - AI consultant (`consultant.html`): OpenAI `gpt-5-mini`, answers from the project's brief, finishes and
   plan summary, recommends only and never edits the plan. One private conversation per user and project,
-  30 messages per user per day.
+  10 messages per user per day.
 - The client and the studio's designers see the same brief, finishes and moodboard; the conversation is
   private to the user who held it.
 
