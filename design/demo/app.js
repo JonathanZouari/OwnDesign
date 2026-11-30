@@ -21,6 +21,12 @@ const state = {
 const icon = (name) => h("span", { class: "icon", "aria-hidden": "true" }, name);
 const TABS = ["catalog", "favorites"];
 
+// Demo-only: a simple illustration per category, shown instead of the one generic placeholder
+// every product's own `image_url` points to (the real app keeps the single generic image, per
+// the PRD; this is just a friendlier visual for browsing the demo).
+const CATEGORY_IMAGE = Object.fromEntries(CATEGORIES.map((c) => [c.id, `img/category-${c.id}.svg`]));
+const categoryImage = (product) => CATEGORY_IMAGE[product.category] ?? product.image_url;
+
 // ---- shared state --------------------------------------------------------------------------------
 
 function favoriteProductIds() {
@@ -177,7 +183,7 @@ function openCompareDialog() {
   const table = $("#compare-table");
   table.replaceChildren(
     h("tr", {}, h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Attribute")), ...products.map((p) => h("th", { scope: "col" }, p.name))),
-    h("tr", {}, h("td", {}), ...products.map((p) => h("td", {}, h("img", { class: "compare-thumb", src: p.image_url, alt: "", loading: "lazy" })))),
+    h("tr", {}, h("td", {}), ...products.map((p) => h("td", {}, h("img", { class: "compare-thumb", src: categoryImage(p), alt: "", loading: "lazy" })))),
     h("tr", {}, h("th", { scope: "row" }, "Price"), ...products.map((p) => h("td", { class: "mono" }, L.formatPrice(p)))),
     h("tr", {}, h("th", { scope: "row" }, "Dimensions"), ...products.map((p) => h("td", {}, L.formatDimensions(p.dimensions)))),
     h("tr", {}, h("th", { scope: "row" }, "Color"), ...products.map((p) => h("td", {}, p.color))),
@@ -193,7 +199,7 @@ function openCompareDialog() {
 function openDetail(product) {
   $("#detail-body").replaceChildren(
     h("h2", { id: "detail-title" }, product.name),
-    h("img", { class: "detail-image", src: product.image_url, alt: "", loading: "lazy" }),
+    h("img", { class: "detail-image", src: categoryImage(product), alt: "", loading: "lazy" }),
     h("p", { class: "chip" }, `${categoryLabel(product.category)} · ${typeLabel(product.product_type)}`),
     h("p", { class: "mono" }, L.formatPrice(product)),
     h(
@@ -231,7 +237,7 @@ function productCard(product) {
     h(
       "button",
       { type: "button", class: "ghost product-card-open", "aria-label": `View details for ${product.name}`, onclick: () => openDetail(product) },
-      h("img", { src: product.image_url, alt: "", loading: "lazy" }),
+      h("img", { src: categoryImage(product), alt: "", loading: "lazy" }),
     ),
     h(
       "div",
@@ -245,17 +251,12 @@ function productCard(product) {
 }
 
 function renderGrid() {
-  const error = L.priceRangeError(state.filters.priceMin, state.filters.priceMax);
-  $("#filter-status").textContent = error ?? "";
-  $("#filter-status").classList.toggle("error", Boolean(error));
-  const priceMin = !error && state.filters.priceMin !== "" ? Number(state.filters.priceMin) : null;
-  const priceMax = !error && state.filters.priceMax !== "" ? Number(state.filters.priceMax) : null;
   const results = L.filterProducts(state.products, {
     search: state.filters.search,
     category: state.filters.category,
     productType: state.filters.productType,
-    priceMin,
-    priceMax,
+    priceMin: state.filters.priceMin,
+    priceMax: state.filters.priceMax,
   });
   $("#result-count").textContent = `${results.length} of ${state.products.length} products`;
   $("#no-results").hidden = results.length > 0;
@@ -272,12 +273,46 @@ function renderTypeOptions() {
   state.filters.productType = select.value;
 }
 
+// Price range slider: two overlapping <input type="range"> sharing one visual track (PRD 9.2's
+// min/max filter, as a slider instead of two number fields). Bounds come from the catalog itself.
+const PRICE_MIN = 0;
+const PRICE_MAX = Math.ceil(Math.max(...state.products.map((p) => p.price)) / 100) * 100;
+const PRICE_STEP = 10;
+
+function renderPriceSlider() {
+  const minInput = $("#price-min-range");
+  const maxInput = $("#price-max-range");
+  const minPct = ((state.filters.priceMin - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+  const maxPct = ((state.filters.priceMax - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+  minInput.value = state.filters.priceMin;
+  maxInput.value = state.filters.priceMax;
+  $("#price-slider-fill").style.left = `${minPct}%`;
+  $("#price-slider-fill").style.right = `${100 - maxPct}%`;
+  $("#price-min-label").textContent = L.formatMoney(state.filters.priceMin);
+  $("#price-max-label").textContent = state.filters.priceMax >= PRICE_MAX ? `${L.formatMoney(state.filters.priceMax)}+` : L.formatMoney(state.filters.priceMax);
+}
+
+function initPriceSlider() {
+  for (const input of [$("#price-min-range"), $("#price-max-range")]) {
+    Object.assign(input, { min: PRICE_MIN, max: PRICE_MAX, step: PRICE_STEP });
+  }
+  $("#price-min-range").addEventListener("input", (event) => {
+    state.filters.priceMin = Math.min(Number(event.target.value), state.filters.priceMax - PRICE_STEP);
+    renderPriceSlider();
+    renderGrid();
+  });
+  $("#price-max-range").addEventListener("input", (event) => {
+    state.filters.priceMax = Math.max(Number(event.target.value), state.filters.priceMin + PRICE_STEP);
+    renderPriceSlider();
+    renderGrid();
+  });
+}
+
 function clearFilters() {
-  state.filters = { search: "", category: "", productType: "", priceMin: "", priceMax: "" };
+  state.filters = { search: "", category: "", productType: "", priceMin: PRICE_MIN, priceMax: PRICE_MAX };
   $("#search").value = "";
   $("#filter-category").value = "";
-  $("#price-min").value = "";
-  $("#price-max").value = "";
+  renderPriceSlider();
   renderTypeOptions();
   renderGrid();
 }
@@ -285,6 +320,10 @@ function clearFilters() {
 function initFilters() {
   $("#filter-category").replaceChildren(h("option", { value: "" }, "All categories"), ...state.categories.map((c) => h("option", { value: c.id }, c.label)));
   renderTypeOptions();
+  state.filters.priceMin = PRICE_MIN;
+  state.filters.priceMax = PRICE_MAX;
+  initPriceSlider();
+  renderPriceSlider();
 
   $("#search").addEventListener("input", (event) => {
     state.filters.search = event.target.value;
@@ -297,14 +336,6 @@ function initFilters() {
   });
   $("#filter-type").addEventListener("change", (event) => {
     state.filters.productType = event.target.value;
-    renderGrid();
-  });
-  $("#price-min").addEventListener("input", (event) => {
-    state.filters.priceMin = event.target.value;
-    renderGrid();
-  });
-  $("#price-max").addEventListener("input", (event) => {
-    state.filters.priceMax = event.target.value;
     renderGrid();
   });
   $("#clear-filters").addEventListener("click", clearFilters);
@@ -406,7 +437,7 @@ function favoriteRow(item) {
   return h(
     "tr",
     {},
-    h("td", {}, h("div", { class: "favorite-product" }, h("img", { src: product.image_url, alt: "", loading: "lazy" }), h("div", {}, h("strong", {}, product.name), h("p", { class: "chip" }, product.product_type.replaceAll("_", " "))))),
+    h("td", {}, h("div", { class: "favorite-product" }, h("img", { src: categoryImage(product), alt: "", loading: "lazy" }), h("div", {}, h("strong", {}, product.name), h("p", { class: "chip" }, product.product_type.replaceAll("_", " "))))),
     h("td", { class: "mono" }, L.formatPrice(product)),
     h("td", {}, h("div", { class: "qty-cell" }, input, saveButton, status)),
     h("td", { class: "mono" }, L.formatMoney(store.lineCost(product, item.quantity))),

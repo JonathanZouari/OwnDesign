@@ -16,6 +16,32 @@
     .role-switch { display: inline-flex; border: 1px solid var(--hairline-strong); border-radius: 4px; overflow: hidden; }
     .role-switch button { border: 0; border-radius: 0; min-height: 32px; padding: 0 12px; background: var(--panel); }
     .role-switch button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+
+    /* Dual-handle price range slider (two overlapping <input type="range">, visible thumbs only). */
+    .price-slider { display: grid; gap: 6px; align-content: start; }
+    .price-slider-readout { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); }
+    .price-slider-track { position: relative; height: 28px; margin-top: 2px; }
+    .price-slider-track::before {
+      content: ""; position: absolute; top: 12px; left: 9px; right: 9px; height: 4px; border-radius: 2px; background: var(--hairline-strong);
+    }
+    .price-slider-fill { position: absolute; top: 12px; height: 4px; border-radius: 2px; background: var(--primary); }
+    .price-slider-track input[type="range"] {
+      position: absolute; top: 0; left: 0; width: 100%; height: 28px; margin: 0; padding: 0;
+      background: transparent; -webkit-appearance: none; appearance: none; pointer-events: none;
+    }
+    .price-slider-track input[type="range"]:focus-visible { outline: none; }
+    .price-slider-track input[type="range"]::-webkit-slider-runnable-track { background: transparent; height: 4px; }
+    .price-slider-track input[type="range"]::-moz-range-track { background: transparent; height: 4px; border: 0; }
+    .price-slider-track input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; pointer-events: auto; margin-top: -7px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--primary); border: 2px solid var(--panel); box-shadow: var(--shadow-1); cursor: pointer;
+    }
+    .price-slider-track input[type="range"]::-moz-range-thumb {
+      pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--primary);
+      border: 2px solid var(--panel); box-shadow: var(--shadow-1); cursor: pointer;
+    }
+    .price-slider-track input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
+    .price-slider-track input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -72,13 +98,17 @@
               <option value="">All types</option>
             </select>
           </label>
-          <div class="row">
-            <label for="price-min">Min price (₪)
-              <input id="price-min" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
-            </label>
-            <label for="price-max">Max price (₪)
-              <input id="price-max" type="number" inputmode="decimal" min="0" step="1" placeholder="Any">
-            </label>
+          <div class="price-slider">
+            <span class="label" id="price-slider-label">Price range</span>
+            <div class="price-slider-readout">
+              <span id="price-min-label" class="mono"></span>
+              <span id="price-max-label" class="mono"></span>
+            </div>
+            <div class="price-slider-track">
+              <div class="price-slider-fill" id="price-slider-fill"></div>
+              <input type="range" id="price-min-range" aria-labelledby="price-slider-label" aria-label="Minimum price">
+              <input type="range" id="price-max-range" aria-labelledby="price-slider-label" aria-label="Maximum price">
+            </div>
           </div>
         </div>
         <div class="row between product-filters-foot">

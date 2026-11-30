@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Decor accessories icon">
+  <rect width="400" height="300" fill="#f1ebe0"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#e6dfd3" stroke-width="1"/>
+  <g fill="none" stroke="#b4a998" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="200" cy="100" rx="22" ry="7"/>
+    <path d="M178 100 C176 125, 155 150, 162 195 C164 205, 236 205, 238 195 C245 150, 224 125, 222 100"/>
+    <ellipse cx="200" cy="215" rx="42" ry="9"/>
+  </g>
+  <text x="200" y="258" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6f665c">Decor accessories</text>
+</svg>
