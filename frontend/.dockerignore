@@ -1,0 +1,5 @@
+js/config.js
+tests
+node_modules
+test-results
+**/.env*

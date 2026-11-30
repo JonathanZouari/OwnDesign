@@ -1,0 +1,34 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	root * {$WEB_ROOT:/srv}
+
+	header {
+		# Pages and modules are not fingerprinted, so the browser must revalidate them on every load.
+		Cache-Control no-cache
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security max-age=31536000
+		-Server
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# Dotfiles are never part of the site.
+	@hidden path */.*
+	handle @hidden {
+		respond 404
+	}
+
+	handle {
+		encode gzip
+		file_server
+	}
+}
