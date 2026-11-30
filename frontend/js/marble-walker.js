@@ -241,6 +241,9 @@ export function settle(sim, stridePhase) {
   for (let i = 0; i < sim.count; i++) {
     sim.x[i] = sim.targets[2 * i];
     sim.y[i] = sim.targets[2 * i + 1];
+    // Also where a gathering in progress picks up from, or the marbles would jump on resume.
+    sim.fromX[i] = sim.x[i];
+    sim.fromY[i] = sim.y[i];
     sim.vx[i] = sim.vy[i] = 0;
     sim.loose[i] = 0;
   }

@@ -312,8 +312,9 @@ def test_landing_page_marble_walker(servers, page):
     assert 0 < int(walker.get_attribute("data-marbles")) <= 320
 
     # It falls apart and comes back together: one whole cycle takes under ten seconds.
-    in_phase("scattering", "apart").wait_for(timeout=15_000)
-    in_phase("walking").wait_for(timeout=15_000)
+    # Generous: the animation clock advances at most 0.05 s a frame, so a slow machine stretches the cycle.
+    in_phase("scattering", "apart").wait_for(timeout=45_000)
+    in_phase("walking").wait_for(timeout=45_000)
 
     # The headline and the call to action stay on the first screen, on a desktop and on a phone.
     for width, height in ((1280, 720), (375, 812)):

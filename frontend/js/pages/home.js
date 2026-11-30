@@ -128,8 +128,8 @@ function pause() {
 
 resize();
 new ResizeObserver(resize).observe(canvas);
-new IntersectionObserver(([entry]) => {
-  onScreen = entry.isIntersecting;
+new IntersectionObserver((entries) => {
+  onScreen = entries[entries.length - 1].isIntersecting;
   if (onScreen) play();
   else pause();
 }).observe(canvas);
