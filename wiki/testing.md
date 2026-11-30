@@ -58,6 +58,13 @@ failed in its first step. Not yet seen: a green `backend` run. It waits for the 
 now also walks in 3D), frontend 57 passed, locally. On GitHub: `frontend` green, `backend` not yet run to the
 end (see CI), so the 3D step has not yet run on a Linux runner.
 
+2026-11-30, streamed consultant reply: `backend/tests/test_consultant_stream.py` (35: deltas in order, stored text,
+empty and failed streams, stalled upstream and deadline, disconnect through the app and before the first frame, audit
+failure, 401/403/404/422/429/503, cut at 8000 characters, markup kept as data, two parallel streams at the cap,
+event-stream headers), `parseSse` cases in `frontend/tests/design-logic.test.js`, and 5 consultant browser tests in
+`test_e2e_design.py` (stream served by `page.route`: words appear, composer resets, error event, markup stays text,
+429 keeps the typed text). On this branch: frontend 90 passed; consultant, stream and design browser tests 61 passed.
+
 2026-11-23, new files:
 `backend/tests/test_design.py` (brief, finishes, uploads, moodboard, isolation, quota, suspended studio) and
 `test_consultant.py` (fake OpenAI client: context, privacy, cap, failure, injection, tag escaping);
