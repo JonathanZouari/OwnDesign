@@ -20,6 +20,8 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_hardening.py` | unit, edge | `ENVIRONMENT` setting, API docs hidden in production, `no-store` on responses and preflights |
 | `backend/tests/test_deploy_config.py` | unit, edge | cloud frontend's `config.js` generator: missing, empty, malformed, injected, secret and JWT values, key length bounds, repeated runs (needs `sh`) |
 | `backend/tests/test_deployed.py` | smoke | a deployed environment: health, CORS, headers, `config.js` without secrets, API docs; skipped unless `DEPLOY_SITE_URL` and `DEPLOY_API_URL` are set |
+| `backend/tests/test_e2e_home.py` | end to end, edge | home page brick figure: canvas drawn, no console errors, static with reduced motion, removed without WebGL, no horizontal scroll at 375 px; needs only the static server |
+| `frontend/tests/bricks-logic.test.js` | unit, edge | brick figure: count, palette, no overlap, grounded, seeded scatter, timeline at boundaries, negative, huge, NaN and infinite `t` |
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 

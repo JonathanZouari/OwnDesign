@@ -130,3 +130,9 @@ auth push stopped: the live project differs from `config.toml` (confirmation on)
 Backend 190 passed, 9 skipped, 2 failed (the same two journeys failed before the change); frontend 31 passed.
 `test_deployed.py` 9/9 in dev and in production; browser journeys on cloud dev 7 passed, same 2 failed.
 Pages: [testing](testing.md).
+
+## [2026-11-30] build | Home page brick figure
+Decorative 3D figure of generic studded bricks in the hero that comes apart and rebuilds in a loop (user request,
+branch `feature/brick-figure`). three.js 0.180.0 vendored with checksums. Commits `0594912` to `de7633b`.
+Frontend 43 passed; `test_e2e_home.py` 13 passed. The code review found no critical or high issues; the low items are in
+[open-items](open-items.md). Pages: [design](design.md), [architecture](architecture.md), [testing](testing.md).

@@ -31,6 +31,11 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 
 `index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
 
+**Home page brick figure** (user request, 2026-11-30): the hero has a decorative 3D figure built from generic
+studded bricks (no LEGO branding). It comes apart and rebuilds in a loop of about 7 s. It stands next to the
+headline on desktop and below it at 767 px and less. With reduced motion it stays assembled; without WebGL it is removed
+([architecture.md](architecture.md)).
+
 ## Rules for turning a Stitch screen into a page
 
 - Stitch HTML uses the Tailwind CDN and inline scripts. The app uses neither: plain CSS, ES modules,

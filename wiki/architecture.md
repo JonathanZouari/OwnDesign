@@ -54,6 +54,14 @@ One JSON document per version, validated in `backend/app/schemas.py` and edited 
 (drag, draw, pan, pinch, wheel), `panel.js` (inspector and versions). The whole canvas is redrawn on
 each change; the plan object is never mutated.
 
+## Home page brick figure
+
+`frontend/js/bricks-logic.js` holds the pure logic: brick layout on a stud grid, seeded scatter, and the loop timeline,
+safe for any `t`. `frontend/js/bricks-hero.js` loads three.js with `import()`, draws merged geometry, pauses when the tab is
+hidden or the canvas is off screen, and caps the pixel ratio at 2. three.js 0.180.0 is vendored in `frontend/vendor/`
+(`three-0.180.0.module.min.js` and `three.core.min.js`, checksums in `vendor/README.md`, kept byte-identical by
+`.gitattributes`). No backend or database change.
+
 ## API
 
 Studios, invites, studio activity (`GET /v1/studios/{id}/audit`, the latest 10 audit events, members
