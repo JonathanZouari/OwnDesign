@@ -303,3 +303,6 @@ On `dev`; `main` not moved. Pages: [overview](overview.md), [decisions](decision
 ## [2026-11-30] infra | Cap deployed to production
 At the user's request `main` was fast-forwarded to `4dc44e6`; the production backend deployment succeeded, `/health`
 and the frontend answered 200. The full backend suite for the cap change was still running.
+
+## [2026-11-30] test | Full regression after the cap change
+Backend 376 passed, 28 skipped, 0 failed (35 minutes). Page: [testing](testing.md).

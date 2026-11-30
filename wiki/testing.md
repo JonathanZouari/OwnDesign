@@ -33,6 +33,9 @@ End to end, regression (both full suites) and edge cases for the change (`CLAUDE
 
 ## Last result
 
+2026-11-30, `dev` with the consultant cap of 10: backend `uv run pytest` 376 passed, 28 skipped (deployment
+tests); frontend 235 passed, 1 skipped.
+
 2026-11-30: frontend `npm test` 235 passed, 1 skipped; `tests/test_deployment.py` 28 passed against `dev` and
 28 passed against `production`. Full backend suite: 375 passed, 28 skipped (the deployment tests), 0 failed in 34 minutes, although it overlapped the deployment test runs.
 
