@@ -299,3 +299,7 @@ consultant message per environment answered; the throw-away users were deleted. 
 ## [2026-11-30] build | Consultant daily cap lowered to 10
 User decision: 10 messages per user per day (`DAILY_MESSAGE_CAP`). Test first; `tests/test_consultant.py` 17 passed.
 On `dev`; `main` not moved. Pages: [overview](overview.md), [decisions](decisions.md).
+
+## [2026-11-30] infra | Cap deployed to production
+At the user's request `main` was fast-forwarded to `4dc44e6`; the production backend deployment succeeded, `/health`
+and the frontend answered 200. The full backend suite for the cap change was still running.
