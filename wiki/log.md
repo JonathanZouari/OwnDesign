@@ -298,3 +298,7 @@ on `dev`). Pages: [log](log.md).
 Confirmed by the owner: Railway project `owndesign` deleted (marked with removal date 2026-12-02; all four URLs
 return 404) and Supabase project `owndesign-dev` deleted. The empty `OWNDESIGN` organisation is left for the owner
 to delete in the dashboard. Other projects, the repository and local files untouched. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway project removed immediately
+At the owner's request the 48-hour grace period was skipped (`projectDelete`); the project is no longer found or
+listed. The owner deleted the `OWNDESIGN` Supabase organisation; verified gone. Pages: [log](log.md).
