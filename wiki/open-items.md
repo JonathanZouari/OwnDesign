@@ -27,6 +27,14 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - A retry of an already stored list writes no audit event, so a save whose audit write failed stays unaudited.
 - Pull request #33 (the English budget branch) has none of these fixes.
 
+## Plan export
+
+- Not built from the upstream spec: choosing a saved version, and an audit event per export.
+- The DXF was not opened in AutoCAD or checked with a CAD library; exported files were not inspected by eye.
+- DXF walls are separate rectangles per piece, so they overlap at corners.
+- The `security-review` skill was not run on this branch.
+- The editor scrolls sideways at 320 and 375 px (also on `dev` before this change).
+
 ## Interface
 
 - File fields have a custom Hebrew button; dragging a file onto them no longer works.

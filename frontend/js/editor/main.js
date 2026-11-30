@@ -2,8 +2,10 @@
 // Two modes: a saved project (?project=<id>, needs sign-in) or a local draft (guest or not yet saved).
 import { api, getSession, requireSession, signOut } from "../api.js";
 import { FURNITURE, FURNITURE_BY_TYPE } from "../catalog.js";
+import { isEmptyPlan } from "../export/drawing.js";
+import { exportPlan } from "../export/files.js";
 import * as P from "../plan.js";
-import { EDITOR, EDITOR_UNDERLAY, UNITS, ltr } from "../strings.js";
+import { EDITOR, EDITOR_UNDERLAY, EXPORT, UNITS, ltr } from "../strings.js";
 import { KEYS, load, save as store } from "../store.js";
 import { $, action, h, run, showStudio, toast } from "../ui.js";
 import { getImage, loadPlacement, projectKey, renameImage, savePlacement } from "../import/underlay.js";
@@ -331,6 +333,43 @@ async function savePlan(label) {
   toast(EDITOR.savedAs(version.version_no));
 }
 
+function openExport() {
+  if (isEmptyPlan(state.history.present)) return toast(EXPORT.empty);
+  const dialog = $("#export-dialog");
+  dialog.returnValue = ""; // otherwise Escape would repeat the previous export
+  dialog.showModal();
+}
+
+// What the exported page says about which plan it shows.
+function exportedVersion() {
+  const latest = state.versions?.[0]?.version_no;
+  if (!state.project || !latest) return EXPORT.draft;
+  return isDirty() ? EXPORT.edited(latest) : EXPORT.version(latest);
+}
+
+function wireExport(name) {
+  const dialog = $("#export-dialog");
+  const form = dialog.querySelector("form");
+  // A DXF has no page, and a PDF goes through the print dialog: the form says so.
+  form.addEventListener("change", () => {
+    const format = form.elements.format.value;
+    $("#export-paper").disabled = format === "dxf";
+    $("#export-go").textContent = format === "pdf" ? EXPORT.print : EXPORT.download;
+    $("#export-hint").textContent = format === "pdf" ? EXPORT.scaleNote : "";
+    $("#export-hint").hidden = format !== "pdf";
+  });
+  $("#export").addEventListener("click", openExport);
+  $("#export-cancel").addEventListener("click", () => dialog.close("cancel"));
+  dialog.addEventListener("close", action(async () => {
+    if (dialog.returnValue !== "export") return;
+    const format = form.elements.format.value;
+    const day = new Date();
+    const meta = { project: name, version: exportedVersion(), date: day.toLocaleDateString("he-IL"), day };
+    await exportPlan(format, state.history.present, form.elements.paper.value, meta);
+    if (format !== "pdf") toast(EXPORT.done);
+  }));
+}
+
 function buildChrome(name, role) {
   $("#tools").replaceChildren(
     ...TOOLS.map((tool) =>
@@ -382,6 +421,7 @@ function buildChrome(name, role) {
   $("#zoom-in").addEventListener("click", () => zoomBy(1 / 1.25));
   $("#zoom-out").addEventListener("click", () => zoomBy(1.25));
   $("#zoom-fit").addEventListener("click", fit);
+  wireExport(name);
   $("#save").addEventListener("click", openSave);
   $("#save-cancel").addEventListener("click", () => $("#save-dialog").close("cancel"));
   $("#save-dialog").addEventListener("close", action(async (event) => {
