@@ -23,4 +23,6 @@ COPY app ./app
 USER app
 EXPOSE 8000
 # Shell form so Railway's $PORT expands; exec keeps uvicorn as PID 1 for clean shutdown.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-server-header"]
+# Forwarded headers are trusted from any address because the container is reachable only through
+# Railway's proxy; without this, redirects would point at http:// URLs.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-server-header --proxy-headers --forwarded-allow-ips='*'"]
