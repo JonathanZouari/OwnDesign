@@ -3,9 +3,13 @@
 a guest follows a studio link, builds a plan, is asked to register before it can be
 saved, registers, and the saved geometry survives a reload and is visible to the designer.
 
-Starts the backend and the static frontend itself unless they are already running.
+Starts the backend and the static frontend itself unless they are already running. With E2E_SITE_URL set
+(for example the dev frontend on Railway) the journeys run against that site instead and no local server is
+started. The `api` fixture still calls the app in-process with backend/.env, so that site must use the same
+Supabase project.
 """
 
+import os
 import socket
 import subprocess
 import sys
@@ -18,11 +22,14 @@ from tests.conftest import needs_supabase, unique_email
 
 BACKEND = Path(__file__).resolve().parents[1]
 FRONTEND = BACKEND.parent / "frontend"
-SITE = "http://127.0.0.1:5500"
+REMOTE_SITE = os.getenv("E2E_SITE_URL", "").rstrip("/")
+SITE = REMOTE_SITE or "http://127.0.0.1:5500"
 
 pytestmark = [
     needs_supabase,
-    pytest.mark.skipif(not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
+    pytest.mark.skipif(
+        not REMOTE_SITE and not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"
+    ),
 ]
 
 
@@ -47,6 +54,9 @@ def _serve(port: int, command: list[str], cwd: Path):
 
 @pytest.fixture(scope="module")
 def servers():
+    if REMOTE_SITE:
+        yield
+        return
     started = [
         _serve(8000, [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"], BACKEND),
         _serve(5500, [sys.executable, "-m", "http.server", "5500", "--bind", "127.0.0.1"], FRONTEND),
