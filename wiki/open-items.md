@@ -46,12 +46,8 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 ## Smaller
 
 - **Brick figure** (code review, 2026-11-30):
-  - The home page browser tests need WebGL2. Headless Chromium in CI may have none; launch it with
-    `--enable-unsafe-swiftshader` or skip with a reason.
-  - On WebGL context loss, the observers, listeners and three.js resources are not released.
   - The reserved figure box disappears when WebGL is missing, which shifts the layout.
   - The headline is cramped from 768 to about 900 px.
-  - `data-state` is written on every frame.
 
 - Below 1200 px the sidebar is hidden, so the dashboard's in-page section links are not reachable there.
 - The wizard replaces an unsaved draft after a notice only; the portal's blank canvas asks first.
