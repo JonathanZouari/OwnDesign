@@ -49,6 +49,9 @@ Integration and E2E tests run against the project in `backend/.env`, create thro
 (`*@owndesign-test.example.com`) and delete them afterwards. They are skipped when `.env` is missing.
 First E2E run needs `uv run playwright install chromium`.
 
+GitHub Actions runs both suites on every push to `dev` and `main`; a pull request runs the frontend tests and
+the backend tests that need no secrets (`.github/workflows/ci.yml`, `wiki/testing.md`).
+
 ## Database and auth settings
 
 ```sh
@@ -60,8 +63,13 @@ supabase config push      # applies the auth settings declared in supabase/confi
 `supabase/config.toml` currently holds **development** values: email confirmation is off and the
 site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and its own URLs.
 
+## Deployment
+
+Railway, project `atelier`: environment `dev` deploys branch `dev`, `production` deploys `main`, each with a
+`backend` and a `frontend` service. Details and rules: [`wiki/deployment.md`](wiki/deployment.md).
+
 ## Not in Phase 1
 
 Design brief, moodboards, AI consultant, renderings, budget, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
-Railway deployment files, rate limiting, subscriptions and credits.
+Rate limiting, subscriptions and credits.
