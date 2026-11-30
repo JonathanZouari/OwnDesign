@@ -46,7 +46,7 @@ designer work on the same floor plan. AI assistance comes in later phases.
 ## Not built yet
 
 Renderings, budget, dossier,
-messaging and tasks, saved and applied studio branding, invitation emails, per-project team permissions, deployment,
+messaging and tasks, saved and applied studio branding, invitation emails, per-project team permissions, a production database (the app is deployed, see [deployment.md](deployment.md)),
 rate limiting, subscriptions and credits.
 
 ## Next

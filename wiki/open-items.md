@@ -20,7 +20,7 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - **Studio dashboard** does not link project cards to the brief, finishes or moodboard; designers reach them through the editor.
 - The editor has no link to the Phase 2 pages at 767 px and below.
 
-- **Hardening (frontend review).** `frame-ancestors` cannot be set by the meta CSP; send it from the static host before production. `safeImageUrl` accepts any http(s) host; restrict it to https and the storage origin, with a matching `img-src`.
+- **Hardening (frontend review).** `safeImageUrl` accepts any http(s) host; restrict it to https and the storage origin, with a matching `img-src`.
 
 ## Studio branding
 
@@ -55,9 +55,23 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
-- `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
+- `connect-src` in the content security policy, per environment. The static host now sends headers
+  (`frontend/Caddyfile`), so it can go there with the API and Supabase origins from the service variables.
 - Sign-out does not invalidate an already issued token before it expires.
+
+## Deployment
+
+See [deployment](deployment.md).
+
+- **A separate Supabase project for production.** Both Railway environments use the dev project, which
+  CI and local runs also write to. No real users before this is done; it comes with email confirmation, SMTP
+  and the deployed URLs (exact, no wildcards) in `supabase/config.toml`, which today lists localhost only.
+- **"Wait for CI" is off**, so a push to `dev` or `main` deploys untested code. Turn it on once the CI
+  `backend` job is green, and protect `main`.
+- **Service settings are not versioned.** Move them to `.railway/railway.ts` (Railway's infrastructure as code).
+- `/docs`, `/redoc` and `/openapi.json` are public on the deployed backend.
+- Rate limiting, when it comes, must take the client address from Railway's proxy header.
+- The backend starts and reports healthy with placeholder or wrong Supabase values; nothing checks them at boot.
 
 ## CI
 

@@ -76,6 +76,22 @@ served locally. The three vendored files are byte for byte the published npm pac
 compared at merge time). The guard against oversized plans counts wall cuts, not boxes: the largest plan the
 server accepts still makes the viewer's own tab sluggish ([open-items.md](open-items.md)).
 
+## Railway deployment
+
+The plan was reviewed by a security-reviewer agent before anything was created: no critical finding, four
+changes adopted. Secrets never pass through Claude (the owner types them; no variable listing, `railway run`
+or `railway shell`; deploys from GitHub only); one Supabase secret key per environment and a dedicated OpenAI
+key with a spend limit; pull-request environments off; the frontend image built from an allow-list. The files
+were then reviewed by a code-reviewer agent (no critical or high) and the `security-review` skill ran on the
+branch's commits: no finding.
+
+The frontend service holds public values only. CORS on each backend allows exactly its own environment's
+frontend origin; checked from outside on `dev`: a foreign origin and the production frontend are refused.
+Nothing in the backend reads the client address or forwarded headers. Before merging a pull request from a
+fork, read its changes to `frontend/Dockerfile`, `frontend/Caddyfile` and `frontend/.dockerignore` too: they
+run in the deployment. What remains is in [open-items.md](open-items.md) under Deployment; the layout is in
+[deployment.md](deployment.md).
+
 ## Every stage
 
 Run the `security-review` skill on the branch's local commits before pushing (`CLAUDE.md`, step 7), and add

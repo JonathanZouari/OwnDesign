@@ -194,3 +194,32 @@ and the comparison and the 3D walkthrough can be open at once. No security findi
 reads through RLS. Its wiki recorded "the app is for customers, not internal designers" as the user's decision;
 not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
 Nothing of it is on `dev`.
+
+## [2026-11-30] plan | Deployment to Railway
+Plan approved by the user: one project, environments `dev` (branch `dev`) and `production` (branch `main`), a
+`backend` and a `frontend` service in each, the dev Supabase project for both for now, secrets typed in by the
+user. Pages: [decisions](decisions.md), [deployment](deployment.md).
+
+## [2026-11-30] security | Review of the deployment plan, files and commits
+Security-reviewer agent on the plan: no critical, four changes adopted (secrets never through Claude, a key per
+environment, pull-request environments off, allow-list image). Code-reviewer agent on the files: no critical or
+high; compression, `Cache-Control` and a Python pin added. `security-review` on the branch's commits: no finding.
+Pages: [security](security.md), [open-items](open-items.md).
+
+## [2026-11-30] infra | Railway project `atelier`
+Deployment files in `39f968f` (`frontend/Caddyfile`, `Dockerfile`, `.dockerignore`, `backend/.python-version`).
+A general-purpose agent with the Railway skills created the project, both environments, the four service
+instances, their domains and the non-secret variables as references. Railway refused the config-as-code path,
+so start command, health checks, watch patterns and restart policy are set on the instances and the
+`railway.json` files were removed (`c67280b`). Region moved from the default US West to EU West. Placeholder
+variables were created for the four values the user enters. `dev` was fast-forwarded into `main` at the user's
+request and pushed. Pages: [deployment](deployment.md), [decisions](decisions.md).
+
+## [2026-11-30] test | Deployment checked from outside
+Before the push: backend 100 passed, frontend 57 passed. On `dev`: site and `/js/config.js` 200 with the six
+headers and gzip; `/tests/`, `/Caddyfile`, `/Dockerfile`, `/package.json`, `/.dockerignore`, the config template
+and an unknown path 404; backend `/health` 200; CORS allowed from the dev frontend only (a foreign origin and
+the production frontend refused). On `production` after the merge: frontend 200 with headers, `config.js`
+pointing at the production backend, backend `/health` 200. Not done yet: sign-in and data in a browser on the
+deployed site, and a protected route without a token; both wait for the user's Supabase and OpenAI values.
+Pages: [deployment](deployment.md), [testing](testing.md).
