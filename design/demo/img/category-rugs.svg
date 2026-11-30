@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Rugs icon">
+  <rect width="400" height="300" fill="#f1ebe0"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#e6dfd3" stroke-width="1"/>
+  <g fill="none" stroke="#b4a998" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="110" y="95" width="180" height="130" rx="4"/>
+    <rect x="128" y="113" width="144" height="94" stroke-dasharray="3 5"/>
+    <path d="M150 140 Q200 125 250 140"/>
+    <path d="M150 165 Q200 150 250 165"/>
+    <path d="M150 190 Q200 175 250 190"/>
+    <line x1="118" y1="95" x2="118" y2="80"/>
+    <line x1="150" y1="95" x2="150" y2="80"/>
+    <line x1="250" y1="95" x2="250" y2="80"/>
+    <line x1="282" y1="95" x2="282" y2="80"/>
+  </g>
+  <text x="200" y="258" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6f665c">Rugs</text>
+</svg>

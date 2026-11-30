@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Furniture icon">
+  <rect width="400" height="300" fill="#f1ebe0"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#e6dfd3" stroke-width="1"/>
+  <g fill="none" stroke="#b4a998" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M110 180 Q110 150 140 150 L260 150 Q290 150 290 180 L290 210 Q290 222 278 222 L122 222 Q110 222 110 210 Z"/>
+    <path d="M122 222 L112 245"/>
+    <path d="M278 222 L288 245"/>
+    <path d="M140 150 L140 120 Q140 105 155 105 L245 105 Q260 105 260 120 L260 150"/>
+    <path d="M200 150 L200 222" stroke-dasharray="2 4"/>
+  </g>
+  <text x="200" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6f665c">Furniture</text>
+</svg>

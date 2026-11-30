@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Favorites · Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="group">
+      <a class="brand" href="projects.html">ATELIER</a>
+      <span class="chip studio" id="studio-brand" hidden></span>
+      <div class="crumb">
+        <span class="icon" aria-hidden="true">folder_open</span>
+        <strong id="crumb-name"></strong><span aria-hidden="true">•</span><span>Favorites</span>
+      </div>
+    </div>
+    <nav aria-label="Account">
+      <button id="sign-out" type="button">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="page favorites" id="favorites" hidden>
+    <nav class="project-nav" aria-label="Project">
+      <a id="nav-projects" href="projects.html"><span class="icon" aria-hidden="true">arrow_back</span>All projects</a>
+      <a id="nav-editor" href="editor.html"><span class="icon" aria-hidden="true">architecture</span>2D canvas</a>
+      <a id="nav-design" href="design.html"><span class="icon" aria-hidden="true">palette</span>Brief &amp; materials</a>
+      <a id="nav-consultant" href="consultant.html"><span class="icon" aria-hidden="true">forum</span>Design consultant</a>
+      <a id="nav-products" href="products.html"><span class="icon" aria-hidden="true">inventory_2</span>Products</a>
+      <a id="nav-favorites" href="favorites.html" aria-current="page"><span class="icon" aria-hidden="true">favorite</span>Favorites</a>
+    </nav>
+
+    <header class="design-head">
+      <span class="label accent">Favorites</span>
+      <h1 id="project-name"></h1>
+      <p class="muted" id="role-note"></p>
+    </header>
+
+    <div class="disclaimer" role="note">
+      <span class="icon" aria-hidden="true">info</span>
+      <div>
+        <h2>Demo data</h2>
+        <p>Prices shown are for demonstration only and are not a real offer. Totals do not include installation, delivery or other costs.</p>
+      </div>
+    </div>
+
+    <p class="status" id="list-status" role="status" aria-live="polite"></p>
+
+    <div class="card inset" id="empty" hidden>
+      <h2>No favorites yet</h2>
+      <p class="muted">Browse the catalog and add products you like to this project's shared list.</p>
+      <a class="button primary" href="products.html"><span class="icon" aria-hidden="true">inventory_2</span>Open the product catalog</a>
+    </div>
+
+    <div id="list-body" hidden>
+      <div class="table-wrap">
+        <table class="favorites-table">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Cost</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="favorites-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="card favorites-totals">
+        <div class="row between">
+          <span>All favorites</span>
+          <strong class="mono" id="total-all"></strong>
+        </div>
+        <div class="row between">
+          <span>Approved by the client</span>
+          <strong class="mono" id="total-approved"></strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/supabase-js-2.119.1.umd.js"></script>
+  <script type="module" src="js/pages/favorites.js"></script>
+</body>
+</html>

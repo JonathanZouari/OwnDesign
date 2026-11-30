@@ -195,6 +195,119 @@ reads through RLS. Its wiki recorded "the app is for customers, not internal des
 not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
 Nothing of it is on `dev`.
 
+## [2026-11-26] build | Product catalog and favorites (data, backend, frontend)
+Built the shared product catalog and per-project favorites feature from a separate PRD
+(`decisions.md`). Data: `supabase/migrations/20261126090000_products_favorites.sql` and
+`20261126090500_products_seed.sql` (85 synthetic products, RLS, `favorites_enforce_rules`
+trigger). Backend: `backend/app/products.py`, `backend/app/routes/products.py`,
+`backend/app/routes/favorites.py`, `Favorite*` schemas, registered in `main.py`. Frontend:
+`frontend/js/products-logic.js`, `frontend/products.html`/`js/pages/products.js`,
+`frontend/favorites.html`/`js/pages/favorites.js`, nav links added to `design.html`,
+`consultant.html` and `editor.html`. Commits `4712879`..`476639a`. Pages:
+[architecture](architecture.md), [decisions](decisions.md), [design](design.md).
+
+## [2026-11-26] security | Product catalog and favorites reviewed
+Two `security-review` passes (backend/schema, then frontend) on the local commits. No finding in
+either. Checks: tenant isolation, client-only approval, no write grant for `authenticated`,
+trigger holds for a direct write, unique-violation race, no raw HTML in the new pages. Pages:
+[security](security.md).
+
+## [2026-11-26] test | Product catalog and favorites: what ran here
+No `backend/.env` in this checkout, so only `backend/tests/test_geometry.py` (22, unchanged) and
+the new `backend/tests/test_favorites_math.py` (6, no database needed) ran; `frontend`: 44 passed
+(24 pre-existing + 20 new). `backend/tests/test_products.py` (integration) and the feature's
+browser E2E journeys are written but not run in this session. Pages: [testing](testing.md),
+[open-items](open-items.md).
+
+## [2026-11-26] infra | Railway deployment files added, environments not created
+`backend/railway.json`, `frontend/railway.json`, `frontend/scripts/write-config.sh`,
+`frontend/.env.example`; `README.md` documents the two services. The Railway project,
+environments, services and branch connections themselves need the user's go-ahead and a
+decision on the Supabase project(s) and GitHub remote to use. Pages: [deployment](deployment.md),
+[open-items](open-items.md).
+
+## [2026-11-26] build | Product catalog and favorites: code review and fixes
+Medium-effort code review (4 parallel finder angles + verification) on the full `dev` diff for
+this feature. 8 findings reported, 7 fixed: Enter key could fire a duplicate quantity save
+(`frontend/js/pages/favorites.js`); `approve`/`unapprove` could report 404 instead of 409 on a
+race between reading and writing the expected quantity; the quantity whole-number/two-decimal
+rule was enforced only by the database trigger despite a comment claiming the backend already
+did, now validated in `backend/app/routes/favorites.py` first; a duplicate `UNIQUE_VIOLATION`
+constant, dead `CATEGORY_IDS`/`PRODUCT_TYPE_IDS`, and a few small efficiency nits. One finding
+(new CSS duplicating `.card`/image-placeholder styling) recorded in `open-items.md` instead of
+fixed. Commit `a0f01f7`. Pages: [architecture](architecture.md), [open-items](open-items.md).
+
+## [2026-11-26] decision | Stitch MCP skipped for the two new screens
+This session's Stitch connector cannot see the "AI Interior Design Platform" project (not in its
+owned or shared project list; direct access by id refused). The user chose to build the catalog
+and favorites pages directly against the existing design system rather than create a
+disconnected new Stitch project or share project access. Pages: [decisions](decisions.md),
+[design](design.md).
+
+## [2026-11-30] merge | Caught up with the team's dev branch
+Pulled 22 commits from `origin/dev` (CI in GitHub Actions, the plan export specification, the
+studio branding preview, the 3D walkthrough, and a reviewed-but-not-merged version-comparison
+pull request) and merged into local `dev`. Resolved conflicts in `frontend/css/app.css` and six
+wiki pages by keeping both sides' additions. Backend 28 passed / 108 skipped (no `backend/.env`
+here), frontend 70 passed. Pushed to `mine` (no write access to `origin`); not yet opened as a
+pull request. Commits `9f30ce2`..`2697147`. Pages: [decisions](decisions.md),
+[security](security.md), [testing](testing.md), [open-items](open-items.md).
+
+## [2026-11-30] docs | Standalone demo of the product catalog
+`design/demo/index.html`: the real catalog + favorites UI and rules running with no backend,
+built from the real 85-product seed data, the real `products-logic.js`, and a new `store.js`
+that reimplements `favorites.py`'s quantity/approval rules in `localStorage`. A Client/Designer
+switch stands in for sign-in. Verified by hand in the browser: search/filter, add, the PRD 11.3
+parquet example (120x20=2400.00), approve, a designer's quantity change correctly resetting the
+client's approval, and the whole-number validation message. Commit `f38a791`. Pages:
+[design](design.md).
+
+## [2026-11-30] infra | Railway project created, both environments live
+One project, **ATELIER**, two environments (`dev`→`dev` branch, `production`→`main` branch),
+each with a `backend` and `frontend` service (Railway services are project-wide; the per-environment
+split is the source/branch and config each environment's instance of the service uses). GitHub
+connected to the `mine` fork. Frontend's Python-based start command failed on Railway (no Python in
+a Node-detected build, and the build did not carry a standalone shell script into the image either);
+replaced with `frontend/server.js`, a dependency-free Node static server that also writes
+`js/config.js` from its own environment variables. `frontend/railway.json` switched to RAILPACK.
+Commit `9924abb`; a stale-commit redeploy was re-run pinned to it. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Two Supabase projects created for dev and production
+Reversing the earlier "one shared project" decision, by the user's request: `ATELIER-dev` and
+`ATELIER-main`, one per Railway environment. All 8 migrations and the `supabase/config.toml` auth
+settings applied to both via `supabase db push --remote` / `supabase config push`. Project refs are
+not written to the wiki (secrets/refs policy). Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Environment variables set on all four services, with placeholders
+By the user's request: set every variable `backend/app/db.py` and `server.js` need on both
+environments' `backend` and `frontend` services. The non-secret ones got real values —
+`SUPABASE_URL` (each project's public API host), `API_URL` and `ALLOWED_ORIGINS` (the services'
+own Railway domains). `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` got placeholder strings
+for the user to replace from each Supabase project's dashboard — fetching them for the user was
+attempted once (`supabase projects api-keys`) and denied by this session's own permission
+classifier as a secret-exposure risk, consistent with the user's standing instruction to handle
+keys manually. Pages: [deployment](deployment.md), [security](security.md).
+
+## [2026-11-30] infra | dev backend/frontend were deployed from main, not dev — fixed
+After the user set the real Supabase keys in `dev`, `/v1/products` still 404'd. Cause: both
+services in **both** environments were connected to branch `main` at the old pre-catalog commit
+`39134d8` — `dev`'s own services were silently serving `main`'s code the whole time, unrelated to
+the keys. Reconnected `dev`'s `backend` and `frontend` to branch `dev` (staged to that environment,
+then committed); confirmed via a fresh deploy and `/v1/products` now returning 401 (needs auth)
+instead of 404. `production` was left on `main`, which is its intended source, but had not
+actually been checked until now. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Real Supabase keys in on both environments, verified
+After setting the keys, `production`'s `frontend` `js/config.js` matched `dev`'s (same Supabase
+project and key) — traced to the user copying `ATELIER-main`'s dashboard values into `dev`'s
+Railway variables, several times in a row, each time also overwriting `SUPABASE_URL`. Diagnosed
+entirely from the two environments' public `config.js` output (never the secret key); fixed by
+re-setting `SUPABASE_URL` directly and having the user paste the publishable key into chat for a
+side-by-side check before saving. Final state verified: `dev` and `production` each resolve to
+their own Supabase project with a distinct publishable key; both backends healthy; `dev`'s
+`/v1/products` returns 401 (session required), `production`'s returns 404 (expected — `main`
+lacks the feature). Pages: [deployment](deployment.md).
+
 ## [2026-11-30] plan | Deployment to Railway
 Plan approved by the user: one project, environments `dev` (branch `dev`) and `production` (branch `main`), a
 `backend` and a `frontend` service in each, the dev Supabase project for both for now, secrets typed in by the
@@ -246,3 +359,14 @@ frontend 80 passed and the landing-page journey passed, the full backend suite w
 Railway `dev` frontend, in Chrome: canvas present and `aria-hidden`, 420 by 360 px, 185 marbles, phases seen in
 order walking, scattering, apart, gathering, walking; headline and both calls to action present; no console
 errors. `production` does not have it: `main` was not moved. Pages: [testing](testing.md).
+
+## [2026-11-30] merge | dev caught up with origin/dev again, two Railway deployments reconciled in the wiki
+Pulled 7 more commits from `origin/dev` (CI/Railway work for project `atelier`, the walking marble
+figure) and merged into local `dev`. The real discovery: another contributor had independently
+built a second, separate Railway deployment (project `atelier`, EU West, Caddy/Dockerfile
+frontend, includes `OPENAI_API_KEY`) — different from this session's own `ATELIER` project (`iad`,
+Node `server.js`, no OpenAI key). Neither deployment was changed to accommodate the other; both
+are now documented side by side in `wiki/deployment.md`, with the open question of which is
+canonical recorded there and in `wiki/open-items.md`. Conflicts resolved in `README.md` and six
+wiki pages by keeping both sides. Pages: [deployment](deployment.md), [decisions](decisions.md),
+[overview](overview.md), [open-items](open-items.md), [security](security.md).

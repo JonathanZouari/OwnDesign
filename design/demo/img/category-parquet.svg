@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Parquet icon">
+  <rect width="400" height="300" fill="#f1ebe0"/>
+  <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#e6dfd3" stroke-width="1"/>
+  <g fill="none" stroke="#b4a998" stroke-width="2" stroke-linejoin="round">
+    <rect x="110" y="95" width="180" height="120"/>
+    <path d="M110 125 L150 95 M110 155 L180 95 M110 185 L210 95 M110 215 L240 95 M140 215 L270 95 M170 215 L290 125 M200 215 L290 155 M230 215 L290 185 M260 215 L290 215"/>
+  </g>
+  <text x="200" y="250" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6f665c">Parquet</text>
+</svg>

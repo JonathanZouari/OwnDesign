@@ -32,6 +32,20 @@ designer work on the same floor plan. AI assistance comes in later phases.
 - The client and the studio's designers see the same brief, finishes and moodboard; the conversation is
   private to the user who held it.
 
+## Built: Product catalog and favorites
+
+Source: a separate catalog-feature PRD (outside this repository, see `decisions.md`), not the
+main `Interior_Design_AI_PRD_EN.md` phases.
+
+- A shared, synthetic product catalog (`products.html`): 85 demo products across 6 categories
+  and 17 types, free-text search, category/type/price filters, product detail and a same-type
+  comparison of 2-4 products. Clearly marked as demo data.
+- A shared, per-project favorites list (`favorites.html`): add/remove, change quantity, and the
+  client's approval; a quantity change on an approved favorite returns it to pending. Two totals:
+  all favorites, and approved only, both computed on the server.
+- Deployment files for Railway exist (`wiki/deployment.md`); the Railway project and environments
+  themselves are not created yet.
+
 ## Preview only
 
 - Studio branding (`branding.html`): logo and three colours applied to a sample client entry page in the
@@ -50,9 +64,10 @@ designer work on the same floor plan. AI assistance comes in later phases.
 
 ## Not built yet
 
-Renderings, budget, dossier,
-messaging and tasks, saved and applied studio branding, invitation emails, per-project team permissions, a production database (the app is deployed, see [deployment.md](deployment.md)),
-rate limiting, subscriptions and credits.
+Renderings, budget, dossier, messaging and tasks, saved and applied studio branding, invitation emails,
+per-project team permissions (the app is deployed — twice, in two separate Railway projects, see
+[deployment.md](deployment.md); one gives `production` its own Supabase project, the other still
+shares `dev`'s), rate limiting, subscriptions and credits.
 
 ## Next
 

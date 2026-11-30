@@ -1,6 +1,7 @@
 """Request schemas. Geometry is the canonical 2D plan: centimetres, origin top-left, y down."""
 
 import math
+from decimal import Decimal
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -195,3 +196,23 @@ class MoodboardBody(Strict):
         if len(keys) != len(set(keys)):
             raise ValueError("an item can appear once on the board")
         return self
+
+
+# ---- product favorites -------------------------------------------------------------------------
+
+ProductId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9-]{1,40}$")]
+# Generous upper bound (not the product's own price_unit rule, which only the database knows):
+# rejects zero, negative, non-numeric and absurd input before it reaches the trigger.
+Quantity = Annotated[Decimal, Field(gt=0, le=100_000, allow_inf_nan=False)]
+
+
+class FavoriteCreate(Strict):
+    product_id: ProductId
+
+
+class FavoriteQuantityUpdate(Strict):
+    quantity: Quantity
+
+
+class FavoriteApproval(Strict):
+    expected_quantity: Quantity  # the quantity the caller currently sees; PRD 10.3: approval applies to it

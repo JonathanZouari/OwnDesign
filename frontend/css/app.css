@@ -544,6 +544,53 @@ label.check { display: flex; align-items: center; gap: 8px; align-self: end; min
 }
 
 /* ==========================================================================
+   Product catalog (products.html) and favorites (favorites.html)
+   ========================================================================== */
+.product-filters-foot { margin-top: 0.5rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; list-style: none; margin: 0 0 4.5rem; padding: 0; } /* clears the fixed .compare-tray so it never covers the last row */
+.product-card { display: grid; gap: 0; background: var(--panel); border: 1px solid var(--hairline); border-radius: 8px; box-shadow: var(--shadow-1); overflow: hidden; }
+.product-card-open { display: block; padding: 0; border: 0; border-radius: 0; width: 100%; }
+.product-card-open img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-high); }
+.product-card-body { display: grid; gap: 6px; padding: 12px; align-content: start; }
+.product-card-title { display: block; padding: 0; border: 0; min-height: 0; text-align: left; white-space: normal; font: 500 15px/20px var(--font-head); color: var(--ink); text-decoration: none; }
+.product-card-title:hover { text-decoration: underline; }
+.product-card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.product-card-actions button { flex: 1 1 auto; }
+
+.detail-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--surface-high); margin-bottom: 8px; }
+.detail-facts { display: grid; gap: 6px; margin: 8px 0; padding: 8px 10px; border-radius: 4px; background: var(--surface-low); }
+.detail-facts > div { display: flex; justify-content: space-between; gap: 12px; }
+.detail-facts dt { font: 600 11px/16px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.detail-facts dd { margin: 0; text-align: right; }
+#detail-dialog, #compare-dialog { width: min(92vw, 40rem); }
+.compare-thumb { width: 100%; max-width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--surface-high); }
+#compare-table th, #compare-table td { white-space: normal; }
+
+.compare-tray {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); box-shadow: var(--shadow-3);
+}
+.compare-tray button { border-color: rgb(255 255 255 / 0.3); color: var(--on-inverse); }
+
+.favorites-table .favorite-product { display: flex; align-items: center; gap: 10px; }
+.favorites-table .favorite-product img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; background: var(--surface-high); flex: none; }
+.favorites-table .favorite-product strong { display: block; overflow-wrap: anywhere; }
+.qty-cell { display: grid; grid-template-columns: 5rem auto; gap: 6px; align-items: center; }
+.qty-cell input { width: 5rem; }
+.qty-cell .status { grid-column: 1 / -1; }
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.favorites-totals { display: grid; gap: 6px; max-width: 360px; margin-left: auto; }
+.favorites-totals strong { font-size: 16px; }
+
+@media (max-width: 767px) {
+  .product-filters .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .product-filters .row { flex-direction: column; align-items: stretch; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .favorites-table .favorite-product { flex-direction: column; align-items: flex-start; }
+  .favorites-totals { margin-left: 0; max-width: none; }
+}
+
+/* ==========================================================================
    Studio branding preview (branding.html)
    ========================================================================== */
 .page.branding { max-width: 1280px; }

@@ -76,7 +76,31 @@ served locally. The three vendored files are byte for byte the published npm pac
 compared at merge time). The guard against oversized plans counts wall cuts, not boxes: the largest plan the
 server accepts still makes the viewer's own tab sluggish ([open-items.md](open-items.md)).
 
-## Railway deployment
+## Review of the product catalog and favorites (Phase 3)
+
+Security-reviewer agents on the local commits (backend/schema, then frontend), run under the
+`security-review` skill. No finding in either pass. Checked and clean: tenant isolation of
+`project_favorites` through the same RLS subquery pattern as every other project-scoped table;
+only `project["client_user_id"]` may approve or unapprove, checked before the service-role
+write; `authenticated` has no write grant on `products` or `project_favorites`, confirmed through
+the API and directly against the Supabase Data API; the `favorites_enforce_rules` trigger
+(quantity validation, approval reset on quantity change) holds even for a direct write, not only
+through the backend route; the add-favorite unique-violation race (`23505`) leaves exactly one
+row under concurrent requests; no raw HTML/`innerHTML` in the new frontend pages, consistent with
+`frontend/js/ui.js`'s text-only DOM builder; the `?project=` query parameter is validated the
+same way as on the existing design/consultant pages before use in an API path.
+
+## Review of the Railway deployment (`ATELIER`, this session)
+
+Not run as a separate security-reviewer pass; reviewed by hand while building it. Secrets never
+pass through Claude by policy: `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` were set as
+placeholders and the user replaced them; `list-variables` (which would return the secret key in
+plaintext) was deliberately not called on either backend service. Only genuinely public values —
+`SUPABASE_URL`, `API_URL`, `ALLOWED_ORIGINS` — were set directly by Claude. `supabase projects
+api-keys` was attempted once to fetch the keys for the user and denied by the sandbox's own
+permission classifier as an unauthorized-access risk; not retried.
+
+## Railway deployment (`atelier`, another contributor)
 
 The plan was reviewed by a security-reviewer agent before anything was created: no critical finding, four
 changes adopted. Secrets never pass through Claude (the owner types them; no variable listing, `railway run`

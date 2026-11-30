@@ -65,11 +65,16 @@ site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and
 
 ## Deployment
 
-Railway, project `atelier`: environment `dev` deploys branch `dev`, `production` deploys `main`, each with a
-`backend` and a `frontend` service. Details and rules: [`wiki/deployment.md`](wiki/deployment.md).
+Two separate Railway deployments exist, built independently by different people — this
+session's `ATELIER` project (region `iad`, Node `server.js` frontend, `backend/railway.json` /
+`frontend/railway.json`) and another contributor's `atelier` project (region EU West, Caddy +
+Dockerfile frontend, config set directly on the Railway service instances). Both follow the same
+layout: environment `dev` deploys branch `dev`, `production` deploys `main`, each with a
+`backend` and a `frontend` service. Full details, rules and the open question of which one is
+canonical: [`wiki/deployment.md`](wiki/deployment.md).
 
 ## Not in Phase 1
 
 Design brief, moodboards, AI consultant, renderings, budget, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
-Rate limiting, subscriptions and credits.
+rate limiting, subscriptions and credits.
