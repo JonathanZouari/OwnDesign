@@ -148,3 +148,102 @@ test("brickRanks orders bricks bottom-up in 0..1", () => {
   assert.ok(ranks[lowest] < ranks[highest]);
   assert.deepEqual(B.brickRanks([]), []);
 });
+
+// ---- Walking ----
+
+const W = B.WALK;
+const legTime = (width) => (width - 2 * W.margin) / W.speed;
+
+test("legs and arms belong to a limb, everything else to the body", () => {
+  for (const brick of B.figureBricks()) {
+    const centre = brick.x + brick.w / 2;
+    if (brick.detail === "foot" || brick.detail === "leg") assert.equal(brick.limb, centre < 3 ? "left-leg" : "right-leg", brick.id);
+    else if (brick.detail === "arm" || brick.detail === "hand") assert.equal(brick.limb, centre < 3 ? "left-arm" : "right-arm", brick.id);
+    else assert.equal(brick.limb, null, brick.id);
+  }
+  assert.ok(B.LIMB_PIVOT.leg.y > 0 && B.LIMB_PIVOT.arm.y > B.LIMB_PIVOT.leg.y);
+});
+
+test("walkAt keeps the figure inside its track", () => {
+  for (const width of [2 * W.margin + 1, 20, 28.7, 35, 80]) {
+    const limit = width / 2 - W.margin + 1e-9;
+    for (let t = -40; t < 80; t += 0.037) {
+      const walk = B.walkAt(t, width);
+      assert.ok(walk.x >= -limit && walk.x <= limit, `x ${walk.x} at t=${t}, width ${width}`);
+    }
+  }
+});
+
+test("walkAt starts in the middle heading right, and turns round at each edge", () => {
+  const width = 30;
+  const half = width / 2 - W.margin;
+  const start = B.walkAt(0, width);
+  assert.ok(Math.abs(start.x) < 1e-9);
+  assert.ok(start.facing > 0, "facing +x");
+  const atEdge = legTime(width) / 2;
+  assert.ok(Math.abs(B.walkAt(atEdge, width).x - half) < 1e-6, "reaches the right edge");
+  assert.ok(B.walkAt(atEdge - 0.5, width).facing > 0);
+  const back = atEdge + W.turn + 0.5;
+  assert.ok(B.walkAt(back, width).facing < 0, "faces -x after the turn");
+  assert.ok(B.walkAt(back, width).x < half, "and walks back");
+  assert.ok(Math.abs(B.walkAt(atEdge + W.turn / 2, width).facing) < 0.2, "turns through facing the viewer");
+  const leftEdge = atEdge + W.turn + legTime(width);
+  assert.ok(Math.abs(B.walkAt(leftEdge, width).x + half) < 1e-6, "reaches the left edge");
+  assert.ok(B.walkAt(leftEdge + W.turn + 0.5, width).facing > 0, "and turns right again");
+});
+
+test("walkAt is continuous: no jumps between close times", () => {
+  const width = 30;
+  let previous = B.walkAt(-5, width);
+  for (let t = -5 + 0.01; t < 40; t += 0.01) {
+    const walk = B.walkAt(t, width);
+    assert.ok(Math.abs(walk.x - previous.x) <= W.speed * 0.01 + 1e-6, `x jumps at ${t}`);
+    assert.ok(Math.abs(walk.facing - previous.facing) < 0.1, `facing jumps at ${t}`);
+    assert.ok(Math.abs(walk.legSwing - previous.legSwing) < 0.05, `legs jump at ${t}`);
+    assert.ok(Math.abs(walk.armSwing - previous.armSwing) < 0.05, `arms jump at ${t}`);
+    assert.ok(Math.abs(walk.bob - previous.bob) < 0.02, `bob jumps at ${t}`);
+    previous = walk;
+  }
+});
+
+test("legs swing alternately with arms opposite, within limits, and the body dips as the legs spread", () => {
+  let seenForward = false;
+  let seenBack = false;
+  for (let t = 0; t < 5; t += 0.013) {
+    const walk = B.walkAt(t, 30);
+    assert.ok(Math.abs(walk.legSwing) <= W.leg + 1e-9);
+    assert.ok(Math.abs(walk.armSwing) <= W.arm + 1e-9);
+    assert.ok(walk.legSwing * walk.armSwing <= 1e-12, "arms swing against the legs");
+    assert.ok(walk.bob <= 0 && walk.bob >= -0.4, `bob ${walk.bob}`);
+    if (walk.legSwing > W.leg * 0.9) seenForward = true;
+    if (walk.legSwing < -W.leg * 0.9) seenBack = true;
+  }
+  assert.ok(seenForward && seenBack, "a full swing both ways");
+});
+
+test("walkAt returns finite, bounded values for any time and width", () => {
+  const times = [0, -1, -1e6, 1e12, -1e12, 1e300, NaN, Infinity, -Infinity, undefined, null, "2"];
+  const widths = [0, 1e-9, 1, 2 * W.margin, 2 * W.margin + 0.1, 30, 1e6, 1e300, -5, NaN, Infinity, undefined, "x"];
+  for (const t of times) {
+    for (const width of widths) {
+      const walk = B.walkAt(t, width);
+      for (const key of ["x", "facing", "legSwing", "armSwing", "bob"]) assert.ok(Number.isFinite(walk[key]), `${key} at t=${t} width=${width}`);
+      assert.ok(Math.abs(walk.facing) <= Math.PI / 2 + 1e-9);
+      assert.ok(Math.abs(walk.legSwing) <= W.leg + 1e-9 && walk.bob <= 0 && walk.bob >= -0.4);
+      const w = Number(width);
+      const limit = Number.isFinite(w) && w > 2 * W.margin ? w / 2 - W.margin : 0;
+      assert.ok(Math.abs(walk.x) <= limit * (1 + 1e-12) + 1e-9, `x ${walk.x} at t=${t} width=${width}`);
+    }
+  }
+});
+
+test("a box too narrow for a track walks on the spot", () => {
+  for (const width of [0, 1, 2 * W.margin]) {
+    assert.equal(B.walkAt(3.3, width).x, 0);
+    assert.notEqual(B.walkAt(0.2, width).legSwing, B.walkAt(0.5, width).legSwing);
+  }
+});
+
+test("the assembled spell is long enough to read as walking", () => {
+  assert.ok(B.PHASES.burst + (B.LOOP - B.PHASES.rest) >= 3, "at least three seconds assembled per loop");
+});
