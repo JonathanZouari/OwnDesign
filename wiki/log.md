@@ -234,3 +234,8 @@ Railway deployment files. One conflict (`wiki/decisions.md`), resolved by keepin
 "the user" means the upstream repository owner; the Railway project and CI secrets they describe are upstream's.
 Frontend 57 passed. Backend 22 passed, 78 skipped (no `backend/.env` on this machine), so the API, tenant
 isolation and browser journeys were not run here. Pages: [decisions](decisions.md).
+
+## [2026-11-30] security | Review of the upstream merge before pushing to the fork
+`security-review` on `origin/main..dd9ce76` with one read-only subagent: no HIGH or MEDIUM finding. Vendored
+three.js blobs match `three@0.180.0` on jsDelivr and unpkg by SHA-256. Not checked: this fork's GitHub settings,
+live Railway configuration, the pinned action SHAs and the Caddy image digest. Pages: [log](log.md).
