@@ -642,6 +642,8 @@ label.check { display: flex; align-items: center; gap: 8px; align-self: end; min
 #confirm p { margin: 8px 0 0; }
 #confirm .dialog-actions { flex-wrap: wrap; }
 .print-only { display: none; }
+#print-sheet { display: none; }
+#export-dialog fieldset:disabled { opacity: 0.45; }
 .import-report > div { margin: 0.75rem 0; padding: 0.75rem 1rem; border-radius: 8px; background: var(--surface-low); border: 1px solid var(--hairline-strong); overflow-wrap: anywhere; }
 .import-report > div.error { border-color: var(--error); color: var(--error); }
 .import-report p { margin: 0; }
@@ -668,4 +670,13 @@ label.check { display: flex; align-items: center; gap: 8px; align-self: end; min
   .budget-table .num { white-space: normal; overflow-wrap: anywhere; }
   .budget-table tr { break-inside: avoid; }
   .budget #list-card { break-inside: auto; } /* a long list starts on the first page and flows over */
+}
+
+/* Exporting the plan as a PDF: only the exported page is printed. */
+@media print {
+  body.printing-plan { display: block; height: auto; min-height: 0; overflow: visible; margin: 0; }
+  body.printing-plan > :not(#print-sheet) { display: none !important; }
+  body.printing-plan #print-sheet { display: block; direction: ltr; }
+  /* A hair shorter than the page, so rounding never adds an empty second page. */
+  #print-sheet svg { display: block; width: 100vw; height: 99.5vh; }
 }

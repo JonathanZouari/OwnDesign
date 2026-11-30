@@ -308,6 +308,19 @@ export const EDITOR = {
   title: (name) => `${name} · קנבס דו־ממדי`,
 };
 
+export const EXPORT = {
+  empty: "אין עדיין מה לייצא. הוסיפו קירות או רהיטים לתוכנית.",
+  failed: "הייצוא נכשל. נסו שוב.",
+  done: "הקובץ מוכן להורדה",
+  download: "הורדה",
+  print: "פתיחת חלון ההדפסה",
+  draft: "טיוטה שלא נשמרה",
+  version: (n) => `גרסה ${n}`,
+  edited: (n) => `טיוטה עם שינויים שלא נשמרו (אחרי גרסה ${n})`,
+  notice: "תוכנית עקרונית בלבד. לא לביצוע.",
+  scaleNote: "מותאם לדף. קנה המידה אינו מובטח.",
+};
+
 export const RENDER = {
   exteriorWall: "קיר חיצוני",
   partition: "מחיצה",
