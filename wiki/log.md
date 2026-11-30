@@ -264,3 +264,8 @@ minimum password length 8 and email confirmation off (development values, on a p
 The database password was generated and not stored; reset it in the dashboard if needed. Test suites not run.
 Security review of the `supabase/config.toml` change is pending; the commit is not pushed yet.
 Pages: [deployment](deployment.md), [decisions](decisions.md).
+
+## [2026-11-30] test | `owndesign` connected to Supabase
+Both environments: frontend and `/health` 200, `config.js` filled, unknown studio slug returns 404 (database read
+works), CORS allows the own frontend. Found and fixed by the owner: leading space in `dev` `SUPABASE_URL`.
+Not checked: registration, sign-in, OpenAI. Pages: [deployment](deployment.md).

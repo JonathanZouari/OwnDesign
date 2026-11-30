@@ -11,9 +11,9 @@ All four instances deployed successfully from GitHub, each with a branch trigger
 outside: frontend 200 with the security headers, build files 404, backend `/health` 200, CORS limited to the
 same environment's frontend. The frontend builds from the Dockerfile although the builder field reads `RAILPACK`.
 
-Not usable yet: `/js/config.js` serves empty Supabase values. The owner fills the four backend variables in each
-environment, then redeploys both services. `/health` passes even with empty settings. Sign-in, data and OpenAI
-calls are unchecked.
+The owner entered the backend variables. In both environments `config.js` now carries the Supabase values and a
+public database read through the backend works. A leading space in `SUPABASE_URL` had caused a 500 on `dev` while
+`/health` stayed green. Registration, sign-in and OpenAI calls are unchecked.
 
 This fork's two environments share its own Supabase project, `owndesign-dev` (2026-11-30).
 
