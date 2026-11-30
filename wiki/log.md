@@ -279,3 +279,7 @@ and the commits are pushed. Pages: [open-items](open-items.md).
 Requested by the owner: an inline SVG house with a float and blink animation (off under reduced motion) in
 `frontend/index.html` and `css/app.css`. A room photo preview page was added and removed on the same branch.
 Merged from `feat/photo-preview` into `dev`. Pages: [design](design.md).
+
+## [2026-11-30] security | Review of the mascot change
+`security-review` with one read-only subagent on `b0202d8..133b693`: no HIGH or MEDIUM finding. Frontend 57 passed;
+backend 22 passed, 79 skipped (no `backend/.env`), including the new browser test. Pages: [log](log.md).
