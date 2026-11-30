@@ -165,6 +165,11 @@ def test_guest_builds_plan_registers_and_saves(servers, page, api, make_user):
     assert latest["walls"] == first["walls"]
 
 
+def test_home_page_shows_the_mascot(servers, page):
+    page.goto(f"{SITE}/index.html")
+    page.get_by_role("img", name="Atelier mascot, a smiling little house").wait_for()
+
+
 def test_designer_opens_studio_invites_and_revises_client_plan(servers, page, api, make_user):
     from tests.test_geometry import VALID
 
