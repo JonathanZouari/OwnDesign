@@ -269,3 +269,8 @@ Pages: [deployment](deployment.md), [decisions](decisions.md).
 Both environments: frontend and `/health` 200, `config.js` filled, unknown studio slug returns 404 (database read
 works), CORS allows the own frontend. Found and fixed by the owner: leading space in `dev` `SUPABASE_URL`.
 Not checked: registration, sign-in, OpenAI. Pages: [deployment](deployment.md).
+
+## [2026-11-30] security | Review of the Supabase auth settings change
+`security-review` on `origin/main..f02e9d9` with one read-only subagent: no HIGH or MEDIUM finding. Noted in
+[open-items](open-items.md): unverified email shown as client identity. The earlier entry's pending review is done
+and the commits are pushed. Pages: [open-items](open-items.md).

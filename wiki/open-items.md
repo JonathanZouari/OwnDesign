@@ -94,3 +94,9 @@ See [deployment](deployment.md).
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
+
+## Fork deployment (`owndesign`)
+
+- With email confirmation off on a public site, anyone can register with another person's address, and
+  `projects.client_email` shows it to the designer as the client's identity. Before real users: confirmation on,
+  custom SMTP, and a separate production Supabase project.
