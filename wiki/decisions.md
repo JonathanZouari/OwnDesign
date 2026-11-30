@@ -20,6 +20,8 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **The CI check reports only.** No branch protection for now.
 
 
+- **`main` fast-forwarded to `dev`** (2026-11-30, the owner of this fork), so `production` can build the deployment files.
+
 ## By Claude (open to change)
 
 - **FastAPI**, managed with `uv`; **no-build frontend** with plain ES modules. Smallest stack that meets the PRD's "Python backend, HTML/CSS frontend".

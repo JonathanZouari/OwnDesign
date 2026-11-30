@@ -1,8 +1,18 @@
 # Deployment
 
-The app runs on Railway: one project, `atelier`, with two environments. Sources: `frontend/Caddyfile`,
+This repository's Railway project is `owndesign`, with two environments; setup is not finished (see Status).
+The settings below were first used in the upstream owner's project `atelier`. Sources: `frontend/Caddyfile`,
 `frontend/Dockerfile`, `frontend/.dockerignore`, `backend/.python-version`, commits `39f968f`, `c67280b`.
 Ids, keys and Supabase references are not recorded here; they are in the Railway dashboard.
+
+## Status of `owndesign` (2026-11-30)
+
+Done: both environments, both services, settings, EU West region, Railway domains, variables, pull-request
+environments off. The four owner-typed backend variables are empty until the owner fills them.
+Waiting: Railway's GitHub app needs access to the repository. Until then no branch triggers exist, three
+instances have no source, and nothing is deployed (one `production` backend build failed for lack of
+Supabase variables). The frontend builder reads `RAILPACK` because setting `DOCKERFILE` had no effect:
+confirm in the first build log that the Dockerfile is used.
 
 ## Layout
 

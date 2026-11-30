@@ -239,3 +239,14 @@ isolation and browser journeys were not run here. Pages: [decisions](decisions.m
 `security-review` on `origin/main..dd9ce76` with one read-only subagent: no HIGH or MEDIUM finding. Vendored
 three.js blobs match `three@0.180.0` on jsDelivr and unpkg by SHA-256. Not checked: this fork's GitHub settings,
 live Railway configuration, the pinned action SHAs and the Caddy image digest. Pages: [log](log.md).
+
+## [2026-11-30] plan | Own Railway project for this fork
+Approved by the owner: project `owndesign`, environments `dev` (branch `dev`) and `production` (branch `main`),
+`backend` and `frontend` in each, keys typed by the owner; `main` fast-forwarded to `dev` (`4aa3760`).
+Pages: [decisions](decisions.md), [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway project `owndesign` partly provisioned
+A general-purpose agent with the `use-railway` skill created the project and applied settings, domains and
+variables; pull-request environments are off. Blocked: Railway has no GitHub access to the repository, so no
+branch triggers and no successful deployment; the curl checks were not run. No code changed, so no tests were run.
+Pages: [deployment](deployment.md).
