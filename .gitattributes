@@ -2,3 +2,5 @@
 *.sh text eol=lf
 Dockerfile text eol=lf
 Caddyfile text eol=lf
+# Vendored three.js is kept byte-identical to the npm tarball, so its checksums hold on every checkout.
+frontend/vendor/three*.js -text
