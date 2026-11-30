@@ -1,11 +1,12 @@
-// Decorative brick figure in the home page hero. It bursts apart and builds itself again in a loop
-// (timeline in bricks-logic.js). three.js is loaded only here, from the vendored copy.
+// Decorative brick figure in the home page hero. It walks back and forth across its box and, without
+// stopping, bursts apart and builds itself again on the move (walk and timeline in bricks-logic.js).
+// three.js is loaded only here, from the vendored copy.
 //
 // The box `.hero-bricks` is removed when WebGL 2 is missing or anything fails, so the hero falls back to
 // text only. The animation pauses while the tab is hidden or the box is off screen, and stays assembled
 // and still under prefers-reduced-motion. The state is mirrored in data-state for the browser tests:
-// running, paused or static.
-import { apartnessAt, brickCentre, brickRanks, figureBricks, PLATE, scatterOffsets } from "./bricks-logic.js";
+// running, paused or static. Losing the WebGL context releases everything and removes the box.
+import { apartnessAt, brickCentre, brickRanks, figureBricks, LIMB_PIVOT, PLATE, scatterOffsets, WALK, walkAt } from "./bricks-logic.js";
 
 const THREE_URL = "../vendor/three-0.180.0.module.min.js";
 const SEED = 20261130;
@@ -13,7 +14,6 @@ const STUD_RADIUS = 0.3;
 const STUD_HEIGHT = 0.18;
 const GAP = 0.025; // between neighbouring bricks, so their edges read
 const BEVEL = 0.045;
-const TURN_PERIOD = 16; // seconds for one idle sway
 const REST_TURN = -0.42; // radians; the angle of the still figure
 
 const box = document.querySelector(".hero-bricks");
@@ -41,19 +41,18 @@ async function start(container) {
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 200);
   container.append(canvas);
 
-  canvas.addEventListener("webglcontextlost", () => {
-    stop();
-    container.remove();
-  });
-
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let elapsed = 0;
   let last = null;
   let raf = 0;
   let onScreen = true;
+  let track = 0; // world width the figure may walk across, set by frameCamera
 
+  const setState = (state) => {
+    if (container.dataset.state !== state) container.dataset.state = state;
+  };
   const draw = () => {
-    figure.pose(motion.matches ? 0 : elapsed, motion.matches);
+    figure.pose(motion.matches ? 0 : elapsed, motion.matches, track);
     renderer.render(figure.scene, camera);
   };
   const frame = (now) => {
@@ -61,17 +60,17 @@ async function start(container) {
     elapsed += last === null ? 0 : Math.min(Math.max((now - last) / 1000, 0), 0.1);
     last = now;
     draw();
-    container.dataset.state = "running";
+    setState("running");
   };
-  function stop() {
+  const stop = () => {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-  }
+  };
   const update = () => {
     if (motion.matches) {
       stop();
       draw();
-      container.dataset.state = "static";
+      setState("static");
     } else if (onScreen && !document.hidden) {
       if (!raf) {
         last = null;
@@ -79,7 +78,7 @@ async function start(container) {
       }
     } else {
       stop();
-      container.dataset.state = "paused";
+      setState("paused");
     }
   };
 
@@ -87,30 +86,47 @@ async function start(container) {
     const width = Math.max(container.clientWidth, 1);
     const height = Math.max(container.clientHeight, 1);
     renderer.setSize(width, height, false);
-    frameCamera(camera, figure, width / height);
+    track = frameCamera(camera, figure, width / height);
     if (!raf) draw(); // a paused or still figure must not show a stretched frame
   };
-  new ResizeObserver(resize).observe(container);
-  new IntersectionObserver((entries) => {
+  const resizing = new ResizeObserver(resize);
+  const watching = new IntersectionObserver((entries) => {
     onScreen = entries.some((entry) => entry.isIntersecting);
     update();
-  }).observe(container);
+  });
+
+  const teardown = () => {
+    stop();
+    resizing.disconnect();
+    watching.disconnect();
+    document.removeEventListener("visibilitychange", update);
+    motion.removeEventListener("change", update);
+    figure.dispose();
+    renderer.dispose();
+    container.remove();
+  };
+  canvas.addEventListener("webglcontextlost", teardown, { once: true });
+
+  resizing.observe(container);
+  watching.observe(container);
   document.addEventListener("visibilitychange", update);
   motion.addEventListener("change", update);
   resize();
   update();
 }
 
-// Fits the figure, with room for the scatter, whatever the box's aspect ratio.
+// Fits the figure's height, with room for the burst, and returns the world width visible at the figure's
+// depth: the track it walks across. A tall narrow box is widened to hold at least the figure and its burst.
 function frameCamera(camera, figure, aspect) {
-  const halfHeight = Math.max(figure.height * 0.7, (figure.width * 1.05) / aspect);
+  const halfHeight = Math.max(figure.height * 0.78, (WALK.margin * 1.05) / aspect);
   const distance = halfHeight / Math.tan(((camera.fov / 2) * Math.PI) / 180);
   const elevation = 0.24;
-  const target = figure.height * 0.5;
+  const target = figure.height * 0.56;
   camera.aspect = aspect;
   camera.position.set(0, target + Math.sin(elevation) * distance, Math.cos(elevation) * distance);
   camera.lookAt(0, target, 0);
   camera.updateProjectionMatrix();
+  return 2 * halfHeight * aspect;
 }
 
 function roundedRect(THREE, width, depth, radius) {
@@ -199,9 +215,9 @@ function buildFigure(THREE) {
   const key = new THREE.DirectionalLight(0xfff3e4, 2.6);
   key.position.set(9, 20, 14);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = key.shadow.camera.bottom = -14;
-  key.shadow.camera.right = key.shadow.camera.top = 14;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = key.shadow.camera.bottom = -26; // covers the whole walk
+  key.shadow.camera.right = key.shadow.camera.top = 26;
   key.shadow.camera.near = 1;
   key.shadow.camera.far = 70;
   key.shadow.bias = -0.0004;
@@ -268,17 +284,36 @@ function buildFigure(THREE) {
   const turn = new THREE.Quaternion();
   const unit = new THREE.Vector3(1, 1, 1);
   const studMatrix = new THREE.Matrix4();
+  const limbMatrix = new THREE.Matrix4();
+  const pivots = {
+    leg: new THREE.Vector3(0, LIMB_PIVOT.leg.y, LIMB_PIVOT.leg.z - middleZ),
+    arm: new THREE.Vector3(0, LIMB_PIVOT.arm.y, LIMB_PIVOT.arm.z - middleZ),
+  };
+  const swung = new THREE.Vector3();
+  const limbs = bricks.map((brick) => (brick.limb ? { side: brick.limb.startsWith("left") ? 1 : -1, kind: brick.limb.split("-")[1] } : null));
 
-  function pose(time, still) {
+  // Each brick: its place in the burst (home plus offset, spun), then its limb's swing about the hip or
+  // shoulder, faded out while it is apart. The whole figure walks, turns and bobs as one group.
+  function pose(time, still, track) {
+    const walk = still ? { x: 0, facing: REST_TURN, legSwing: 0, armSwing: 0, bob: 0 } : walkAt(time, track);
     let spread = 0;
     bricks.forEach((brick, index) => {
       const apart = still ? 0 : apartnessAt(time, ranks[index], scatter[index].jitter);
       spread += apart;
       const s = scatter[index];
-      const bob = Math.sin(time * 2.1 + s.jitter * 6.28) * 0.18 * apart;
-      position.set(homes[index].x + s.dx * apart, homes[index].y + s.dy * apart + bob, homes[index].z + s.dz * apart);
+      const drift = Math.sin(time * 2.1 + s.jitter * 6.28) * 0.15 * apart;
+      position.set(homes[index].x + s.dx * apart, homes[index].y + s.dy * apart + drift, homes[index].z + s.dz * apart);
       turn.setFromAxisAngle(axes[index], s.angle * apart);
       matrices[index].compose(position, turn, unit);
+      const limb = limbs[index];
+      if (limb && apart < 1) {
+        const angle = limb.side * (limb.kind === "leg" ? walk.legSwing : walk.armSwing) * (1 - apart);
+        const pivot = pivots[limb.kind];
+        limbMatrix.makeRotationX(angle);
+        swung.copy(pivot).applyMatrix4(limbMatrix);
+        limbMatrix.setPosition(pivot.x - swung.x, pivot.y - swung.y, pivot.z - swung.z);
+        matrices[index].premultiply(limbMatrix);
+      }
       const { mesh, slot } = slots[index];
       mesh.setMatrixAt(slot, matrices[index]);
     });
@@ -286,11 +321,27 @@ function buildFigure(THREE) {
     for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
     studs.instanceMatrix.needsUpdate = true;
 
-    turntable.rotation.y = still ? REST_TURN : REST_TURN + 0.5 * Math.sin((time / TURN_PERIOD) * Math.PI * 2);
+    turntable.position.set(walk.x, walk.bob, 0);
+    turntable.rotation.y = walk.facing;
+    shadow.position.y = 0.005 - walk.bob; // the shadow stays on the floor while the body dips
     const scattered = spread / bricks.length;
     shadow.scale.set(width * (1.25 + scattered * 0.5), 5.2 * (1 + scattered * 0.5), 1); // plane space: y is depth
     shadow.material.opacity = 1 - scattered * 0.55;
   }
 
-  return { scene, pose, height, width };
+  // Releases every GPU resource the figure holds.
+  function dispose() {
+    const seen = new Set();
+    scene.traverse((object) => {
+      for (const item of [object.geometry, object.material, object.material?.map]) {
+        if (item && !seen.has(item)) {
+          seen.add(item);
+          item.dispose();
+        }
+      }
+      if (object.isInstancedMesh) object.dispose();
+    });
+  }
+
+  return { scene, pose, dispose, height, width };
 }

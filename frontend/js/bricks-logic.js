@@ -203,7 +203,7 @@ export function apartnessAt(t, rank, jitter = 0) {
  * while walking right (a three-quarter view: mostly side-on, a little towards the viewer), and the largest
  * leg and arm swing in radians.
  */
-export const WALK = Object.freeze({ speed: 2.6, step: 1.1, turn: 0.45, margin: 6.5, side: Math.PI / 2 - 0.4, leg: 0.36, arm: 0.42 });
+export const WALK = Object.freeze({ speed: 4, step: 1, turn: 0.45, margin: 6.5, side: Math.PI / 2 - 0.4, leg: 0.36, arm: 0.42 });
 
 const finite = (value) => {
   const number = typeof value === "number" ? value : Number(value);
