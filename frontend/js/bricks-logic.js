@@ -47,12 +47,11 @@ const LAYOUT = [
   ["neck", "cream", 2, 24, 0, 2, 2],
   ["head", "cream", 1, 27, 0, 2, 2],
   ["head", "cream", 3, 27, 0, 2, 2],
-  ["head", "cream", 1, 30, 0, 1, 2],
-  ["head", "cream", 2, 30, 0, 1, 1],
-  ["eye", "charcoal", 2, 30, 1, 1, 1],
-  ["head", "cream", 3, 30, 0, 1, 1],
-  ["eye", "charcoal", 3, 30, 1, 1, 1],
-  ["head", "cream", 4, 30, 0, 1, 2],
+  ["head", "cream", 1, 30, 0, 1, 1],
+  ["eye", "charcoal", 1, 30, 1, 1, 1],
+  ["head", "cream", 2, 30, 0, 2, 2],
+  ["head", "cream", 4, 30, 0, 1, 1],
+  ["eye", "charcoal", 4, 30, 1, 1, 1],
   ["head", "cream", 1, 33, 0, 4, 2],
   ["hat", "green", 0, 36, -1, 6, 4, 1],
   ["hat", "green", 1, 37, 0, 4, 2],
@@ -108,10 +107,11 @@ export function scatterOffsets(bricks, seed) {
   const middle = centres.reduce((sum, c) => ({ x: sum.x + c.x, y: sum.y + c.y, z: sum.z + c.z }), { x: 0, y: 0, z: 0 });
   for (const key of ["x", "y", "z"]) middle[key] /= centres.length;
   return centres.map((c) => {
-    const [ox, oy, oz] = normalise(c.x - middle.x, (c.y - middle.y) * 0.6, c.z - middle.z + 0.4);
+    // Mostly sideways and towards the viewer, so the burst stays inside the frame.
+    const [ox, oy, oz] = normalise(c.x - middle.x, (c.y - middle.y) * 0.3, c.z - middle.z + 0.6);
     const [rx, ry, rz] = normalise(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
-    const [dx, dy, dz] = normalise(ox + rx * 0.55, oy + ry * 0.55 + 0.25, oz + rz * 0.55);
-    const distance = 2.4 + random() * 2.6;
+    const [dx, dy, dz] = normalise(ox + rx * 0.55, oy + ry * 0.45 + 0.1, oz + rz * 0.55);
+    const distance = 2.4 + random() * 2.2;
     const [ax, ay, az] = normalise(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
     return {
       dx: dx * distance,
