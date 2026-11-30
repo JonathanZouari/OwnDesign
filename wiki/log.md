@@ -309,3 +309,7 @@ Branch `feat/marble-figure`, plan approved by the user. Written by the main sess
 not available). Tests first: frontend 246 passed, 1 skipped; `tests/test_e2e_landing.py` 10 passed; the rest of the
 backend suite was not rerun on this branch. Screenshots checked at 1280 and 375 px. Pages: [overview](overview.md),
 [design](design.md), [testing](testing.md).
+
+## [2026-11-30] security | Marble figure
+`security-review` on the branch, done by the main session without subagents: no high or medium finding (no user
+input, network, storage or HTML injection).
