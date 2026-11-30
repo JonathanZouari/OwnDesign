@@ -51,6 +51,16 @@ line is rewritten on every colour-picker move; a chosen logo has no pixel-size l
 Studio branding, project dossier and export, 3D renderings: designs are in
 `design/stitch/` ([design.md](design.md)). Each is built as a real feature in its own phase.
 
+## Landing page figure
+
+`frontend/js/marble-walker.js`, `frontend/js/pages/home.js`.
+
+- The near arm is hard to tell from the torso (two close terracottas); marbles do not collide, so they overlap
+  on the floor; on a phone the figure is small (marbles of about 3 px).
+- A change of device pixel ratio (browser zoom, another monitor) leaves the canvas blurry until a resize.
+- The browser journey checks 1280 x 720 and 375 x 812 only; a 375 x 667 phone and the 760 to 1050 px range
+  were not looked at. The highlight on a marble uses white and black overlays, not tokens.
+
 ## Before production
 
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.

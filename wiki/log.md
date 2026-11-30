@@ -223,3 +223,26 @@ the production frontend refused). On `production` after the merge: frontend 200 
 pointing at the production backend, backend `/health` 200. Not done yet: sign-in and data in a browser on the
 deployed site, and a protected route without a token; both wait for the user's Supabase and OpenAI values.
 Pages: [deployment](deployment.md), [testing](testing.md).
+
+## [2026-11-30] build | Walking marble figure on the landing page
+At the user's request, on branch `feat/marble-walker`, then fast-forwarded into `dev` and pushed: a decorative
+canvas in the hero of `index.html`, a figure walking in place drawn from marbles (185 on a desktop, 77 on a
+phone) that every 9.75 s falls apart, rests and gathers again. Pure logic in `frontend/js/marble-walker.js`,
+canvas and loop in `frontend/js/pages/home.js`; colours come from the design tokens; a static figure under
+reduced motion; paused when hidden or off screen. Built by a general-purpose agent with the frontend-design
+skill (no `ux-ui-designer` agent was available). Commit `03aa322`. Pages: [overview](overview.md),
+[open-items](open-items.md).
+
+## [2026-11-30] security | Review of the marble figure
+Pushed at the user's request before the formal reviews, after a check for HTML, code-execution and network
+sinks (none). Then a security-reviewer agent: no finding (no untrusted input, no requests, CSP unchanged), and
+a code-reviewer agent: no critical or high; four notes fixed (longer waits in the browser journey, a narrower
+figure column between 760 and 1050 px, no jump when a gathering resumes, the newest intersection entry).
+Left open: device-pixel-ratio changes, more viewport sizes in the journey. Pages: [open-items](open-items.md).
+
+## [2026-11-30] test | Marble figure verified, locally and on the dev deployment
+Frontend 80 passed (23 new), backend 101 passed (one new browser journey) at `03aa322`; after the review fixes
+frontend 80 passed and the landing-page journey passed, the full backend suite was not run again. On the
+Railway `dev` frontend, in Chrome: canvas present and `aria-hidden`, 420 by 360 px, 185 marbles, phases seen in
+order walking, scattering, apart, gathering, walking; headline and both calls to action present; no console
+errors. `production` does not have it: `main` was not moved. Pages: [testing](testing.md).

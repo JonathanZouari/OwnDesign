@@ -43,6 +43,11 @@ designer work on the same floor plan. AI assistance comes in later phases.
 - Keyboard (any layout), drag to look, and on-screen buttons. Walls and windows block, doorways let through.
 - Heights are assumed, because the plan stores none ([architecture.md](architecture.md)).
 
+## Built: landing page figure
+
+- A decorative canvas in the hero of `index.html`: a figure walking in place, drawn from marbles, that falls
+  apart and gathers again every ten seconds or so. Static under reduced motion ([open-items.md](open-items.md)).
+
 ## Not built yet
 
 Renderings, budget, dossier,
