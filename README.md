@@ -71,8 +71,9 @@ Each of `backend/` and `frontend/` is its own Railway service (`backend/railway.
 - **backend**: `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Environment variables:
   the same ones as `backend/.env.example`, with `ALLOWED_ORIGINS` set to this environment's
   frontend URL.
-- **frontend**: `scripts/write-config.sh` generates the git-ignored `js/config.js` from
-  environment variables before `python3 -m http.server $PORT` starts (see
+- **frontend**: `node server.js` generates the git-ignored `js/config.js` from
+  environment variables, then serves this directory (no dependencies, since Railway's build for
+  this service has no Python) — see
   `frontend/.env.example` for the variables it reads: `API_URL`, `SUPABASE_URL`,
   `SUPABASE_PUBLISHABLE_KEY`).
 
