@@ -5,6 +5,9 @@ The settings below were first used in the upstream owner's project `atelier`. So
 `frontend/Dockerfile`, `frontend/.dockerignore`, `backend/.python-version`, commits `39f968f`, `c67280b`.
 Ids, keys and Supabase references are not recorded here; they are in the Railway dashboard.
 
+**Retired (2026-11-30):** the owner had this fork's Railway project and Supabase project deleted. Nothing is deployed;
+the URLs below and in `supabase/config.toml` are dead. The status section is history.
+
 ## Status of `owndesign` (2026-11-30)
 
 All four instances deployed successfully from GitHub, each with a branch trigger (`dev` or `main`). From

@@ -293,3 +293,8 @@ resize). `production` unchanged. Pages: [log](log.md).
 At the owner's request `main` moved to `4f01929`. Both production deployments succeeded; mascot visible and animating
 in Chrome, no console errors seen; `/health` 200 and a database read works. Suites not rerun (same commit as tested
 on `dev`). Pages: [log](log.md).
+
+## [2026-11-30] infra | Fork deployment deleted
+Confirmed by the owner: Railway project `owndesign` deleted (marked with removal date 2026-12-02; all four URLs
+return 404) and Supabase project `owndesign-dev` deleted. The empty `OWNDESIGN` organisation is left for the owner
+to delete in the dashboard. Other projects, the repository and local files untouched. Pages: [deployment](deployment.md).
