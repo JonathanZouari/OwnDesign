@@ -24,12 +24,17 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_e2e_budget.py` | end to end, edge | budget page: sample, edit, save, comparison, CSV export and import, invalid files, access, 375 px |
 | `backend/tests/test_catalog.py` | unit | Hebrew catalog labels, unchanged ids |
 | `frontend/tests/budget-logic.test.js` | unit, edge | line amounts, validation, CSV writing and parsing |
+| `frontend/tests/deploy-config.test.js` | unit, edge | the container script that writes `config.js`, and the image file list |
+| `backend/tests/test_deployment.py` | smoke, end to end | a deployed environment ([deployment.md](deployment.md)); skipped without its two variables |
 
 ## Required after every change
 
 End to end, regression (both full suites) and edge cases for the change (`CLAUDE.md`, step 5).
 
 ## Last result
+
+2026-11-30: frontend `npm test` 235 passed, 1 skipped; `tests/test_deployment.py` 28 passed against `dev` and
+28 passed against `production`. Full backend suite: no result yet when this was written (still running; it overlapped the deployment test runs, see Gotchas in testing.md, so failures need a clean rerun).
 
 2026-11-28: backend `uv run pytest` 375 passed; frontend `npm test` 203 passed, 1 skipped.
 

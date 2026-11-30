@@ -268,3 +268,25 @@ lock, conflict dialog, field errors, print, modal confirm (`3758c8b`, `59c1248`,
 fixes (`60ec8f8`, `f2a7283`, `261ded7`, `e767411`). Backend 375 passed; frontend 203 passed, 1 skipped.
 Security and code review: no critical or high finding. Pages updated: open-items, testing, architecture,
 decisions, security.
+
+## [2026-11-30] plan | Deploy to Railway
+Course task, plan approved by the user: one project, `dev` and `production`, two services each.
+
+## [2026-11-30] build | Deployment files
+Dockerfiles, Caddyfile, container config script and tests, written by a subagent (stopped before its report, at
+the user's request, to save time). Commits `a856fb4`..`14ecebe`. Page: [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway live
+Project `owndesign` created, GitHub access confirmed, `dev` deployed, then `main` fast-forwarded to `14ecebe` and
+`production` connected to it. Password reset links added to Supabase and pushed (`7625ba5`).
+
+## [2026-11-30] test | Deployment verified
+Frontend 235 passed, 1 skipped; deployment tests 28 passed on each environment. Full backend suite: no result yet when this was written (still running; it overlapped the deployment test runs, see Gotchas in testing.md, so failures need a clean rerun).
+
+## [2026-11-30] security | Manual check only
+Read of the deployment files and secret scan of the new commits, nothing found. Review agents and the
+`security-review` skill not run. Pages: [security](security.md), [open-items](open-items.md).
+
+## [2026-11-30] docs | Wiki and README for the deployment
+New page [deployment](deployment.md); updated index, overview, architecture, decisions, testing, security,
+open-items and README.

@@ -8,6 +8,8 @@ backend/    FastAPI, Python 3.13, uv
 supabase/   migrations and managed auth settings
 ```
 
+Hosted on Railway as two services ([deployment.md](deployment.md)).
+
 ## Request path
 
 1. The browser signs in with supabase-js (`frontend/js/api.js`). That is its only direct use of Supabase:

@@ -37,16 +37,26 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 Studio branding, project dossier and export, 3D renderings: designs are in
 `design/stitch/` ([design.md](design.md)). Each is built as a real feature in its own phase.
 
+## Deployment (live since 2026-11-30)
+
+The site is public, so the items under "Before production" are now open risks.
+
+- `dev`, `production` and local test runs share one Supabase project and its data.
+- Anyone can register: email confirmation is off and there is no rate limit.
+- The deployment commits were not reviewed by the code or security review agents, nor by the `security-review`
+  skill; they went to `main` after a manual read and a secret scan (to save time during a lesson).
+- `OPENAI_API_KEY` is not set. Before setting it, put a spending limit on the OpenAI account.
+- A real password reset email was not sent against the Railway addresses.
+- `main` was pushed while the full backend suite was still running.
+
 ## Before production
 
-- Cache busting or cache headers for the static frontend, so a deploy cannot mix old and new modules.
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
 - Sign-out does not invalidate an already issued token before it expires.
 - A signed-in user can set a new password (`auth.html?mode=reset`) without entering the current one. Consider Supabase's "secure password change" (reauthentication) before production.
-- Production `site_url` and redirect allowlist (`auth.html`, `auth.html?mode=reset` on the real https origin) in `supabase/config.toml`.
+- Production `site_url` in `supabase/config.toml` is still `localhost` (the redirect allowlist has the Railway addresses).
 
 ## Smaller
 

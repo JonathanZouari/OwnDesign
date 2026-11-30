@@ -60,8 +60,13 @@ supabase config push      # applies the auth settings declared in supabase/confi
 `supabase/config.toml` currently holds **development** values: email confirmation is off and the
 site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and its own URLs.
 
+## Deployment
+
+Railway, two environments: `dev` follows branch `dev`, `production` follows `main`. Each has a `backend` and a
+`frontend` service built from the Dockerfile in that folder. Details: [`wiki/deployment.md`](wiki/deployment.md).
+
 ## Not in Phase 1
 
 Design brief, moodboards, AI consultant, renderings, budget, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
-Railway deployment files, rate limiting, subscriptions and credits.
+rate limiting, subscriptions and credits.

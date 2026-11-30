@@ -71,3 +71,9 @@ No high-confidence finding in `5c5c739..190b9b0`: grants and `search_path` of th
 authorization, CSV guard (fuzzed), no markup injection. The four follow-up commits (`60ec8f8..e767411`) were
 checked by reading the diff: authorization unchanged, the audit failure log holds only the project id and error
 type. A code review found no critical or high issue; its medium and low findings were fixed.
+
+## Deployment (2026-11-30)
+
+The main session read the Railway files and scanned the new commits: no value from `backend/.env`, only made-up
+keys in test files. Secrets are Railway variables; the frontend script refuses secret and `service_role` keys.
+Not run: code review and security review agents, `security-review` skill ([open-items.md](open-items.md)).

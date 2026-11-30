@@ -47,10 +47,14 @@ without a studio. The studio features below are built but hidden from the UI for
 - The whole UI is Hebrew, right to left, including the brief, materials and consultant pages; the consultant is
   instructed to answer in Hebrew.
 
+## Deployed (2026-11-30, course task)
+
+Production and dev environments on Railway ([deployment.md](deployment.md)).
+
 ## Not built yet
 
 Renderings, dossier,
-messaging and tasks, studio branding, invitation emails, per-project team permissions, deployment,
+messaging and tasks, studio branding, invitation emails, per-project team permissions,
 rate limiting, subscriptions and credits.
 
 ## Next

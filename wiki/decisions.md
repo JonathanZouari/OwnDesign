@@ -14,6 +14,10 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Stitch screens for later phases stay as references** in `design/stitch/`; the two that match Phase 1 (client portal, studio dashboard) are built with real data only.
 - **Working rules** in `CLAUDE.md`: plan first, plan on Opus 5.5 and execute with Sonnet 5.5 subagents (replaced Fable 5.2 on 2026-11-19), three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
 
+- **Railway with two environments** (user, 2026-11-30, course task): `dev` follows branch `dev`,
+  `production` follows `main`; each has a frontend and a backend service. One shared Supabase project, the
+  OpenAI key in both once there is one, and `dev` merged into `main`.
+
 ## By Claude (open to change)
 
 - **FastAPI**, managed with `uv`; **no-build frontend** with plain ES modules. Smallest stack that meets the PRD's "Python backend, HTML/CSS frontend".
@@ -33,3 +37,4 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Budget goes upstream as its own pull request, in English** (user, 2026-11-26); `dev` is pushed as usual.
 - **No force-overwrite on a shopping list conflict** (2026-11-28): the user exports or reloads. The user chose to fix
   every recorded budget gap.
+- **Dockerfiles, not auto-detected builds** (2026-11-30); the frontend config file is written at container start.
