@@ -26,10 +26,21 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 ## Before production
 
-- Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
+- **Supabase auth settings are out of sync** (found 2026-11-30): the live project has email confirmation on,
+  no redirect URLs, minimum password 6 and a localhost `site_url`; `supabase/config.toml` says confirmation off,
+  password 8. Decide whether confirmation stays on, then add the Railway frontends' `/auth.html` to the redirect
+  list ([deployment.md](deployment.md)). Probably the cause of the two failing browser journeys ([testing.md](testing.md)).
+  Confirmation on also needs custom SMTP: the built-in mailer is heavily rate limited.
+- **One Supabase project for dev and production** (user decision). Dev runs untested code with the same service key,
+  so production must hold no real customer data until a separate project exists; rotate the secret key at the split.
+- **Railway GitHub app has no access to the repository**, so pushes do not deploy ([deployment.md](deployment.md)).
+- `OPENAI_API_KEY` is not set on Railway (empty locally), so the consultant answers 503 in the cloud. Consider a
+  separate key with its own spend limit per environment.
+- `ENVIRONMENT` defaults to `development`; a production service without it would serve `/docs`. Consider failing closed.
+- Unhandled 500 responses do not get the `no-store` header (the error handler sits outside the middleware).
+- The entrypoint tests run with Git Bash's grep locally, not Alpine's busybox; run them inside the image in CI.
+- HSTS has no `includeSubDomains`.
 - Rate limiting on the API.
-- `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
 - Sign-out does not invalidate an already issued token before it expires.
 
 ## Smaller

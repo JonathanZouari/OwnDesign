@@ -11,6 +11,10 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **UI follows the Stitch project** "AI Interior Design Platform" ([design.md](design.md)).
 - **GitHub repository is public.** The user chose to publish with the existing commit author address.
 - **Stitch screens for later phases stay as references** in `design/stitch/`; the two that match Phase 1 (client portal, studio dashboard) are built with real data only.
+- **Railway, two environments:** `dev` from branch `dev`, `production` from `main`, services `frontend` and `backend`, managed with the Railway CLI ([deployment.md](deployment.md)).
+- **One Supabase project for both environments for now**; a separate production project later.
+- **OpenAI key in both environments** (once there is one in `backend/.env`).
+- **main fast-forwarded to dev** on 2026-11-30, on the user's request, to start production.
 - **Working rules** in `CLAUDE.md`: plan first, Fable 5.2, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
 
 ## By Claude (open to change)
@@ -23,4 +27,5 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Phase 2 data model:** the brief is one JSON document per project; finishes and the moodboard are saved as a whole set (delete then insert, not atomic, saving again recovers).
 - **Consultant memory policy** (PRD 5.4 leaves it open): messages are stored per project and user, private to that user, capped at 30 a day per user. A failed OpenAI call still uses a slot because it may have been billed.
 - **Images go through the backend**, not directly to storage, so type, size, count and access are checked in one place.
+- **Dockerfiles for both services**, not Railway's auto-detection: pinned images, non-root, nothing but the app in the image. The frontend's `config.js` is generated and validated at container start because it is git-ignored.
 - **Later-phase widgets shown in Stitch are left out** (AI advisor, credits, budget, compliance badges) so the UI shows no fake data.

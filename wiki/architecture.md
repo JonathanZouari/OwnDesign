@@ -8,6 +8,9 @@ backend/    FastAPI, Python 3.13, uv
 supabase/   migrations and managed auth settings
 ```
 
+In the cloud, each part runs as a Railway service: the frontend behind Caddy with a generated `config.js`, the
+backend in a container on `$PORT` ([deployment.md](deployment.md)).
+
 ## Request path
 
 1. The browser signs in with supabase-js (`frontend/js/api.js`). That is its only direct use of Supabase.

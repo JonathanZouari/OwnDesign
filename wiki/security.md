@@ -19,6 +19,17 @@ Sources: `supabase/migrations/`, `backend/app/main.py`, `backend/tests/test_api.
 - supabase-js is served from `frontend/vendor/`; every page has `script-src 'self'`.
 - The DOM builder writes text nodes only, so plan and project names cannot inject markup.
 - Secrets only in git-ignored files. History was scanned before the repository was published.
+- Cloud ([deployment.md](deployment.md)): the secret key is a backend variable only; the frontend's `config.js` is
+  generated from validated values and refuses secret or JWT keys; `.dockerignore` keeps `.env` and `config.js` out of
+  images; containers run as non-root; CSP, HSTS and `frame-ancestors 'none'` come from Caddy; production hides the API
+  docs; API responses are `no-store` because they carry signed links; PR deploys are off for the public repository.
+
+## Review of the Railway deployment (2026-11-30)
+
+A plan review raised secret handling in CLI commands, a legacy JWT key passing a loose check, PR environments on a
+public repository, CSP sources, image contents and public API docs; all were built into the implementation. The
+security review of commits `930fa3b` to `bb03f08` found no high or medium vulnerabilities. Low items are in
+[open-items.md](open-items.md).
 
 ## Review of Phase 1
 

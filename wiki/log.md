@@ -101,3 +101,32 @@ Several findings fixed (suspended studios, upload race, consultant cap and conte
 ## [2026-11-23] test | Phase 2 verified
 Backend 94 passed, frontend 31 passed. Pages: [testing](testing.md).
 
+
+## [2026-11-30] plan | Railway project with dev and production
+Approved plan: one Railway project, environments `dev` (branch `dev`) and `production` (branch `main`), services
+`frontend` and `backend`, Railway CLI. User decisions: one shared Supabase project, OpenAI key in both, `main` left
+alone at first. Pages: [deployment](deployment.md), [decisions](decisions.md).
+
+## [2026-11-30] security | Review of the deployment plan
+Findings built into the brief: secrets never on a command line or in output, publishable-key-only check, PR
+environments off, CSP and headers from Caddy, lean images, docs hidden in production. Pages: [security](security.md).
+
+## [2026-11-30] build | Railway deployment files
+Dockerfiles, Caddyfile, validated `config.js` generator, `railway.json` files, `ENVIRONMENT` setting with docs hidden in
+production, `no-store` on API responses, forwarded headers trusted. Commits `930fa3b`, `198fbd3`, `936bc4f`,
+`64c939d`, `bb03f08`, `b329f97`. Pages: [deployment](deployment.md), [architecture](architecture.md).
+
+## [2026-11-30] security | Review of the deployment commits
+No high or medium findings. Code review: Railway ignores `railway.json` inside a root directory (settings applied on
+the services), forwarded headers (fixed in `b329f97`), low items recorded. Pages: [security](security.md), [open-items](open-items.md).
+
+## [2026-11-30] infra | Railway project created and deployed
+Project `OwnDesign`, four services and domains, variables set by name from `backend/.env` without printing values,
+PR deploys off. `OPENAI_API_KEY` not set (empty locally). The GitHub app lacks repository access, so deploys were
+triggered by hand. `main` fast-forwarded to `dev` (`b329f97`) on the user's request; production deployed. Supabase
+auth push stopped: the live project differs from `config.toml` (confirmation on). Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] test | Deployment verified
+Backend 190 passed, 9 skipped, 2 failed (the same two journeys failed before the change); frontend 31 passed.
+`test_deployed.py` 9/9 in dev and in production; browser journeys on cloud dev 7 passed, same 2 failed.
+Pages: [testing](testing.md).

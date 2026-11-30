@@ -49,6 +49,11 @@ Integration and E2E tests run against the project in `backend/.env`, create thro
 (`*@owndesign-test.example.com`) and delete them afterwards. They are skipped when `.env` is missing.
 First E2E run needs `uv run playwright install chromium`.
 
+## Cloud
+
+Railway project with `dev` (branch `dev`) and `production` (branch `main`) environments, each with a `backend` and
+a `frontend` service built from their Dockerfiles. Variables, domains and how to deploy: `wiki/deployment.md`.
+
 ## Database and auth settings
 
 ```sh
@@ -64,4 +69,4 @@ site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and
 
 Design brief, moodboards, AI consultant, renderings, budget, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
-Railway deployment files, rate limiting, subscriptions and credits.
+rate limiting, subscriptions and credits.
