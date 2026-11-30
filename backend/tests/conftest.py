@@ -66,3 +66,10 @@ def make_user(admin):
             admin.table("studios").delete().in_("id", [row["studio_id"] for row in owned]).execute()
     for user_id in user_ids:
         admin.auth.admin.delete_user(user_id)
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args):
+    """Software WebGL, so the home page's brick figure renders on machines without a GPU (such as CI)."""
+    args = [*browser_type_launch_args.get("args", []), "--enable-unsafe-swiftshader"]
+    return {**browser_type_launch_args, "args": args}

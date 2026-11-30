@@ -1,7 +1,9 @@
 """Browser tests of the home page and its brick figure (frontend/js/bricks-hero.js).
 
-The figure draws, moves, stays still under reduced motion, disappears cleanly without WebGL, and never
-widens a phone screen. The home page needs no backend and no Supabase, so only the static frontend is
+The figure draws, walks across its box without leaving it, stays still under reduced motion, disappears
+cleanly without WebGL, and never widens a phone screen. Chromium renders WebGL in software
+(--enable-unsafe-swiftshader, set in conftest.py); where WebGL 2 is still missing, the tests that need a
+drawn figure are skipped with that reason. The home page needs no backend and no Supabase, so only the static frontend is
 started (on 5500, unless already running). With E2E_SITE_URL set the tests run against that site.
 """
 
@@ -25,12 +27,24 @@ COUNT_INKED = """async (png) => {
   const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
   const [r0, g0, b0] = [data[0], data[1], data[2]];
   let inked = 0;
+  let sumX = 0;
+  let [left, right, top, bottom] = [Infinity, -Infinity, Infinity, -Infinity];
   const colours = new Set();
   for (let i = 0; i < data.length; i += 4) {
-    if (Math.abs(data[i] - r0) + Math.abs(data[i + 1] - g0) + Math.abs(data[i + 2] - b0) > 30) inked++;
+    if (Math.abs(data[i] - r0) + Math.abs(data[i + 1] - g0) + Math.abs(data[i + 2] - b0) > 30) {
+      const x = (i / 4) % bitmap.width;
+      const y = Math.floor(i / 4 / bitmap.width);
+      inked++;
+      sumX += x;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
     colours.add((data[i] >> 4) << 8 | (data[i + 1] >> 4) << 4 | (data[i + 2] >> 4));
   }
-  return { share: inked / (data.length / 4), colours: colours.size };
+  return { share: inked / (data.length / 4), colours: colours.size, centre: inked ? sumX / inked : -1,
+           left, right, top, bottom, width: bitmap.width, height: bitmap.height };
 }"""
 
 NO_WEBGL = """(() => {
@@ -56,6 +70,28 @@ def site():
         process.wait(timeout=10)
 
 
+@pytest.fixture(scope="module")
+def webgl2(site, browser):
+    """Skips a test that needs a drawn figure when this browser has no WebGL 2 at all."""
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(f"{site}/index.html")
+    available = page.evaluate("!!document.createElement('canvas').getContext('webgl2')")
+    context.close()
+    if not available:
+        pytest.skip("WebGL 2 is unavailable in this browser, even in software")
+
+
+def open_paused(page, site, width, height=800):
+    """Opens the home page on a paused fake clock, so the test decides how much time passes."""
+    page.set_viewport_size({"width": width, "height": height})
+    page.clock.install(time=0)
+    page.clock.pause_at(1000)
+    page.goto(f"{site}/index.html")
+    page.clock.run_for(50)
+    page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
+
+
 def watch_errors(page) -> list[str]:
     errors: list[str] = []
     page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
@@ -68,7 +104,7 @@ def inked(page, locator) -> dict:
     return page.evaluate(COUNT_INKED, png)
 
 
-def test_home_draws_a_moving_brick_figure_without_errors(site, page):
+def test_home_draws_a_moving_brick_figure_without_errors(site, webgl2, page):
     errors = watch_errors(page)
     page.goto(f"{site}/index.html")
     figure = page.locator(FIGURE)
@@ -82,7 +118,7 @@ def test_home_draws_a_moving_brick_figure_without_errors(site, page):
     assert drawn["share"] > 0.04, drawn  # the figure covers a fair part of its box
     assert drawn["colours"] > 20, drawn  # lit bricks in several colours, not a flat fill
 
-    # It moves: the idle turn changes the picture within a second.
+    # It moves: the walk changes the picture within a second.
     first = figure.screenshot()
     page.wait_for_timeout(1000)
     assert figure.screenshot() != first
@@ -92,7 +128,7 @@ def test_home_draws_a_moving_brick_figure_without_errors(site, page):
     assert errors == []
 
 
-def test_reduced_motion_keeps_the_figure_still(site, browser):
+def test_reduced_motion_keeps_the_figure_still(site, webgl2, browser):
     context = browser.new_context(reduced_motion="reduce", viewport={"width": 1280, "height": 800})
     page = context.new_page()
     errors = watch_errors(page)
@@ -138,7 +174,7 @@ def test_home_never_scrolls_sideways(site, page, width):
     assert box["x"] >= 0 and box["x"] + box["width"] <= width
 
 
-def test_phone_stacks_the_figure_under_the_text(site, page):
+def test_phone_stacks_the_figure_under_the_text(site, webgl2, page):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(f"{site}/index.html")
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
@@ -148,7 +184,7 @@ def test_phone_stacks_the_figure_under_the_text(site, page):
     assert 200 <= figure["height"] <= 280
 
 
-def test_desktop_puts_the_figure_beside_the_text(site, page):
+def test_desktop_puts_the_figure_beside_the_text(site, webgl2, page):
     page.set_viewport_size({"width": 1280, "height": 800})
     page.goto(f"{site}/index.html")
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
@@ -158,7 +194,7 @@ def test_desktop_puts_the_figure_beside_the_text(site, page):
     assert 320 <= figure["height"] <= 400
 
 
-def test_hidden_tab_pauses_and_resumes(site, page):
+def test_hidden_tab_pauses_and_resumes(site, webgl2, page):
     page.goto(f"{site}/index.html")
     figure = page.locator(FIGURE)
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
@@ -175,7 +211,7 @@ def test_hidden_tab_pauses_and_resumes(site, page):
     assert figure.locator("canvas").count() == 1
 
 
-def test_scrolled_out_of_view_pauses(site, page):
+def test_scrolled_out_of_view_pauses(site, webgl2, page):
     page.set_viewport_size({"width": 1280, "height": 400})
     page.goto(f"{site}/index.html")
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
@@ -185,7 +221,7 @@ def test_scrolled_out_of_view_pauses(site, page):
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=5000)
 
 
-def test_resizing_keeps_the_canvas_matched_to_its_box(site, page):
+def test_resizing_keeps_the_canvas_matched_to_its_box(site, webgl2, page):
     page.set_viewport_size({"width": 1280, "height": 800})
     page.goto(f"{site}/index.html")
     page.locator(f"{FIGURE}[data-state=running]").wait_for(timeout=15000)
@@ -201,3 +237,36 @@ def test_resizing_keeps_the_canvas_matched_to_its_box(site, page):
             }""",
             timeout=5000,
         )
+
+
+@pytest.mark.parametrize("width", [375, 900, 1280])
+def test_the_figure_walks_and_bursts_without_leaving_its_box(site, webgl2, page, width):
+    errors = watch_errors(page)
+    open_paused(page, site, width)
+    figure = page.locator(FIGURE)
+    centres = []
+    for _ in range(26):  # 10.4 s: more than one burst loop, and a turn at an edge
+        page.clock.run_for(400)
+        frame = inked(page, figure)
+        assert frame["share"] > 0.005, frame
+        assert frame["left"] > 0 and frame["right"] < frame["width"] - 1, f"touches a side: {frame}"
+        assert frame["top"] > 0 and frame["bottom"] < frame["height"] - 1, f"touches the top or bottom: {frame}"
+        centres.append(frame["centre"])
+    travel = max(centres) - min(centres)
+    assert travel > frame["width"] * 0.2, f"walked only {travel:.0f} px across a {frame['width']} px box"
+    assert errors == []
+
+
+def test_reassembled_figure_is_back_in_one_piece(site, webgl2, page):
+    """After a full burst loop the figure is whole again: as compact as before the burst."""
+    open_paused(page, site, 1280)
+    figure = page.locator(FIGURE)
+    page.clock.run_for(1000)
+    before = inked(page, figure)
+    page.clock.run_for(4000)  # mid-burst
+    burst = inked(page, figure)
+    page.clock.run_for(3800)  # landed again (loop of 8 s)
+    after = inked(page, figure)
+    height = lambda f: f["bottom"] - f["top"]
+    assert height(burst) > height(before) * 1.05 or (burst["right"] - burst["left"]) > (before["right"] - before["left"]) * 1.2
+    assert abs(height(after) - height(before)) <= max(6, height(before) * 0.05), (before, after)
