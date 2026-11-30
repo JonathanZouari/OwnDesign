@@ -1,0 +1,30 @@
+# Static frontend on Railway. TLS ends at Railway's edge, so Caddy serves plain HTTP on $PORT.
+# CSP_API_ORIGIN and CSP_SUPABASE_ORIGIN are exported by docker-entrypoint.sh after validation
+# (https origins from a safe character set), so they cannot break out of the header value.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	header {
+		-Server
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' {$CSP_SUPABASE_ORIGIN}; connect-src 'self' {$CSP_API_ORIGIN} {$CSP_SUPABASE_ORIGIN}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	# config.js is generated per environment at start; every other file is revalidated so a deploy shows at once.
+	@config path /js/config.js
+	header @config Cache-Control "no-store"
+	@static not path /js/config.js
+	header @static Cache-Control "no-cache"
+}

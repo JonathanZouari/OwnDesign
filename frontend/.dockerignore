@@ -1,0 +1,13 @@
+# Never in the image: secrets, the local config, tests and tooling.
+.env
+.env.*
+js/config.js
+js/config.example.js
+node_modules
+tests
+package.json
+package-lock.json
+.git
+railway.json
+Dockerfile
+.dockerignore
