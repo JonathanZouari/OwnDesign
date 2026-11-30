@@ -54,8 +54,9 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway environments are not created yet: deployment files exist (`wiki/deployment.md`), but the project, environments, services and branch connections need the user's go-ahead, plus a decision on which Supabase project(s) and which GitHub remote to use.
 - Sign-out does not invalidate an already issued token before it expires.
+- **Railway: the two Supabase projects' auth redirect settings still point at `localhost:5500`** (`supabase/config.toml`'s dev defaults), not the real Railway frontend domains — `wiki/deployment.md`.
+- **`production` does not run this feature yet**: it tracks `main`, and `main` has not had `dev` merged into it (the user has not asked for that merge) — `wiki/deployment.md`.
 
 ## Product catalog and favorites gaps
 

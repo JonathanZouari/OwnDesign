@@ -258,3 +258,29 @@ switch stands in for sign-in. Verified by hand in the browser: search/filter, ad
 parquet example (120x20=2400.00), approve, a designer's quantity change correctly resetting the
 client's approval, and the whole-number validation message. Commit `f38a791`. Pages:
 [design](design.md).
+
+## [2026-11-30] infra | Railway project created, both environments live
+One project, **ATELIER**, two environments (`dev`→`dev` branch, `production`→`main` branch),
+each with a `backend` and `frontend` service (Railway services are project-wide; the per-environment
+split is the source/branch and config each environment's instance of the service uses). GitHub
+connected to the `mine` fork. Frontend's Python-based start command failed on Railway (no Python in
+a Node-detected build, and the build did not carry a standalone shell script into the image either);
+replaced with `frontend/server.js`, a dependency-free Node static server that also writes
+`js/config.js` from its own environment variables. `frontend/railway.json` switched to RAILPACK.
+Commit `9924abb`; a stale-commit redeploy was re-run pinned to it. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Two Supabase projects created for dev and production
+Reversing the earlier "one shared project" decision, by the user's request: `ATELIER-dev` and
+`ATELIER-main`, one per Railway environment. All 8 migrations and the `supabase/config.toml` auth
+settings applied to both via `supabase db push --remote` / `supabase config push`. Project refs are
+not written to the wiki (secrets/refs policy). Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Environment variables set on all four services, with placeholders
+By the user's request: set every variable `backend/app/db.py` and `server.js` need on both
+environments' `backend` and `frontend` services. The non-secret ones got real values —
+`SUPABASE_URL` (each project's public API host), `API_URL` and `ALLOWED_ORIGINS` (the services'
+own Railway domains). `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` got placeholder strings
+for the user to replace from each Supabase project's dashboard — fetching them for the user was
+attempted once (`supabase projects api-keys`) and denied by this session's own permission
+classifier as a secret-exposure risk, consistent with the user's standing instruction to handle
+keys manually. Pages: [deployment](deployment.md), [security](security.md).

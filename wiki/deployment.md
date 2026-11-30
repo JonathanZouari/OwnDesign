@@ -35,12 +35,16 @@ services above:
 | `dev` | `dev` | `backend-dev-b3af8e5c.up.railway.app` | `frontend-dev-32121b20.up.railway.app` |
 | `production` | `main` | `backend-production-e7caa867.up.railway.app` | `frontend-production-c0323285.up.railway.app` |
 
-Both environments use the **same** Supabase project — the one already used for local/dev
-testing — by the user's decision, to keep setup simple; `production` is not isolated from `dev`
-at the database level. GitHub is connected to the `eliafa92-blip/OwnDesign` fork (`mine`), the
-only repository Railway has access to under this account: `origin`
-(github.com/JonathanZouari/OwnDesign, the team's repository) refused a push earlier in this
-session (403, no write access), so that is not an option until the user has write access there.
+Each environment has its **own** Supabase project — `ATELIER-dev` for `dev`, `ATELIER-main` for
+`production` — created 2026-11-30 (reversing an earlier decision to share one project), with all
+migrations and the `supabase/config.toml` auth settings applied to both. Project refs are not
+recorded here, per `CLAUDE.md`'s rule against secrets/keys/refs in the wiki; they live only in
+each service's Railway variables (`SUPABASE_URL` there is the project's public API host, not a
+secret, and is the only one of the three Supabase variables this session set to a real value).
+GitHub is connected to the `eliafa92-blip/OwnDesign` fork (`mine`), the only repository Railway
+has access to under this account: `origin` (github.com/JonathanZouari/OwnDesign, the team's
+repository) refused a push earlier in this session (403, no write access), so that is not an
+option until the user has write access there.
 
 **`production` tracks `main`, and `main` does not have this feature yet** (the product catalog,
 Railway files and `server.js` only exist on `dev` so far; merging `dev` into `main` needs the
@@ -50,27 +54,34 @@ actually on `main` — today, the pre-catalog app — not a broken deployment, j
 ## Manual setup steps — done vs. still open
 
 Done: the project, both environments, both services in each, the GitHub connection, root
-directories, start commands, health checks, and public domains.
+directories, start commands, health checks, public domains, and the two Supabase projects
+(migrated and configured).
+
+All four services now have their environment variables **set**, by request, with placeholders
+standing in for the two values the user adds by hand (per the "do not handle secrets" rule
+above): `SUPABASE_PUBLISHABLE_KEY` and, on the backends only, `SUPABASE_SECRET_KEY`. Everything
+else was set to its real value, since none of it is secret: `SUPABASE_URL` (the project's public
+API host), `API_URL` and `ALLOWED_ORIGINS` (the services' own Railway domains, already public).
 
 Still open:
 
-1. **Supabase environment variables are not set yet** (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
-   `SUPABASE_SECRET_KEY` on each backend service; `API_URL`, `SUPABASE_URL`,
-   `SUPABASE_PUBLISHABLE_KEY` on each frontend service, `API_URL` pointing at that environment's
-   backend domain). Both backend deploys built successfully and then crashed on startup for
-   exactly this reason (`backend/app/db.py`'s `Settings()` requires them).
+1. **The user replaces the placeholder `SUPABASE_PUBLISHABLE_KEY`/`SUPABASE_SECRET_KEY` values**
+   with the real ones from each Supabase project's dashboard (Settings → API), matching project
+   to environment (`ATELIER-dev`→`dev`, `ATELIER-main`→`production`). Until then both backends
+   will fail to start (`backend/app/db.py`'s `Settings()` rejects a key that isn't a real one).
 2. Confirm auto-deploy on push (default on for a GitHub-connected service; not independently
    verified yet).
-3. After variables are set, verify `GET <backend-url>/health` and that `<frontend-url>/` loads
-   and can call that environment's backend (CORS via `ALLOWED_ORIGINS`, which also still needs
-   setting on the backend to the matching frontend domain).
+3. After the real keys are in, verify `GET <backend-url>/health` and that `<frontend-url>/` loads
+   and can call that environment's backend.
+4. `auth.site_url`/`additional_redirect_urls` on both Supabase projects are still the local-dev
+   values from `supabase/config.toml` (`http://localhost:5500`), not the real Railway frontend
+   domains — update via `supabase config push` once the user wants that tightened.
 
 ## Open items carried from before
 
 - **Which GitHub remote**: resolved — `mine`, per above.
-- **Which Supabase project per environment**: resolved — one shared dev project, per above.
-- A second, isolated Supabase project for `production` is a possible later improvement, same as
-  the existing CI-vs-local Supabase separation discussed in `wiki/open-items.md`.
+- **Which Supabase project per environment**: resolved — two separate projects, one per
+  environment, per above (reversing the earlier "one shared project" decision).
 
 See [open-items.md](open-items.md) for what still needs doing before this is production-ready
 beyond the deploy itself (rate limiting, email confirmation, etc. — unrelated to Railway).
