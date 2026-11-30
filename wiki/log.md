@@ -250,3 +250,9 @@ A general-purpose agent with the `use-railway` skill created the project and app
 variables; pull-request environments are off. Blocked: Railway has no GitHub access to the repository, so no
 branch triggers and no successful deployment; the curl checks were not run. No code changed, so no tests were run.
 Pages: [deployment](deployment.md).
+
+## [2026-11-30] test | `owndesign` deployed and checked from outside
+After the owner granted Railway access to the repository: branch triggers on all four instances, all deployments
+successful. Frontend 200 with headers, `/Dockerfile`, `/tests/`, `/Caddyfile`, `/.dockerignore` 404, `/health`
+200, CORS preflight allowed for the own frontend only. Supabase values in `config.js` are still empty. Not checked:
+sign-in, data, OpenAI, auto-deploy on push. Pages: [deployment](deployment.md).
