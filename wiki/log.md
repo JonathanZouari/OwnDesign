@@ -320,3 +320,8 @@ Backend 376 passed, 28 skipped, 0 failed (35 minutes). Page: [testing](testing.m
 ## [2026-11-30] build | Marble figure merged into dev
 At the user's request `feat/marble-figure` was merged into `dev`; both sides of the log kept. Pages:
 [overview](overview.md).
+
+## [2026-11-30] infra | Marble figure deployed to production
+At the user's request `main` was fast-forwarded to `fd36b23`; the production frontend deployment succeeded and the
+home page, its new scripts and the backend health check answered 200. The full backend suite on `fd36b23` was still
+running. Page: [overview](overview.md).
