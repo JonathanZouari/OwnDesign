@@ -129,13 +129,19 @@ def test_context_cannot_close_its_tag(api, world, fake):
     assert context.startswith("<project_context>") and context.count("</project_context>") == 1
 
 
+def test_daily_cap_is_ten():
+    assert DAILY_MESSAGE_CAP == 10
+
+
 def test_daily_cap(api, world, fake, admin):
     project = world.theirs
     convo = admin.table("ai_conversations").select("id").eq("project_id", project["id"]).execute().data[0]["id"]
     have = len(admin.table("ai_messages").select("id").eq("conversation_id", convo).eq("role", "user").execute().data)
-    admin.table("ai_messages").insert([{"conversation_id": convo, "role": "user", "content": "filler"}] * (DAILY_MESSAGE_CAP - have)).execute()
+    admin.table("ai_messages").insert([{"conversation_id": convo, "role": "user", "content": "filler"}] * (DAILY_MESSAGE_CAP - 1 - have)).execute()
+    last = api.post(url(project), json={"message": "the last one today"}, headers=world.other_client.headers)
+    assert last.status_code == 201 and len(fake.calls) == 1
     response = api.post(url(project), json={"message": "one too many"}, headers=world.other_client.headers)
-    assert response.status_code == 429 and fake.calls == []
+    assert response.status_code == 429 and len(fake.calls) == 1
 
 
 def test_daily_cap_counts_all_projects_of_a_user(api, world, fake, admin):

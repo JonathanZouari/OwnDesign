@@ -18,7 +18,7 @@ from app.routes.projects import _project_or_404
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/projects/{project_id}/consultant")
 
-DAILY_MESSAGE_CAP = 30  # user messages per project and user in 24 hours: bounds the cost of one account
+DAILY_MESSAGE_CAP = 10  # user messages per user, across projects, in 24 hours: bounds the cost of one account
 HISTORY_TURNS = 20
 MAX_OUTPUT_TOKENS = 2000  # a reasoning model spends part of this on thinking
 TIMEOUT_SECONDS = 30
