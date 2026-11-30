@@ -284,3 +284,12 @@ for the user to replace from each Supabase project's dashboard — fetching them
 attempted once (`supabase projects api-keys`) and denied by this session's own permission
 classifier as a secret-exposure risk, consistent with the user's standing instruction to handle
 keys manually. Pages: [deployment](deployment.md), [security](security.md).
+
+## [2026-11-30] infra | dev backend/frontend were deployed from main, not dev — fixed
+After the user set the real Supabase keys in `dev`, `/v1/products` still 404'd. Cause: both
+services in **both** environments were connected to branch `main` at the old pre-catalog commit
+`39134d8` — `dev`'s own services were silently serving `main`'s code the whole time, unrelated to
+the keys. Reconnected `dev`'s `backend` and `frontend` to branch `dev` (staged to that environment,
+then committed); confirmed via a fresh deploy and `/v1/products` now returning 401 (needs auth)
+instead of 404. `production` was left on `main`, which is its intended source, but had not
+actually been checked until now. Pages: [deployment](deployment.md).

@@ -67,15 +67,28 @@ Still open:
 
 1. **The user replaces the placeholder `SUPABASE_PUBLISHABLE_KEY`/`SUPABASE_SECRET_KEY` values**
    with the real ones from each Supabase project's dashboard (Settings → API), matching project
-   to environment (`ATELIER-dev`→`dev`, `ATELIER-main`→`production`). Until then both backends
-   will fail to start (`backend/app/db.py`'s `Settings()` rejects a key that isn't a real one).
+   to environment (`ATELIER-dev`→`dev`, `ATELIER-main`→`production`). Done for `dev` as of
+   2026-11-30; still open for `production`. Until then the `production` backend will fail to
+   start (`backend/app/db.py`'s `Settings()` rejects a key that isn't a real one).
 2. Confirm auto-deploy on push (default on for a GitHub-connected service; not independently
    verified yet).
 3. After the real keys are in, verify `GET <backend-url>/health` and that `<frontend-url>/` loads
-   and can call that environment's backend.
+   and can call that environment's backend. Done for `dev`: `/health` → 200, `/v1/products` → 401
+   (correctly requires a session) once it was pointed at the right branch (next item) and the
+   real keys were in.
 4. `auth.site_url`/`additional_redirect_urls` on both Supabase projects are still the local-dev
    values from `supabase/config.toml` (`http://localhost:5500`), not the real Railway frontend
    domains — update via `supabase config push` once the user wants that tightened.
+
+**Found and fixed 2026-11-30: all four services were connected to `main`, not split by
+environment.** When GitHub was connected, every service in both `dev` and `production` ended up
+tracking branch `main` at the old pre-catalog commit — `dev`'s own services were silently serving
+`main`'s code, which is why `/v1/products` 404'd even with the real keys in. Fixed for `dev`
+only (`connect-service-source` with `branch: "dev"`, staged to the `dev` environment, then
+`accept-deploy`) — confirmed by a fresh deploy from the `dev` branch and `/v1/products` returning
+401 (route exists, needs auth) instead of 404. **`production` was left on `main` deliberately**
+(that is the correct, intended source for it) but was never actually verified against `dev`'s
+mistake until this check — worth re-confirming before relying on it.
 
 ## Open items carried from before
 
