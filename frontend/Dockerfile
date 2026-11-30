@@ -18,7 +18,7 @@ COPY js /srv/js
 COPY samples /srv/samples
 COPY vendor /srv/vendor
 
-# config.js is written at start by the entrypoint, the only thing that may write in the web root.
+# The entrypoint writes config.js at start, so the unprivileged user owns the js directory.
 RUN rm -f /srv/js/config.js /srv/js/config.example.js \
     && chown app /srv/js \
     && chown -R app /config /data
