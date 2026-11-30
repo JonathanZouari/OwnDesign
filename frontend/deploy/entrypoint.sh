@@ -63,7 +63,9 @@ check_anon_jwt() {
     2) base64_text="$base64_text==" ;;
     3) base64_text="$base64_text=" ;;
   esac
-  claims=$(printf '%s' "$base64_text" | base64 -d 2>/dev/null | tr '\r\n\t' '   ') || fail "$name is not a well-formed key"
+  # Decoded twice because in a pipeline the exit status of base64 would be lost.
+  printf '%s' "$base64_text" | base64 -d >/dev/null 2>&1 || fail "$name is not a well-formed key"
+  claims=$(printf '%s' "$base64_text" | base64 -d | tr '\r\n\t' '   ')
 
   case $claims in
     *service_role*) fail "$name is a service_role key. Use the publishable (anon) key" ;;
