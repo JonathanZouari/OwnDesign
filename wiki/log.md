@@ -274,3 +274,8 @@ Not checked: registration, sign-in, OpenAI. Pages: [deployment](deployment.md).
 `security-review` on `origin/main..f02e9d9` with one read-only subagent: no HIGH or MEDIUM finding. Noted in
 [open-items](open-items.md): unverified email shown as client identity. The earlier entry's pending review is done
 and the commits are pushed. Pages: [open-items](open-items.md).
+
+## [2026-11-30] build | Mascot on the home page
+Requested by the owner: an inline SVG house with a float and blink animation (off under reduced motion) in
+`frontend/index.html` and `css/app.css`. A room photo preview page was added and removed on the same branch.
+Merged from `feat/photo-preview` into `dev`. Pages: [design](design.md).
