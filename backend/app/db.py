@@ -6,6 +6,7 @@ confirmed access with an RLS-scoped read.
 """
 
 from functools import lru_cache
+from typing import Literal
 
 import httpx
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,8 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:5500"
     openai_api_key: str = ""  # empty: the consultant answers 503
     openai_model: str = "gpt-5-mini"
+    # "production" hides /docs, /redoc and /openapi.json. Any other value refuses to start.
+    environment: Literal["development", "production"] = "development"
 
 
 @lru_cache

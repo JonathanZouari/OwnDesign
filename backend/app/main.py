@@ -13,7 +13,14 @@ log = logging.getLogger(__name__)
 MAX_BODY_BYTES = 2_000_000  # a full 1000-item plan is well under this
 MAX_UPLOAD_BODY_BYTES = 6_000_000  # a 5 MB image plus multipart overhead; only POST .../assets
 
-app = FastAPI(title="OwnDesign API", version="1")
+_docs = settings().environment != "production"  # no public API explorer in production
+app = FastAPI(
+    title="OwnDesign API",
+    version="1",
+    docs_url="/docs" if _docs else None,
+    redoc_url="/redoc" if _docs else None,
+    openapi_url="/openapi.json" if _docs else None,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in settings().allowed_origins.split(",") if origin.strip()],
@@ -57,7 +64,31 @@ class BodyLimit:
         await self.inner(scope, capped_receive, send)
 
 
+class NoStore:
+    """Marks every response `Cache-Control: no-store`.
+
+    Responses carry signed image links and private project data, so no browser or proxy may keep them.
+    Added last, so it wraps CORS preflight answers too.
+    """
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.inner(scope, receive, send)
+
+        async def send_no_store(message):
+            if message["type"] == "http.response.start":
+                headers = [(k, v) for k, v in message.get("headers", []) if k.lower() != b"cache-control"]
+                message = {**message, "headers": [*headers, (b"cache-control", b"no-store")]}
+            await send(message)
+
+        await self.inner(scope, receive, send_no_store)
+
+
 app.add_middleware(BodyLimit)
+app.add_middleware(NoStore)
 
 
 @app.exception_handler(HTTPException)
