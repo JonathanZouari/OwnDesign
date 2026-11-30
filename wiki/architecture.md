@@ -79,5 +79,16 @@ Design assistance (`backend/app/routes/design.py`, `consultant.py`, catalog in `
   system prompt. A failed call keeps its slot. The OpenAI client is a FastAPI dependency (`get_openai`)
   so tests replace it. `OPENAI_API_KEY` and `OPENAI_MODEL` are read from `backend/.env`; without a key
   the endpoint answers 503.
+- **Streamed reply:** `POST .../consultant/messages/stream` runs the same checks as the plain endpoint
+  (shared `_start_turn`: write access, suspended studio, 503 without a key, 422, the 429 cap reserved before the
+  paid call), answering with ordinary JSON errors before any stream starts. It then answers `text/event-stream`
+  (`Cache-Control: no-store`, `X-Accel-Buffering: no`) with `delta {text}` frames from
+  `responses.create(stream=True)`. At the end the reply is stored once (cut at 8000 characters), the turn is audited,
+  and `done {messages}` follows. A failure, an empty reply or the 30 s limit sends one `error` frame with a generic
+  sentence; a timer closes a stalled stream at the deadline, and a reply already complete is never discarded. If the
+  browser leaves mid-answer, the OpenAI stream is closed and the partial text is stored, so the thread matches what was
+  billed. Streams have their own limit of 8 threads (`STREAM_THREADS`), so they cannot use up the pool shared by the
+  sync routes. Only exception types are logged. Frontend: `apiStream` in `api.js`, the pure frame parser `parseSse`
+  in `design-logic.js`; `consultant.js` grows the reply bubble with `textContent` only, under `aria-busy`.
 - **Frontend:** `design.html` (brief, materials, moodboard tabs), `consultant.html`; pure logic in
   `frontend/js/design-logic.js`.

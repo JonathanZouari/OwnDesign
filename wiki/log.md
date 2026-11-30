@@ -246,3 +246,12 @@ frontend 80 passed and the landing-page journey passed, the full backend suite w
 Railway `dev` frontend, in Chrome: canvas present and `aria-hidden`, 420 by 360 px, 185 marbles, phases seen in
 order walking, scattering, apart, gathering, walking; headline and both calls to action present; no console
 errors. `production` does not have it: `main` was not moved. Pages: [testing](testing.md).
+
+## [2026-11-30] build | Consultant reply streams word by word
+New `POST .../consultant/messages/stream` (Server-Sent Events) next to the plain endpoint, sharing its checks; the
+consultant page grows the reply as it arrives. Review findings fixed: deadline timer, complete replies kept, own thread
+limit, stream closed on early cancel, audit failure still sends `done`. Security review: no findings. On this branch:
+frontend 90 passed; consultant, stream and design browser tests 61 passed; full backend 138 passed, 3 failed
+(`test_guest_builds_plan_registers_and_saves` and `test_designer_opens_studio_invites_and_revises_client_plan` stop
+after sign-up because the shared Supabase project requires email confirmation; `test_landing_page_marble_walker` needs
+WebGL in the test browser; none touches the consultant). Pages: [architecture](architecture.md), [testing](testing.md).
