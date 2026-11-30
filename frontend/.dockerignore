@@ -1,0 +1,14 @@
+# Allow-list: ignore everything, then re-include only what the image needs.
+*
+
+!*.html
+!css
+!img
+!js
+!vendor
+!Caddyfile
+
+# Never in the image: the local config (git-ignored) and its template, and any dotfile.
+js/config.js
+js/config.example.js
+**/.*
