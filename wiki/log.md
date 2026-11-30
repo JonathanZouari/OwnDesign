@@ -288,3 +288,8 @@ backend 22 passed, 79 skipped (no `backend/.env`), including the new browser tes
 Pushed `ce6f779`; the `dev` frontend deployment succeeded. In Chrome at desktop width: mascot visible, both animations
 running, no horizontal overflow, no console errors seen after reload. Phone width not checked (the window did not
 resize). `production` unchanged. Pages: [log](log.md).
+
+## [2026-11-30] infra | `main` fast-forwarded to `dev`, production checked
+At the owner's request `main` moved to `4f01929`. Both production deployments succeeded; mascot visible and animating
+in Chrome, no console errors seen; `/health` 200 and a database read works. Suites not rerun (same commit as tested
+on `dev`). Pages: [log](log.md).
