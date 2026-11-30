@@ -32,7 +32,7 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - Not built from the upstream spec: choosing a saved version, and an audit event per export.
 - The DXF was not opened in AutoCAD or checked with a CAD library; exported files were not inspected by eye.
 - DXF walls are separate rectangles per piece, so they overlap at corners.
-- The `security-review` skill was not run on this branch.
+- The `security-review` skill was not run on the export code, which is in production.
 - The editor scrolls sideways at 320 and 375 px (also on `dev` before this change).
 
 ## Interface
@@ -56,7 +56,8 @@ The site is public, so the items under "Before production" are now open risks.
 - The OpenAI key is live on both public sites. The only ceiling in the app is the per-user daily message cap;
   anyone can open more accounts. A spending limit on the OpenAI account was not verified.
 - A real password reset email was not sent against the Railway addresses.
-- `main` was pushed while the full backend suite was still running.
+- During the 2026-11-30 session `main` was several times pushed while the full backend suite was still running,
+  and the suite has not run on `79c2c85` (plan export).
 
 ## Before production
 

@@ -340,3 +340,8 @@ browser tests 20 passed. Pages: [overview](overview.md).
 At the user's request `main` was fast-forwarded to `79c2c85`; the production frontend deployment succeeded and
 `tests/test_deployment.py` passed 28 of 28. Backend suite on `fd36b23`: 386 passed, 28 skipped. Pages:
 [overview](overview.md), [testing](testing.md).
+
+## [2026-11-30] lint | Wiki checked after the deployment, figure and export work
+Added the missing decisions, the browser-only modules, two deployment pitfalls and an export note in the README;
+corrected two open items. Pages: [decisions](decisions.md), [architecture](architecture.md),
+[open-items](open-items.md), [deployment](deployment.md).

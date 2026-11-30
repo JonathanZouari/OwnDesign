@@ -60,6 +60,11 @@ supabase config push      # applies the auth settings declared in supabase/confi
 `supabase/config.toml` currently holds **development** values: email confirmation is off and the
 site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and its own URLs.
 
+## Export
+
+The plan editor exports the plan on screen as PNG, PDF (print dialog) or DXF for CAD, on A4 or A3. Everything
+happens in the browser; the exported plan is conceptual and not for construction.
+
 ## Deployment
 
 Railway, two environments: `dev` follows branch `dev`, `production` follows `main`. Each has a `backend` and a

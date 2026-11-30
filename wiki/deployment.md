@@ -57,4 +57,7 @@ It needs `backend/.env`, creates throw-away users and removes them. Without the 
 - A JSON patch for `railway environment edit` needs service ids, not names; the dot-path form with service
   names reported "No changes to apply".
 - Railway's GitHub app must have access to the repository; without it the CLI answers `Not Authorized`.
+- Adding a variable in the dashboard stages it until **Deploy** is pressed. A staged `OPENAI_API_KEY` on the
+  `frontend` service was found and discarded: only the backend holds secrets.
+- A deployment shows `SKIPPED` when a push changed none of the service's watched files.
 - The account is on the trial plan (time and credit limited).

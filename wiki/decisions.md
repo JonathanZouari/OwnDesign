@@ -18,6 +18,11 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
   `production` follows `main`; each has a frontend and a backend service. One shared Supabase project, the
   OpenAI key in both once there is one, and `dev` merged into `main`.
 
+- **Marble figure on the home page** (user, 2026-11-30): a human figure that bursts toward the viewer only on a
+  click, and otherwise stands and turns.
+- **Plan export, reduced scope** (user, 2026-11-30): browser only, the plan on screen, A4 and A3; PDF through the
+  print dialog; DXF written by our own module. Saved-version choice and export audit events are left out.
+
 ## By Claude (open to change)
 
 - **FastAPI**, managed with `uv`; **no-build frontend** with plain ES modules. Smallest stack that meets the PRD's "Python backend, HTML/CSS frontend".

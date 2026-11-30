@@ -113,3 +113,10 @@ Design assistance (`backend/app/routes/design.py`, `consultant.py`, catalog in `
   the endpoint answers 503.
 - **Frontend:** `design.html` (brief, materials, moodboard tabs), `consultant.html`; pure logic in
   `frontend/js/design-logic.js`.
+
+## Browser-only features (2026-11-30)
+
+- **Plan export** (`frontend/js/export/`): `drawing.js` turns a plan into shapes, labels and a page layout (pure),
+  `dxf.js` writes DXF R12 with the y axis flipped (pure), `files.js` builds the SVG page, rasterises it to PNG,
+  hands it to the print dialog for PDF, and downloads. Nothing is sent to the server.
+- **Home page figure:** `frontend/js/marble-logic.js` (pure) and `frontend/js/pages/landing.js` (2D canvas).
