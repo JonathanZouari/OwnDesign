@@ -65,17 +65,21 @@ API host), `API_URL` and `ALLOWED_ORIGINS` (the services' own Railway domains, a
 
 Still open:
 
-1. **The user replaces the placeholder `SUPABASE_PUBLISHABLE_KEY`/`SUPABASE_SECRET_KEY` values**
-   with the real ones from each Supabase project's dashboard (Settings → API), matching project
-   to environment (`ATELIER-dev`→`dev`, `ATELIER-main`→`production`). Done for `dev` as of
-   2026-11-30; still open for `production`. Until then the `production` backend will fail to
-   start (`backend/app/db.py`'s `Settings()` rejects a key that isn't a real one).
+1. ~~The user replaces the placeholder `SUPABASE_PUBLISHABLE_KEY`/`SUPABASE_SECRET_KEY` values~~
+   — **done for both environments as of 2026-11-30.** Took several rounds: the user repeatedly
+   copied `ATELIER-main`'s keys into `dev` (same dashboard tab left open from `production`'s
+   setup), which also dragged `SUPABASE_URL` along with it each time. Fixed by comparing both
+   environments' `frontend` `js/config.js` (publicly served, not secret) until they showed two
+   distinct Supabase projects, re-set `SUPABASE_URL` directly (not secret, known value) when it
+   drifted, and had the user paste the publishable key into chat for a side-by-side check before
+   saving — never the secret key, which stayed between the user and the Supabase/Railway
+   dashboards throughout.
 2. Confirm auto-deploy on push (default on for a GitHub-connected service; not independently
    verified yet).
-3. After the real keys are in, verify `GET <backend-url>/health` and that `<frontend-url>/` loads
-   and can call that environment's backend. Done for `dev`: `/health` → 200, `/v1/products` → 401
-   (correctly requires a session) once it was pointed at the right branch (next item) and the
-   real keys were in.
+3. ~~After the real keys are in, verify `GET <backend-url>/health` and that `<frontend-url>/`
+   loads and can call that environment's backend.~~ — **done for both.** `dev`: `/health` → 200,
+   `/v1/products` → 401 (correctly requires a session). `production`: `/health` → 200,
+   `/v1/products` → 404 (correct: `main` doesn't have this feature yet, see below).
 4. `auth.site_url`/`additional_redirect_urls` on both Supabase projects are still the local-dev
    values from `supabase/config.toml` (`http://localhost:5500`), not the real Railway frontend
    domains — update via `supabase config push` once the user wants that tightened.

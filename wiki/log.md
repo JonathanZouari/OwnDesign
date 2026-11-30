@@ -293,3 +293,14 @@ the keys. Reconnected `dev`'s `backend` and `frontend` to branch `dev` (staged t
 then committed); confirmed via a fresh deploy and `/v1/products` now returning 401 (needs auth)
 instead of 404. `production` was left on `main`, which is its intended source, but had not
 actually been checked until now. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Real Supabase keys in on both environments, verified
+After setting the keys, `production`'s `frontend` `js/config.js` matched `dev`'s (same Supabase
+project and key) — traced to the user copying `ATELIER-main`'s dashboard values into `dev`'s
+Railway variables, several times in a row, each time also overwriting `SUPABASE_URL`. Diagnosed
+entirely from the two environments' public `config.js` output (never the secret key); fixed by
+re-setting `SUPABASE_URL` directly and having the user paste the publishable key into chat for a
+side-by-side check before saving. Final state verified: `dev` and `production` each resolve to
+their own Supabase project with a distinct publishable key; both backends healthy; `dev`'s
+`/v1/products` returns 401 (session required), `production`'s returns 404 (expected — `main`
+lacks the feature). Pages: [deployment](deployment.md).
