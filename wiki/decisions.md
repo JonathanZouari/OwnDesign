@@ -22,6 +22,8 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 
 - **`main` fast-forwarded to `dev`** (2026-11-30, the owner of this fork), so `production` can build the deployment files.
 
+- **Own Supabase organisation with one project for both environments** (2026-11-30, the owner of this fork); production needs its own project before real users.
+
 ## By Claude (open to change)
 
 - **FastAPI**, managed with `uv`; **no-build frontend** with plain ES modules. Smallest stack that meets the PRD's "Python backend, HTML/CSS frontend".

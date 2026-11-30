@@ -256,3 +256,11 @@ After the owner granted Railway access to the repository: branch triggers on all
 successful. Frontend 200 with headers, `/Dockerfile`, `/tests/`, `/Caddyfile`, `/.dockerignore` 404, `/health`
 200, CORS preflight allowed for the own frontend only. Supabase values in `config.js` are still empty. Not checked:
 sign-in, data, OpenAI, auto-deploy on push. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Own Supabase project for this fork
+Approved by the owner: a new organisation and one project, `owndesign-dev` (EU Central), shared by both Railway
+environments for now. All six migrations applied; `supabase config push` set the deployed and local redirect URLs,
+minimum password length 8 and email confirmation off (development values, on a publicly reachable site).
+The database password was generated and not stored; reset it in the dashboard if needed. Test suites not run.
+Security review of the `supabase/config.toml` change is pending; the commit is not pushed yet.
+Pages: [deployment](deployment.md), [decisions](decisions.md).

@@ -15,6 +15,8 @@ Not usable yet: `/js/config.js` serves empty Supabase values. The owner fills th
 environment, then redeploys both services. `/health` passes even with empty settings. Sign-in, data and OpenAI
 calls are unchecked.
 
+This fork's two environments share its own Supabase project, `owndesign-dev` (2026-11-30).
+
 ## Layout
 
 | Environment | Git branch | Services |
