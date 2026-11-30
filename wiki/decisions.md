@@ -11,7 +11,7 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **UI follows the Stitch project** "AI Interior Design Platform" ([design.md](design.md)).
 - **GitHub repository is public.** The user chose to publish with the existing commit author address.
 - **Stitch screens for later phases stay as references** in `design/stitch/`; the two that match Phase 1 (client portal, studio dashboard) are built with real data only.
-- **Working rules** in `CLAUDE.md`: plan first, Fable 5.2, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
+- **Working rules** in `CLAUDE.md`: plan first, planning on Opus 5.5 and execution on Sonnet 5.5, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
 - **Tests run in GitHub Actions**, the Supabase-backed ones included. The three Supabase values are kept as secrets of the GitHub environment `ci`; this was the first approved exception to "secrets only in git-ignored files".
 - **Hosting on Railway** (2026-11-30, the user): one project with environments `dev` (branch `dev`) and `production` (branch `main`), each with a `backend` and a `frontend` service. Railway service variables are the second approved place for secrets; the user types them into the dashboard. See [deployment](deployment.md).
 - **Both Railway environments share the dev Supabase project for now** (2026-11-30, the user), to get deployed first. A separate production project is required before real users ([open-items](open-items.md)).
@@ -19,6 +19,8 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **A separate Supabase secret key for CI**, created and entered by the user, so it can be revoked without breaking local work.
 - **The CI check reports only.** No branch protection for now.
 
+
+- **`main` fast-forwarded to `dev`** (2026-11-30, the owner of this fork), so `production` can build the deployment files.
 
 ## By Claude (open to change)
 

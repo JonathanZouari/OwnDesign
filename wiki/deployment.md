@@ -1,8 +1,19 @@
 # Deployment
 
-The app runs on Railway: one project, `atelier`, with two environments. Sources: `frontend/Caddyfile`,
+This repository's Railway project is `owndesign`, with two environments (see Status).
+The settings below were first used in the upstream owner's project `atelier`. Sources: `frontend/Caddyfile`,
 `frontend/Dockerfile`, `frontend/.dockerignore`, `backend/.python-version`, commits `39f968f`, `c67280b`.
 Ids, keys and Supabase references are not recorded here; they are in the Railway dashboard.
+
+## Status of `owndesign` (2026-11-30)
+
+All four instances deployed successfully from GitHub, each with a branch trigger (`dev` or `main`). From
+outside: frontend 200 with the security headers, build files 404, backend `/health` 200, CORS limited to the
+same environment's frontend. The frontend builds from the Dockerfile although the builder field reads `RAILPACK`.
+
+Not usable yet: `/js/config.js` serves empty Supabase values. The owner fills the four backend variables in each
+environment, then redeploys both services. `/health` passes even with empty settings. Sign-in, data and OpenAI
+calls are unchecked.
 
 ## Layout
 

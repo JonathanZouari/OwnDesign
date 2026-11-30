@@ -87,6 +87,10 @@ Pages: [security](security.md), [open-items](open-items.md).
 The `security-review` skill reviews local commits against `origin/main`, so the rule is now: commit,
 review, then push. Pages: [security](security.md).
 
+## [2026-11-19] docs | Model split: Opus 5.5 plans, Sonnet 5.5 executes
+Replaced Fable 5.2 with `opusplan` in `.claude/settings.json`; CLAUDE.md subagent rule updated to match.
+Pages: [decisions](decisions.md).
+
 ## [2026-11-23] build | Phase 2: brief, finishes, images, moodboard, AI consultant
 Backend: three-plus migrations (tables, asset quota trigger, atomic consultant reservation), endpoints for
 brief, finishes, assets, moodboard and consultant, tests first. Frontend: `design.html`, `consultant.html`
@@ -223,3 +227,32 @@ the production frontend refused). On `production` after the merge: frontend 200 
 pointing at the production backend, backend `/health` 200. Not done yet: sign-in and data in a browser on the
 deployed site, and a protected route without a token; both wait for the user's Supabase and OpenAI values.
 Pages: [deployment](deployment.md), [testing](testing.md).
+
+## [2026-11-30] build | Upstream `dev` merged into the fork
+Merged `JonathanZouari/OwnDesign` `dev` (`265ae5b`): 3D walkthrough, branding preview, plan export spec, CI,
+Railway deployment files. One conflict (`wiki/decisions.md`), resolved by keeping both sides. In upstream entries
+"the user" means the upstream repository owner; the Railway project and CI secrets they describe are upstream's.
+Frontend 57 passed. Backend 22 passed, 78 skipped (no `backend/.env` on this machine), so the API, tenant
+isolation and browser journeys were not run here. Pages: [decisions](decisions.md).
+
+## [2026-11-30] security | Review of the upstream merge before pushing to the fork
+`security-review` on `origin/main..dd9ce76` with one read-only subagent: no HIGH or MEDIUM finding. Vendored
+three.js blobs match `three@0.180.0` on jsDelivr and unpkg by SHA-256. Not checked: this fork's GitHub settings,
+live Railway configuration, the pinned action SHAs and the Caddy image digest. Pages: [log](log.md).
+
+## [2026-11-30] plan | Own Railway project for this fork
+Approved by the owner: project `owndesign`, environments `dev` (branch `dev`) and `production` (branch `main`),
+`backend` and `frontend` in each, keys typed by the owner; `main` fast-forwarded to `dev` (`4aa3760`).
+Pages: [decisions](decisions.md), [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway project `owndesign` partly provisioned
+A general-purpose agent with the `use-railway` skill created the project and applied settings, domains and
+variables; pull-request environments are off. Blocked: Railway has no GitHub access to the repository, so no
+branch triggers and no successful deployment; the curl checks were not run. No code changed, so no tests were run.
+Pages: [deployment](deployment.md).
+
+## [2026-11-30] test | `owndesign` deployed and checked from outside
+After the owner granted Railway access to the repository: branch triggers on all four instances, all deployments
+successful. Frontend 200 with headers, `/Dockerfile`, `/tests/`, `/Caddyfile`, `/.dockerignore` 404, `/health`
+200, CORS preflight allowed for the own frontend only. Supabase values in `config.js` are still empty. Not checked:
+sign-in, data, OpenAI, auto-deploy on push. Pages: [deployment](deployment.md).
