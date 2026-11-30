@@ -45,7 +45,8 @@ The site is public, so the items under "Before production" are now open risks.
 - Anyone can register: email confirmation is off and there is no rate limit.
 - The deployment commits were not reviewed by the code or security review agents, nor by the `security-review`
   skill; they went to `main` after a manual read and a secret scan (to save time during a lesson).
-- `OPENAI_API_KEY` is not set. Before setting it, put a spending limit on the OpenAI account.
+- The OpenAI key is live on both public sites. The only ceiling in the app is the per-user daily message cap;
+  anyone can open more accounts. A spending limit on the OpenAI account was not verified.
 - A real password reset email was not sent against the Railway addresses.
 - `main` was pushed while the full backend suite was still running.
 

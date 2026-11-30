@@ -26,8 +26,8 @@ must be added to the `COPY` list in `frontend/Dockerfile` (a test fails until it
 ## Variables (names only; values live in Railway)
 
 - `backend`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`,
-  `ALLOWED_ORIGINS=https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}`. Optional: `OPENAI_API_KEY`, `OPENAI_MODEL`
-  (not set yet, so the consultant answers 503).
+  `ALLOWED_ORIGINS=https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}`. `OPENAI_API_KEY` (set in both environments on
+  2026-11-30). Optional: `OPENAI_MODEL`.
 - `frontend`: `API_URL=https://${{backend.RAILWAY_PUBLIC_DOMAIN}}`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`.
 
 `frontend/js/config.js` is git-ignored. In a container, `entrypoint.sh` writes it at start from the three

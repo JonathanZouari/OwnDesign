@@ -34,7 +34,7 @@ End to end, regression (both full suites) and edge cases for the change (`CLAUDE
 ## Last result
 
 2026-11-30: frontend `npm test` 235 passed, 1 skipped; `tests/test_deployment.py` 28 passed against `dev` and
-28 passed against `production`. Full backend suite: no result yet when this was written (still running; it overlapped the deployment test runs, see Gotchas in testing.md, so failures need a clean rerun).
+28 passed against `production`. Full backend suite: 375 passed, 28 skipped (the deployment tests), 0 failed in 34 minutes, although it overlapped the deployment test runs.
 
 2026-11-28: backend `uv run pytest` 375 passed; frontend `npm test` 203 passed, 1 skipped.
 

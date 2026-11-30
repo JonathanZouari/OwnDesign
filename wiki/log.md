@@ -281,7 +281,7 @@ Project `owndesign` created, GitHub access confirmed, `dev` deployed, then `main
 `production` connected to it. Password reset links added to Supabase and pushed (`7625ba5`).
 
 ## [2026-11-30] test | Deployment verified
-Frontend 235 passed, 1 skipped; deployment tests 28 passed on each environment. Full backend suite: no result yet when this was written (still running; it overlapped the deployment test runs, see Gotchas in testing.md, so failures need a clean rerun).
+Frontend 235 passed, 1 skipped; deployment tests 28 passed on each environment. Full backend suite: 375 passed, 28 skipped (the deployment tests), 0 failed in 34 minutes, although it overlapped the deployment test runs.
 
 ## [2026-11-30] security | Manual check only
 Read of the deployment files and secret scan of the new commits, nothing found. Review agents and the
@@ -290,3 +290,8 @@ Read of the deployment files and secret scan of the new commits, nothing found. 
 ## [2026-11-30] docs | Wiki and README for the deployment
 New page [deployment](deployment.md); updated index, overview, architecture, decisions, testing, security,
 open-items and README.
+
+## [2026-11-30] infra | OpenAI key set
+The user created a key; it was copied from `backend/.env` to both Railway backends without printing it. One real
+consultant message per environment answered; the throw-away users were deleted. Pages: [deployment](deployment.md),
+[open-items](open-items.md).
